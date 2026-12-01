@@ -127,7 +127,86 @@ var G = {
  'En la síntesis directa se hace al revés: primero eliges cómo quieres que responda el lazo cerrado, y luego despejas el controlador que lo consigue. Eso es el método de Ragazzini.',
  'El caso extremo es el deadbeat: quieres llegar al valor deseado en el menor número de muestras posible. Para la planta de primer orden sale un controlador que tiene un integrador; sin él no habría error cero.',
  'Y la respuesta lo confirma: en la primera muestra ya está en uno y se queda ahí. El precio es que la señal de control puede ser enorme.',
- 'Eliges el lazo cerrado, despejas el controlador, y el deadbeat siempre necesita integrador.']
+ 'Eliges el lazo cerrado, despejas el controlador, y el deadbeat siempre necesita integrador.'],
+'t1-diferencias': [
+ 'Un controlador digital no es más que una ecuación en diferencias que el microprocesador repite una vez por periodo. Vamos a ver cómo se programa esta, la más sencilla.',
+ 'En cada periodo hace siempre lo mismo: lee la entrada del conversor, calcula la salida con el valor anterior, la saca por el D A, y se guarda la salida para la próxima vez. Esa variable guardada es la memoria del sistema; en la transformada Z es el z a la menos uno.',
+ 'Hagámoslo a mano con un escalón. Al principio no hay nada guardado, así que sale uno. Luego la mitad de uno más uno, uno coma cinco. Luego uno coma setenta y cinco. En cada paso recorre la mitad de lo que le falta.',
+ 'En la gráfica se ve que se acerca a dos sin llegar a pasarse. Ese dos es la ganancia estática: uno entre uno menos cero coma cinco.',
+ 'Resumiendo: leer, calcular, escribir y guardar. La variable guardada es el retardo, y el valor final sale de la ganancia estática.'],
+'t1-autofuncion': [
+ 'Esta es la idea que explica por qué usamos la transformada Z. Si a un sistema lineal e invariante le metes una exponencial, a la salida sale la misma exponencial, solo que multiplicada por un número. Ese número es H de z.',
+ 'Con un ejemplo se ve claro. Este sistema tiene H de z igual a z entre z menos cero coma cinco. Si la entrada es dos elevado a n, basta con evaluar H en dos: dos entre uno coma cinco, cuatro tercios. La salida es cuatro tercios por dos elevado a n, sin hacer ninguna convolución.',
+ 'Y si tomas z en el círculo unidad, la exponencial se convierte en un coseno. Sale un coseno de la misma frecuencia, con la amplitud multiplicada por el módulo de H y desplazado por su fase. Eso es la respuesta en frecuencia.',
+ 'Quédate con esto: la exponencial atraviesa el sistema sin deformarse, solo hay que evaluar H en el número adecuado.'],
+'t1-parimpar': [
+ 'Cualquier secuencia se puede escribir como la suma de una parte par y otra impar. La par es la media entre la señal y su reflejo; la impar, la semidiferencia. Lo primero siempre es dibujar x de menos n, que es la señal vista en un espejo.',
+ 'Mira el ejemplo. La señal original solo tiene valores a la derecha. La parte par reparte la mitad a cada lado, simétrica. La impar pone la mitad a la derecha y la mitad cambiada de signo a la izquierda. Si sumas las dos en cualquier punto, recuperas la original.',
+ 'Para no equivocarte, haz tres comprobaciones rápidas: la impar en cero siempre vale cero, la par en cero vale lo mismo que la señal, y la suma de las dos tiene que darte la señal de partida.',
+ 'Media para la par, semidiferencia para la impar, y la impar siempre se anula en el origen.'],
+'t3-practico': [
+ 'Shannon te dice el mínimo para no perder información, pero en control nadie muestrea justo al doble. Lo normal es muestrear entre diez y treinta veces más rápido que el ancho de banda del lazo cerrado.',
+ 'La razón es el retenedor. Como mantiene cada muestra hasta la siguiente, se comporta como un retraso de media muestra. Ese retraso quita fase, y la fase que quitas es margen de estabilidad que pierdes.',
+ 'Fíjate en los números. Con un periodo pequeño apenas pierdes unos grados. Pero si el periodo es de un segundo, a esa frecuencia el retenedor se come casi sesenta grados, y un lazo que en continuo iba bien puede volverse inestable.',
+ 'Shannon es el mínimo; en control, muestrea de diez a treinta veces más rápido, porque el retenedor resta fase.'],
+'t4-directa': [
+ 'Vamos a calcular una transformada Z sin mirar la tabla, solo con la definición. Verás que todo se reduce a una serie geométrica.',
+ 'Escribes la suma de la definición. Como los dos factores están elevados a n, los juntas en un solo paréntesis elevado a n. Eso es una serie geométrica, que suma uno entre uno menos la razón, siempre que la razón tenga módulo menor que uno. Y esa condición es justo la región de convergencia: módulo de z mayor que cero coma cinco.',
+ 'Esta es la única fórmula que necesitas. Si la suma empieza en uno en vez de en cero, el numerador es la propia razón. La vas a usar aquí, en estabilidad y en convolución.',
+ 'Junta todo en una potencia, suma la geométrica y no olvides que la condición de convergencia es la región de convergencia.'],
+'t4-division': [
+ 'A veces el examen no pide la fórmula cerrada de la secuencia, solo las primeras muestras. Entonces lo más rápido es dividir.',
+ 'En lugar de hacer la división larga con el polinomio, que es fácil de liar, pasa todo a z a la menos uno y escríbelo como una ecuación en diferencias. Cada muestra sale de las dos anteriores. Empiezas en cero, luego uno, luego uno coma cinco, luego uno coma setenta y cinco.',
+ 'Y estas muestras son exactamente las mismas que obtuvimos por fracciones simples: dos menos dos por cero coma cinco elevado a n. Dos caminos, mismo resultado; así puedes comprobar tus cuentas.',
+ 'Pasa a z a la menos uno, escríbelo como recurrencia, y saca las primeras muestras una a una.'],
+'t4-condiciones': [
+ 'Cuando el sistema no arranca en reposo, la Z unilateral se encarga de las condiciones iniciales. Al retrasar una muestra, además del z a la menos uno aparece el valor de y en menos uno.',
+ 'Hagámoslo. Transformas la ecuación arrastrando el y de menos uno, que vale cuatro. Agrupas Y a la izquierda y te quedan dos términos: uno viene de la condición inicial, y es la respuesta libre; el otro viene del escalón, y es la respuesta forzada. Cada uno se invierte por separado.',
+ 'La suma da dos más cero coma cinco elevado a n. Compruébalo siempre a mano: en n igual a cero, la mitad de cuatro más uno, tres. La parte libre se va apagando y queda el dos del escalón.',
+ 'El retardo arrastra la condición inicial, la respuesta se separa en libre más forzada, y la primera muestra la compruebas a mano.'],
+'t5-existe': [
+ 'Pregunta típica de test: ¿existe la función de transferencia pulso? Todo depende de si hay un muestreador justo en la entrada.',
+ 'Si la entrada llega en continuo a la planta, al pasar a Z queda pegada a G y ya no la puedes separar. Puedes calcular la salida para una entrada concreta, pero no un cociente Y entre R que valga para cualquier entrada.',
+ 'Así que mira la entrada: con muestreador hay función de transferencia; sin él, solo salida.'],
+'t5-pid': [
+ 'El PID digital es el de siempre, pero cada término se discretiza. La parte integral se convierte en una suma de los errores, y la derivativa en la diferencia entre el error actual y el anterior, dividida por T.',
+ 'Pasado a Z, la suma acumulada es z entre z menos uno, que pone un polo en z igual a uno. Ese integrador es lo que anula el error ante un escalón. La diferencia es z menos uno entre z.',
+ 'Para programarlo se usa la forma incremental: en vez de calcular la salida entera, calculas cuánto cambia. Solo necesitas los tres últimos errores y no guardas ninguna suma, así que si el actuador se satura, la integral no se dispara.',
+ 'La integral es una suma, la derivada una resta, el integrador es un polo en uno, y en el micro se programa la forma incremental.'],
+'t5-zmod': [
+ 'Cuidado con lo que no se ve. Aquí las muestras suben tranquilamente hacia uno, todo parece perfecto. Pero la salida real oscila entre muestra y muestra. Como la oscilación dura justo un periodo de muestreo, las muestras caen siempre en el mismo punto y no la detectan.',
+ 'Para ver lo que pasa entre muestras está la Z modificada. Desplazas el instante en que miras una fracción m del periodo y vuelves a transformar. Variando m de cero a uno, reconstruyes la salida completa.',
+ 'Las tablas son parecidas a las normales. Los polos son los mismos; lo que cambia es el numerador, que ahora depende de m.',
+ 'Las muestras pueden esconder oscilaciones, la Z modificada mira entre ellas, y los polos no cambian.'],
+'t6-jury3': [
+ 'Jury de grado tres. Las tres primeras condiciones son como en grado dos: P de uno positivo, menos P de menos uno positivo, y el término independiente más pequeño que el principal. La cuarta sale de la primera fila reducida de la tabla.',
+ 'Con este polinomio todo pasa. P de uno es positivo, menos P de menos uno también, a cero es diminuto, y en la fila b el primer elemento gana al último. Es estable, y lo confirman las raíces: cero coma cinco, cero coma cuatro y cero coma tres.',
+ 'Un consejo para ir rápido: empieza por P de uno y P de menos uno, que son las más fáciles. Si alguna falla, ya está, es inestable y no hace falta seguir con la tabla.',
+ 'P de uno, P de menos uno con su signo, el término independiente, y luego la fila b.'],
+'t6-bilineal': [
+ 'Otra forma de comprobar estabilidad es cambiar de variable para llevar el círculo unidad al semiplano izquierdo. Así puedes usar Routh, que ya conoces de continuo.',
+ 'Sustituyes z por uno más w entre uno menos w y multiplicas todo por uno menos w al cuadrado para quitar denominadores. Agrupando sale dos coma siete w cuadrado más w más cero coma tres. En grado dos, si todos los coeficientes son positivos, es estable. Y fíjate en la curiosidad: los extremos son P de menos uno y P de uno.',
+ 'Cambia la variable, quita denominadores y aplica Routh.'],
+'t6-especificaciones': [
+ 'Muchos problemas dan las especificaciones en continuo, con zeta y omega n, y piden los polos en z. El camino es siempre el mismo: primero calculas el polo en s, y luego aplicas z igual a e elevado a s T. La parte real te da el módulo, la imaginaria el ángulo.',
+ 'Aquí están dibujados. Quedan cerca del uno y con poco ángulo, lo que significa una respuesta tranquila y poco oscilante, como corresponde a zeta cero coma cinco.',
+ 'Y se pueden leer al revés. El módulo dice lo rápido que decae; el ángulo, lo rápido que oscila. Dividiendo dos pi entre el ángulo sabes cuántas muestras hay por ciclo: si salen menos de unas ocho, el periodo de muestreo es demasiado grande.',
+ 'De la especificación al polo en s, y de ahí a z con la exponencial. Módulo para la rapidez, ángulo para la oscilación.'],
+'t6-tipos': [
+ 'El error en régimen depende del tipo del sistema, que es el número de polos en z igual a uno, es decir, de integradores. Con ninguno, el escalón deja error y la rampa se va a infinito. Con uno, el escalón queda a cero y la rampa deja un error constante. Con dos, ambos a cero.',
+ 'Para la rampa se usa la constante de velocidad. Es parecida a la de continuo, pero con un uno menos z a la menos uno delante y dividida por T. El error ante una rampa unitaria es uno entre esa constante.',
+ 'Con nuestro ejemplo clásico, el uno menos z a la menos uno se come el polo en uno, y en z igual a uno lo que queda vale K. El error es uno entre K. Parece que basta con subir K, pero acuérdate de que por encima de dos coma treinta y nueve el lazo se vuelve inestable.',
+ 'Tipo es el número de integradores, la constante de velocidad lleva el uno menos z a la menos uno y la T, y el error de rampa es su inversa.'],
+'t7-emulacion': [
+ 'Si tienes un controlador diseñado en continuo, hay tres formas típicas de pasarlo a digital. Las tres sustituyen s por una aproximación de la derivada.',
+ 'Mira cómo queda un filtro de primer orden con cada una. Con periodo pequeño se parecen mucho, y el polo de Tustin es el que más se acerca al exacto, e elevado a menos T.',
+ 'Lo que preguntan: Euler hacia adelante puede convertir un sistema estable en inestable si el periodo es grande. Euler hacia atrás nunca lo hace, aunque deforma la respuesta. Tustin conserva la estabilidad en los dos sentidos. Y un truco para comprobar tus cuentas: en z igual a uno tienes que obtener la misma ganancia que en s igual a cero.',
+ 'Adelante tiene riesgo, atrás es siempre estable, y Tustin es la más usada.'],
+'t7-receta': [
+ 'Así se resuelve un diseño completo en el examen: pasas la planta con su retenedor a z, eliges la ganancia para cumplir el error, compruebas estabilidad, y al final miras dónde han quedado los polos. Este último paso es el que más se olvida.',
+ 'Supongamos que piden un error ante rampa de como mucho cero coma cinco. La constante de velocidad es K, así que K tiene que ser dos. Jury dice que es estable hasta dos coma treinta y nueve, así que dos vale. Parece que hemos terminado.',
+ 'Pero mira los polos: tienen módulo cero coma noventa y cinco, casi en el borde del círculo. El sistema es estable, sí, pero oscila muchísimo. Para cumplir el error y además estar bien amortiguado hace falta un compensador.',
+ 'Error para elegir K, Jury para la estabilidad, y los polos para ver si la respuesta es aceptable.']
 };
 (window.REELS || []).forEach(function (r) { var g = G[r.id]; if (!g) return; r.scenes.forEach(function (s, i) { if (g[i]) s.say = g[i]; }); });
 })();

@@ -34,6 +34,22 @@ window.REELS = [
   { t: 'formula', label: 'Entrada acotada → salida acotada', f: 'Σ |h[n]| < ∞', note: 'Si |x| ≤ M, entonces |y| ≤ M·Σ|h|.', d: 7, cap: 'Un LTI es estable si y solo si la suma de |h[n]| es finita.' },
   { t: 'table', head: '¿Estable?', rows: [['0,8ⁿ·1[n]', 'Σ = 5 ✓', 'c6'], ['1[n]', 'Σ = ∞ ✗', 'bad'], ['(−1,2)ⁿ·1[n]', 'Σ = ∞ ✗', 'bad'], ['1/(n+1)', 'armónica: ∞ ✗', 'bad']], d: 9, cap: 'Trampa: que h[n] → 0 no basta. 1/(n+1) tiende a 0 pero su suma es infinita.' },
   { t: 'end', items: ['Estable ⇔ Σ|h[n]| < ∞', 'h → 0 no es suficiente', 'Exponencial |a| < 1: estable'], d: 6 } ] },
+{ id: 't1-diferencias', tema: 'T1–2', title: 'Programar una ecuación en diferencias', link: 'tema-1-2.html', scenes: [
+  { t: 'title', kick: 'TEMA 2', ts: 36, text: 'y[n] = 0,5·y[n−1] + x[n]', sub: 'Así lo calcula el micro, muestra a muestra', d: 4, cap: 'Un controlador digital es justo esto: una ecuación que se repite cada T.' },
+  { t: 'steps', head: 'El bucle de cada periodo', items: ['Lee la entrada: x = A/D()', 'Calcula: y = 0,5·y_ant + x', 'Escribe la salida: D/A(y)', 'Guarda: y_ant = y', 'Espera a la siguiente T'], d: 10, cap: 'La «memoria» del sistema es la variable y_ant: eso es el z^{−1}.' },
+  { t: 'table', head: 'Con un escalón (x = 1)', rows: [['n = 0', 'y = 0 + 1 = 1'], ['n = 1', 'y = 0,5 + 1 = 1,5'], ['n = 2', 'y = 0,75 + 1 = 1,75'], ['n = 3', 'y = 0,875 + 1 = 1,875']], d: 9, cap: 'Cada paso suma la mitad de lo que faltaba.' },
+  { t: 'stems', head: 'y[n] = 2 − 0,5ⁿ', rows: [{ label: 'y[n]', v: [1, 1.5, 1.75, 1.875, 1.94, 1.97, 1.98, 1.99], c: 'c2', max: 2.2, vals: ['1', '1,5', '1,75', '1,88', '', '', '', ''], curve: function () { return 2; }, cc: 'c4' }], d: 7, cap: 'Tiende a 2 = 1/(1 − 0,5): la ganancia estática.' },
+  { t: 'end', items: ['Leer, calcular, escribir, guardar', 'y_ant es el z^{−1}', 'Ganancia estática: 1/(1 − 0,5) = 2'], d: 6 } ] },
+{ id: 't1-autofuncion', tema: 'T1–2', title: 'zⁿ entra, zⁿ sale', link: 'tema-1-2.html', scenes: [
+  { t: 'formula', label: 'La propiedad que justifica la Z', f: 'x[n] = zⁿ  →  y[n] = H(z)·zⁿ', note: 'Una exponencial atraviesa un LTI sin cambiar de forma: solo se multiplica por un número.', d: 8, cap: 'Por eso se dice que las exponenciales son autofunciones de los LTI.' },
+  { t: 'steps', head: 'Ejemplo: y[n] = 0,5·y[n−1] + x[n]', items: ['H(z) = z/(z − 0,5)', 'Entrada x[n] = 2ⁿ', 'H(2) = 2/1,5 = 4/3', 'Salida: y[n] = (4/3)·2ⁿ'], d: 10, cap: 'Sin convoluciones: evalúas H en el número de la exponencial.' },
+  { t: 'formula', label: 'Con una sinusoide: z = e^{jΩ}', f: 'cos(Ωn) → |H(e^{jΩ})|·cos(Ωn + ∠H)', note: 'Misma frecuencia; cambian la amplitud y la fase.', d: 8, cap: 'Así nace la respuesta en frecuencia de un sistema discreto.' },
+  { t: 'end', items: ['zⁿ → H(z)·zⁿ', 'Evalúa H en el número', 'z = e^{jΩ}: respuesta en frecuencia'], d: 6 } ] },
+{ id: 't1-parimpar', tema: 'T1–2', title: 'Parte par y parte impar', link: 'tema-1-2.html', scenes: [
+  { t: 'formula', label: 'Toda secuencia se parte en dos', f: 'x_{p} = (x[n] + x[−n])/2    x_{i} = (x[n] − x[−n])/2', fs: 28, note: 'La par es simétrica respecto a n = 0; la impar, antisimétrica. Sumadas dan x[n].', d: 8, cap: 'Primero dibuja x[−n]: es x[n] reflejada en el eje vertical.' },
+  { t: 'stems', head: 'x = [1, 2, 3] en n = 0, 1, 2   (eje n = −2 … 2)', rows: [{ label: 'x[n]', v: [0, 0, 1, 2, 3], c: 'c2', vals: ['0', '0', '1', '2', '3'] }, { label: 'x_{p}', v: [1.5, 1, 1, 1, 1.5], c: 'c6', vals: ['1,5', '1', '1', '1', '1,5'] }, { label: 'x_{i}', v: [-1.5, -1, 0, 1, 1.5], c: 'c3', neg: true, vals: ['−1,5', '−1', '0', '1', '1,5'] }], d: 10, cap: 'Comprueba: en n = 2, 1,5 + 1,5 = 3. En n = −2, 1,5 − 1,5 = 0.' },
+  { t: 'steps', head: 'Para no fallar', items: ['La impar vale siempre 0 en n = 0', 'La par en n = 0 es x[0]', 'Suma las dos: debe salir x[n]'], d: 8, cap: 'Tres comprobaciones de 5 segundos.' },
+  { t: 'end', items: ['x_{p} = (x[n] + x[−n])/2', 'x_{i} = (x[n] − x[−n])/2', 'x_{i}[0] = 0 siempre'], d: 6 } ] },
 /* ================= T3 ================= */
 { id: 't3-fourier', tema: 'T3', title: 'Serie de Fourier', link: 'tema-3.html', scenes: [
   { t: 'formula', label: 'Toda señal periódica es una suma de senos', f: 'x(t) = Σ C_{k} e^{jkω₀t}', note: 'ω₀ = 2π/T. Los C_{k} dicen cuánto hay de cada armónico.', d: 7, cap: 'Una onda cuadrada, por ejemplo, solo tiene armónicos impares.' },
@@ -55,6 +71,11 @@ window.REELS = [
   { t: 'curve', head: 'La escalera del ZOH', fns: [{ fn: function (t) { return Math.sin(2 * PI * 1.5 * t); }, c: 'mut', w: 2 }, { fn: function (t) { var n = Math.floor(t * 12) / 12; return Math.sin(2 * PI * 1.5 * n); }, c: 'c3', w: 3, delay: .2, label: 'ZOH' }], d: 8, cap: 'De media la escalera va T/2 por detrás: el ZOH es casi un retardo de T/2.' },
   { t: 'formula', label: 'El ZOH en Laplace', f: 'G_{ZOH}(s) = (1 − e^{−sT}) / s', note: 'Resta fase ≈ ωT/2. Por eso conviene muestrear rápido.', d: 7, cap: 'Esta fórmula vuelve en el tema 5 al discretizar plantas.' },
   { t: 'end', items: ['Ideal: paso bajo (sinc)', 'Real: ZOH, una escalera', 'ZOH ≈ retardo de T/2'], d: 6 } ] },
+{ id: 't3-practico', tema: 'T3', title: '¿Qué T elijo en la práctica?', link: 'tema-3.html', scenes: [
+  { t: 'formula', label: 'Shannon es el mínimo, no la receta', f: 'ω_{s} ≈ 10 a 30 · ω_{B}', note: 'ω_{B}: ancho de banda del lazo cerrado. Shannon solo pide más de 2.', d: 8, cap: 'En control se muestrea mucho más rápido de lo que pide Shannon.' },
+  { t: 'formula', label: 'El motivo: el ZOH resta fase', f: 'φ_{ZOH} ≈ ω·T/2', note: 'Es el retardo de media muestra. Fase que pierdes = margen que pierdes.', d: 8, cap: 'Cuanto más grande es T, más fase se come el retenedor.' },
+  { t: 'table', head: 'A ω_{c} = 2 rad/s', rows: [['T = 0,05 s', '2,9°', 'c6'], ['T = 0,1 s', '5,7°', 'c6'], ['T = 0,5 s', '28,6°', 'c4'], ['T = 1 s', '57,3°', 'bad']], d: 9, cap: 'Con T = 1 s pierdes casi 60° de margen: el lazo puede volverse inestable.' },
+  { t: 'end', items: ['Shannon: ω_{s} > 2ω_{B}', 'En control: 10 a 30 veces', 'ZOH: pierde ωT/2 de fase'], d: 6 } ] },
 /* ================= T4 ================= */
 { id: 't4-z', tema: 'T4', title: 'La transformada Z', link: 'tema-4.html', scenes: [
   { t: 'formula', label: 'Definición', f: 'X(z) = Σ x[n]·z^{−n}', note: 'Es a las secuencias lo que Laplace a las señales continuas.', d: 7, cap: 'Cada muestra x[n] queda multiplicada por z^{−n}.' },
@@ -75,6 +96,21 @@ window.REELS = [
   { t: 'formula', label: '¿A qué valor llega?', f: 'x[∞] = lím_{z→1} (1 − z^{−1})·X(z)', note: 'Solo vale si (1 − z^{−1})X(z) tiene los polos dentro del círculo.', d: 8, cap: 'Te da el valor final sin calcular toda la secuencia.' },
   { t: 'steps', head: 'Con el ejemplo anterior', items: ['(1 − z^{−1}) = (z − 1)/z', '(z − 1)/z · z/((z − 1)(z − 0,5))', '= 1/(z − 0,5) → en z = 1: 2'], d: 9, cap: 'x[∞] = 2, igual que en la gráfica.' },
   { t: 'end', items: ['x[∞] = lím (1 − z^{−1})X(z)', 'Comprueba antes la estabilidad', 'Sirve para el error en régimen'], d: 6 } ] },
+{ id: 't4-directa', tema: 'T4', title: 'Z directa paso a paso', link: 'tema-4.html#t4-z-directa-paso', scenes: [
+  { t: 'title', kick: 'TEMA 4', text: 'Z{0,5ⁿ·1[n]}', sub: 'Sin tabla, solo con la serie geométrica', d: 4, cap: 'Si sabes sumar una serie geométrica, sabes hacer cualquier Z directa.' },
+  { t: 'steps', head: 'Cuatro líneas', items: ['X(z) = Σ 0,5ⁿ·z^{−n} (n ≥ 0)', '= Σ (0,5·z^{−1})ⁿ', '= 1/(1 − 0,5z^{−1})  si |0,5z^{−1}| < 1', '= z/(z − 0,5),   ROC: |z| > 0,5'], d: 10, cap: 'La condición de la serie es la ROC: no la olvides.' },
+  { t: 'formula', label: 'La serie que lo hace todo', f: 'Σ_{n≥0} rⁿ = 1/(1 − r)   si |r| < 1', note: 'Si la suma empieza en n = 1: r/(1 − r).', d: 7, cap: 'La misma suma sale en BIBO, en convolución y aquí.' },
+  { t: 'end', items: ['Junta todo en (·)ⁿ', 'Suma geométrica: 1/(1 − r)', '|r| < 1 es la ROC'], d: 6 } ] },
+{ id: 't4-division', tema: 'T4', title: 'Z inversa por división larga', link: 'tema-4.html', scenes: [
+  { t: 'formula', label: 'Cuando solo piden las primeras muestras', f: 'X(z) = z/(z² − 1,5z + 0,5)', note: 'Pásalo a potencias de z^{−1} y divide: cada término del cociente es una muestra.', d: 7, cap: 'No hace falta la fórmula cerrada: x[0], x[1], x[2]… salen solos.' },
+  { t: 'steps', head: 'Truco: hazlo como recurrencia', items: ['X·(1 − 1,5z^{−1} + 0,5z^{−2}) = z^{−1}', 'x[n] = 1,5x[n−1] − 0,5x[n−2] + δ[n−1]', 'x[0] = 0,  x[1] = 1', 'x[2] = 1,5,  x[3] = 1,75'], d: 10, cap: 'Es la división larga escrita como bucle: mucho menos propensa a errores.' },
+  { t: 'stems', head: 'Las mismas que por fracciones', rows: [{ label: 'x[n]', v: [0, 1, 1.5, 1.75, 1.875, 1.94], c: 'c2', max: 2.2, vals: ['0', '1', '1,5', '1,75', '1,88', ''] }], d: 7, cap: 'Coincide con 2 − 2·0,5ⁿ: dos métodos, mismo resultado.' },
+  { t: 'end', items: ['Pasa a z^{−1}', 'Escríbelo como recurrencia', 'Sirve para las primeras muestras'], d: 6 } ] },
+{ id: 't4-condiciones', tema: 'T4', title: 'Condiciones iniciales con la Z', link: 'tema-4.html', scenes: [
+  { t: 'formula', label: 'La Z unilateral recuerda el pasado', f: 'y[n−1] → z^{−1}Y(z) + y[−1]', note: 'Ese y[−1] es la condición inicial: entra como un término más.', d: 8, cap: 'Es como la derivada en Laplace, que arrastra y(0).' },
+  { t: 'steps', head: 'y[n] = 0,5y[n−1] + 1[n],  y[−1] = 4', items: ['Y = 0,5(z^{−1}Y + 4) + z/(z − 1)', 'Y(1 − 0,5z^{−1}) = 2 + z/(z − 1)', 'Libre: 2z/(z − 0,5) → 2·0,5ⁿ', 'Forzada: 2 − 0,5ⁿ'], d: 11, cap: 'La libre sale de y[−1]; la forzada, de la entrada.' },
+  { t: 'stems', head: 'y[n] = 2 + 0,5ⁿ', rows: [{ label: 'y[n]', v: [3, 2.5, 2.25, 2.125, 2.06, 2.03, 2.02], c: 'c2', max: 3.2, vals: ['3', '2,5', '2,25', '2,13', '', '', ''], curve: function () { return 2; }, cc: 'c4' }], d: 7, cap: 'Compruébalo: y[0] = 0,5·4 + 1 = 3. La libre se apaga y queda 2.' },
+  { t: 'end', items: ['y[n−1] → z^{−1}Y + y[−1]', 'Libre + forzada', 'Comprueba y[0] a mano'], d: 6 } ] },
 /* ================= T5 ================= */
 { id: 't5-muestreadores', tema: 'T5', title: '¿Dónde van los muestreadores?', link: 'metodos-p2.html#m1', scenes: [
   { t: 'blocks', head: 'La regla que lo decide todo', cols: [['T', 'G₁(s)', 'G₂(s)', 'T'], ['T', 'G₁(s)', 'T', 'G₂(s)', 'T']], titles: ['sin muestreador en medio', 'con muestreador en medio'], results: ['(G₁G₂)(z)', 'G₁(z)·G₂(z)'], d: 10, cap: 'Entre dos muestreadores, todo pasa a z de una vez.' },
@@ -98,6 +134,20 @@ window.REELS = [
   { t: 'formula', label: 'Cada polo de s cae en z = e^{sT}', f: '|z| = e^{σT}    ∠z = ωT', note: 'El módulo lo decide σ; el ángulo, ω.', d: 7, cap: 'Semiplano izquierdo de s → dentro del círculo unidad de z.' },
   { t: 'circle', head: 'σ va de −2 a +0,6 (ω = 2, T = 0,5)', trail: true, poles: function (u) { var s = -2 + 2.6 * u, r = Math.exp(s * .5); return [[r * Math.cos(1), r * Math.sin(1)], [r * Math.cos(1), -r * Math.sin(1)]]; }, readout: function (u) { var s = -2 + 2.6 * u; return 'σ = ' + nf(s, 2) + '   |z| = ' + nf(Math.exp(s * .5), 2); }, d: 10, cap: 'Cuando σ cruza 0, el polo sale del círculo: inestable.' },
   { t: 'end', items: ['σ < 0 → dentro del círculo', 'σ = 0 → sobre |z| = 1', 'σ > 0 → fuera: inestable'], d: 6 } ] },
+{ id: 't5-existe', tema: 'T5', title: '¿Existe Y(z)/R(z)?', link: 'tema-5.html#t5-existe-la-funcion-de-transferencia-pulso', scenes: [
+  { t: 'blocks', head: 'Mira la entrada', cols: [['R(s)', 'G(s)', 'T'], ['R(s)', 'T', 'G(s)', 'T']], titles: ['sin T en la entrada', 'con T en la entrada'], results: ['Y = (RG)(z)', 'Y = G(z)·R(z)'], d: 10, cap: 'Si la entrada entra en continuo a la planta, queda pegada a G y no se puede separar.' },
+  { t: 'formula', label: 'Consecuencia', f: 'Y(z) = (RG)(z)  →  no hay Y/R', note: 'Puedes calcular la salida para una R concreta, pero no una función de transferencia.', d: 8, cap: 'Pregunta típica de test: «¿existe la FT pulso?». Busca el muestreador de la entrada.' },
+  { t: 'end', items: ['Muestreador en la entrada → FT', 'Sin él: (RG)(z)', 'Salida sí, FT no'], d: 6 } ] },
+{ id: 't5-pid', tema: 'T5', title: 'PID digital', link: 'tema-5.html#t5-pid-digital-programa-5-5', scenes: [
+  { t: 'formula', label: 'Cada término, discretizado', f: 'u[k] = K_{p}e[k] + K_{i}T·Σe + K_{d}(e[k] − e[k−1])/T', fs: 25, note: 'La integral es una suma; la derivada, una resta entre dos muestras.', d: 9, cap: 'Integral por rectángulos y derivada por Euler hacia atrás.' },
+  { t: 'formula', label: 'En z', f: 'G_{c}(z) = K_{p} + K_{i}T·z/(z − 1) + K_{d}(z − 1)/(Tz)', fs: 26, note: 'El integrador pone un polo en z = 1: error cero ante escalón.', d: 8, cap: 'z/(z − 1) es la suma acumulada; (z − 1)/z, la diferencia.' },
+  { t: 'steps', head: 'Forma incremental (la que se programa)', items: ['Δu = u[k] − u[k−1]', 'Solo usa e[k], e[k−1], e[k−2]', 'No guarda la suma: no se dispara', 'u[k] = u[k−1] + Δu'], d: 9, cap: 'Es la forma de velocidad: más robusta frente a saturaciones.' },
+  { t: 'end', items: ['Integral → Σ, derivada → resta', 'Integrador: polo en z = 1', 'Programa la forma incremental'], d: 6 } ] },
+{ id: 't5-zmod', tema: 'T5', title: 'Lo que pasa entre muestras', link: 'tema-5.html#t5-respuesta-entre-muestras-transformada-z-', scenes: [
+  { t: 'curve', head: 'Las muestras dicen «todo va bien»…', fns: [{ fn: function (t) { return 1 - Math.exp(-4 * t); }, c: 'mut', w: 0, samples: 4, sc: 'c6' }, { fn: function (t) { var w = 8 * PI; return 1 - Math.exp(-4 * t) * (Math.cos(w * t) + 4 / w * Math.sin(w * t)); }, c: 'c5', w: 3, delay: .5, label: 'salida real' }], ymax: 1.6, d: 10, cap: 'Si la oscilación tiene justo el periodo T, las muestras caen siempre en el mismo sitio y no la ven.' },
+  { t: 'formula', label: 'La Z modificada', f: 'y(kT + mT),   0 ≤ m < 1', note: 'Desplazas el instante de muestreo una fracción m de periodo y vuelves a transformar.', d: 8, cap: 'Barriendo m de 0 a 1 reconstruyes la salida entera.' },
+  { t: 'formula', label: 'Ejemplo de tabla', f: 'Z_{m}{1/(s + a)} = e^{−amT} / (z − e^{−aT})', fs: 28, note: 'Con m = 0 recuperas la Z normal, multiplicada por z^{−1}.', d: 8, cap: 'Mismos polos que la Z normal; cambia el numerador.' },
+  { t: 'end', items: ['Las muestras pueden ocultar oscilaciones', 'Z modificada: y(kT + mT)', 'Mismos polos, otro numerador'], d: 6 } ] },
 /* ================= T6 ================= */
 { id: 't6-filtro', tema: 'T6', title: 'El filtro de 10 segundos', link: 'metodos-p2.html#m3', scenes: [
   { t: 'formula', label: 'Antes de hacer cuentas', f: '|a_{0}/a_{n}| = |p₁|·|p₂|···|p_{n}|', note: 'Es el producto de los módulos de los polos.', d: 7, cap: 'Si todos los polos tienen módulo < 1, el producto también.' },
@@ -122,6 +172,25 @@ window.REELS = [
   { t: 'formula', label: 'Dónde está el polo dice cómo responde', f: 'r = e^{−σT}     θ = ω_{d}T', note: 'Más cerca del borde → tarda más. Más ángulo → oscila más rápido.', d: 7, cap: 'r pequeño: rápido. θ grande: oscila mucho.' },
   { t: 'formula', label: 'Error ante un escalón (realimentación unitaria)', f: 'e_{∞} = 1/(1 + K_{p})', note: 'K_{p} = lím_{z→1} G_{c}(z)G(z)', f2: 'tipo 1 (polo en z = 1) → error 0', d: 9, cap: 'Un integrador en el lazo elimina el error ante escalón.' },
   { t: 'end', items: ['Transitorio: r y θ del polo', 'e∞ = 1/(1 + Kp)', 'Polo en z = 1 → error 0'], d: 6 } ] },
+{ id: 't6-jury3', tema: 'T6', title: 'Jury de grado 3', link: 'tema-6.html#t6-ejemplo-tabla-de-jury-de-grado-3-program', scenes: [
+  { t: 'formula', label: 'P(z) = a₃z³ + a₂z² + a₁z + a₀', f: 'P(1) > 0   −P(−1) > 0   |a₀| < a₃   |b₀| > |b₂|', fs: 26, note: 'b₀ = a₀² − a₃²     b₂ = a₀a₂ − a₃a₁', d: 9, cap: 'Las tres primeras son como en grado 2; la cuarta sale de una fila de la tabla.' },
+  { t: 'table', head: 'z³ − 1,2z² + 0,47z − 0,06', rows: [['P(1) = 0,21', '> 0 ✓', 'c6'], ['−P(−1) = 2,73', '> 0 ✓', 'c6'], ['|a₀| = 0,06 < 1', '✓', 'c6'], ['|b₀| = 0,996 > |b₂| = 0,398', '✓ ESTABLE', 'c6']], d: 11, cap: 'Polos 0,5, 0,4 y 0,3: todos dentro, como dice Jury.' },
+  { t: 'steps', head: 'Orden para ahorrar tiempo', items: ['Primero P(1) y P(−1): son las más rápidas', 'Después |a₀| < aₙ', 'Si todo pasa, la fila b', 'Si falla una, ya has terminado'], d: 8, cap: 'Con grado n: (−1)ⁿ·P(−1) > 0.' },
+  { t: 'end', items: ['P(1) > 0,  (−1)ⁿP(−1) > 0', '|a₀| < aₙ', '|b₀| > |b₂|'], d: 6 } ] },
+{ id: 't6-bilineal', tema: 'T6', title: 'Bilineal + Routh', link: 'tema-6.html#t6-jury-general-y-transformacion-bilineal-p', scenes: [
+  { t: 'formula', label: 'Lleva el círculo al semiplano', f: 'z = (1 + w)/(1 − w)', note: 'Dentro del círculo en z ⇔ semiplano izquierdo en w. Ahí ya vale Routh.', d: 8, cap: 'Así reutilizas lo que ya sabes de continuo.' },
+  { t: 'steps', head: 'z² − 1,2z + 0,5', items: ['Sustituye y multiplica por (1 − w)²', '(1 + w)² − 1,2(1 − w²) + 0,5(1 − w)²', '= 2,7w² + 1·w + 0,3', 'Grado 2, todos positivos → ESTABLE'], d: 11, cap: 'Curiosidad: 2,7 es P(−1) y 0,3 es P(1).' },
+  { t: 'end', items: ['z = (1 + w)/(1 − w)', 'Multiplica por (1 − w)ⁿ', 'Routh en w'], d: 6 } ] },
+{ id: 't6-especificaciones', tema: 'T6', title: 'De ζ y ωₙ a polos en z', link: 'tema-6.html', scenes: [
+  { t: 'steps', head: 'ζ = 0,5,  ωₙ = 2 rad/s,  T = 0,2 s', items: ['En s: −ζωₙ ± jωₙ√(1 − ζ²) = −1 ± 1,73j', 'Módulo en z: r = e^{−1·0,2} = 0,82', 'Ángulo: θ = 1,73·0,2 = 0,35 rad (19,8°)', 'z = 0,77 ± 0,28j'], d: 11, cap: 'Siempre lo mismo: pasa a s y aplica z = e^{sT}.' },
+  { t: 'circle', head: 'Los polos deseados', poles: [[.77, .28], [.77, -.28]], d: 7, cap: 'Cerca del 1 y con poco ángulo: lento y poco oscilante, como pide ζ = 0,5.' },
+  { t: 'table', head: 'Leer las especificaciones', rows: [['Rapidez', 'r = e^{−ζωₙT}'], ['Oscilación', 'θ = ωₙ√(1 − ζ²)·T'], ['Muestras por ciclo', '2π/θ ≈ 18'], ['Asentamiento 2 %', '4/(ζωₙ) = 4 s = 20 T']], d: 9, cap: 'Si sale menos de unas 8 muestras por ciclo, T es demasiado grande.' },
+  { t: 'end', items: ['Especificación → polo en s', 'z = e^{sT}', 'r: rapidez · θ: oscilación'], d: 6 } ] },
+{ id: 't6-tipos', tema: 'T6', title: 'Error ante rampa: Kᵥ', link: 'tema-6.html', scenes: [
+  { t: 'table', head: 'Error según el tipo (polos en z = 1)', rows: [['tipo 0', '1/(1 + Kₚ)  ·  ∞'], ['tipo 1', '0  ·  1/Kᵥ'], ['tipo 2', '0  ·  0'], ['error ante', 'escalón · rampa', 'c4']], d: 10, cap: 'Cada integrador quita un escalón de dificultad.' },
+  { t: 'formula', label: 'La constante de velocidad', f: 'Kᵥ = lím_{z→1} (1 − z^{−1})·G_{c}(z)G(z) / T', fs: 28, note: 'El /T es lo que la distingue de la de continuo.', d: 8, cap: 'Error ante rampa unitaria: e∞ = 1/Kᵥ.' },
+  { t: 'steps', head: 'El ejemplo clásico, T = 1', items: ['(1 − z^{−1}) cancela el (z − 1)', 'En z = 1: K·0,632/0,632 = K', 'Kᵥ = K,  e∞ = 1/K', 'Pero estable solo si K < 2,39'], d: 10, cap: 'Más K, menos error… hasta que el lazo se vuelve inestable.' },
+  { t: 'end', items: ['Tipo = polos en z = 1', 'Kᵥ = lím (1 − z^{−1})GcG/T', 'e rampa = 1/Kᵥ'], d: 6 } ] },
 /* ================= T7 ================= */
 { id: 't7-tustin', tema: 'T7', title: 'Tustin en 40 s', link: 'lecciones.html#l-tustin', scenes: [
   { t: 'formula', label: 'Diseñas en s y pasas a z', f: 's = (2/T)·(z − 1)/(z + 1)', note: 'Sustituyes s en el controlador continuo y simplificas.', d: 7, cap: 'Es el método de emulación más usado.' },
@@ -137,6 +206,17 @@ window.REELS = [
   { t: 'formula', label: 'Eliges el lazo cerrado H(z) que quieres', f: 'G_{c} = (1/G)·H/(1 − H)', note: 'Y despejas el controlador. Eso es Ragazzini.', d: 7, cap: 'Síntesis directa: primero el resultado, luego el controlador.' },
   { t: 'formula', label: 'Deadbeat: llegar en d muestras', f: 'H(z) = z^{−d}', note: 'Con G = (1 − p)/(z − p) y d = 1:', f2: 'G_{c} = (z − p)/((1 − p)(z − 1))', d: 9, cap: 'Tiene un integrador (z − 1): sin él no habría error cero.' },
   { t: 'stems', head: 'Respuesta al escalón: y[k] = 1[k − 1]', rows: [{ label: 'y[k]', v: [0, 1, 1, 1, 1, 1, 1, 1], c: 'c6', max: 1.3, vals: ['0', '1', '1', '1', '', '', '', ''] }], d: 7, cap: 'Llega en una sola muestra y se queda. Ojo: la señal de control puede ser enorme.' },
-  { t: 'end', items: ['G_{c} = (1/G)·H/(1 − H)', 'Deadbeat: H = z^{−d}', 'Necesita integrador'], d: 6 } ] }
+  { t: 'end', items: ['G_{c} = (1/G)·H/(1 − H)', 'Deadbeat: H = z^{−d}', 'Necesita integrador'], d: 6 } ] },
+{ id: 't7-emulacion', tema: 'T7', title: 'Euler, Euler atrás o Tustin', link: 'tema-7.html#t7-diseno-por-emulacion-programa-7-1-priori', scenes: [
+  { t: 'table', head: 'Tres sustituciones de s', rows: [['Euler adelante', 's = (z − 1)/T'], ['Euler atrás', 's = (z − 1)/(Tz)'], ['Tustin', 's = (2/T)(z − 1)/(z + 1)']], d: 8, cap: 'Las tres aproximan la derivada; cambian en qué parte del plano z dejan los polos.' },
+  { t: 'table', head: 'C(s) = 1/(s + 1),  T = 0,1', rows: [['Euler adelante', '0,1/(z − 0,9)'], ['Euler atrás', '0,091z/(z − 0,909)'], ['Tustin', '0,048(z + 1)/(z − 0,905)'], ['Exacto e^{−T}', 'polo en 0,905', 'c6']], d: 10, cap: 'Con T pequeño las tres se parecen; Tustin es la más cercana.' },
+  { t: 'steps', head: 'Lo que pregunta el examen', items: ['Euler adelante: puede volver inestable algo estable', 'Euler atrás: siempre estable, pero deforma', 'Tustin: estable ⇔ estable, sin aliasing', 'Comprueba ganancia estática: C(z = 1) = C(s = 0)'], d: 10, cap: 'Las tres cumplen la última: en z = 1 dan lo mismo que en s = 0.' },
+  { t: 'end', items: ['Adelante: riesgo de inestabilidad', 'Atrás: siempre estable', 'Tustin: la más usada'], d: 6 } ] },
+{ id: 't7-receta', tema: 'T7', title: 'Diseño completo en 4 pasos', link: 'tema-7.html#t7-receta', scenes: [
+  { t: 'steps', head: 'La receta de examen', items: ['Planta con ZOH a z', 'Elige K por la especificación de error', 'Comprueba estabilidad con Jury', 'Mira dónde quedan los polos'], d: 9, cap: 'Las tres primeras ya las has visto; la cuarta es la que más se olvida.' },
+  { t: 'steps', head: 'Piden error ante rampa ≤ 0,5', items: ['G = (0,368z + 0,264)/((z − 1)(z − 0,368))', 'Kᵥ = K ≥ 2 → K = 2', 'Jury: 0 < K < 2,39 → estable ✓', 'P(z) = z² − 0,632z + 0,896'], d: 10, cap: 'Cumple el error y es estable. ¿Hemos terminado?' },
+  { t: 'circle', head: 'K = 2: polos en 0,32 ± 0,89j', poles: [[.316, .893], [.316, -.893]], readout: function () { return '|z| = 0,95   muy oscilante'; }, d: 8, cap: 'Están casi en el borde: oscila mucho. Hace falta un compensador además de K.' },
+  { t: 'end', items: ['Error → K', 'Jury → ¿estable?', 'Polos → ¿bien amortiguado?'], d: 6 } ] }
+
 ];
 })();
