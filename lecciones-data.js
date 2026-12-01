@@ -2,6 +2,12 @@
    (con su voz) y se paran a preguntar al acabar cada parte. Necesita reels-data.js y reels-voz.js. */
 (function () {
 var Q = {
+ 'b-geom-finita': ['¿Cuánto vale 1 + 2 + 4 + 8 + 16?', ['31', '32', '30'], 0, 'r = 2, N = 5: (1 − 2⁵)/(1 − 2) = (1 − 32)/(−1) = 31.'],
+ 'b-geom-infinita': ['¿Cuánto vale Σ (0,8)ⁿ desde n = 0 hasta ∞?', ['5', '0,8', 'No converge'], 0, '|0,8| < 1, así que vale 1/(1 − 0,8) = 1/0,2 = 5.'],
+ 'b-geom-usos': ['x[n] = 3ⁿ·1[n]. ¿Cuál es su ROC?', ['|z| > 3', '|z| < 3', '|z| > 1/3'], 0, 'La serie Σ(3/z)ⁿ converge si |3/z| < 1, es decir |z| > 3.'],
+ 'b-triangular': ['La desigualdad triangular dice que…', ['|a + b| ≤ |a| + |b|', '|a + b| ≥ |a| + |b|', '|a·b| ≤ |a| + |b|'], 0, 'Las cancelaciones solo pueden reducir el módulo de la suma.'],
+ 'b-complejos': ['Polo en z = 0,3 + 0,4j. ¿Su módulo?', ['0,5: estable', '0,7: estable', '1: límite'], 0, '√(0,09 + 0,16) = √0,25 = 0,5.'],
+ 'b-fracciones': ['1/((z − 2)(z − 1)) = A/(z − 2) + B/(z − 1). ¿Cuánto vale A?', ['1', '−1', '2'], 0, 'Tapa (z − 2) y pon z = 2: 1/(2 − 1) = 1.'],
  't1-cuantizar': ['Un A/D de 3 bits con rango ±1,5 V. ¿Cuánto vale el escalón Δ?', ['0,375 V', '0,5 V', '0,1875 V'], 0, 'Δ = 2A/2ᵇ = 3/8 = 0,375 V. El error máximo es la mitad: 0,1875 V.'],
  't1-periodica': ['¿Es periódica x[n] = cos(0,4πn)?', ['Sí, N = 5', 'Sí, N = 10', 'No'], 0, 'Ω/2π = 0,2 = 1/5: racional, periodo N = 5.'],
  't1-parimpar': ['¿Cuánto vale siempre la parte impar en n = 0?', ['x[0]', '0', 'x[0]/2'], 1, 'x_{i}[0] = (x[0] − x[0])/2 = 0.'],
@@ -46,10 +52,11 @@ var Q = {
  't7-receta': ['Cumples el error y Jury dice estable. ¿Qué falta comprobar?', ['El amortiguamiento (dónde están los polos)', 'Nada', 'El aliasing'], 0, 'Polos casi en el borde ⇒ oscila mucho.']
 };
 var L = [
+ ['l-base', 'Base', 'Las matemáticas que necesitas', 'tema-1-2.html', ['b-geom-finita', 'b-geom-infinita', 'b-geom-usos', 'b-triangular', 'b-complejos', 'b-fracciones']],
  ['l-t1', 'T1–2', 'Señales y sistemas discretos', 'tema-1-2.html', ['t1-cuantizar', 't1-periodica', 't1-parimpar', 't2-propiedades', 't1-autofuncion']],
- ['l-t2', 'T1–2', 'Sistemas LTI: ecuación, convolución y BIBO', 'tema-1-2.html', ['t1-diferencias', 't2-convolucion', 't2-bibo']],
+ ['l-t2', 'T1–2', 'Sistemas LTI: ecuación, convolución y BIBO', 'tema-1-2.html', ['t1-diferencias', 'b-geom-infinita', 't2-convolucion', 't2-bibo']],
  ['l-t3', 'T3', 'Muestreo, Shannon y reconstrucción', 'tema-3.html', ['t3-fourier', 't3-espectro', 't3-aliasing', 't3-reconstruir', 't3-practico']],
- ['l-t4a', 'T4', 'La transformada Z y su ROC', 'tema-4.html', ['t4-z', 't4-directa', 't4-roc']],
+ ['l-t4a', 'T4', 'La transformada Z y su ROC', 'tema-4.html', ['t4-z', 'b-geom-usos', 't4-directa', 'b-triangular', 't4-roc']],
  ['l-t4b', 'T4', 'Z inversa y ecuaciones en diferencias', 'tema-4.html', ['t4-inversa', 't4-division', 't4-final', 't4-condiciones']],
  ['l-t5a', 'T5', 'De continuo a discreto: FT pulso', 'tema-5.html', ['t5-muestreadores', 't5-existe', 't5-zoh', 't5-residuos', 't5-mapa']],
  ['l-t5b', 'T5', 'Lazo cerrado, PID y entre muestras', 'tema-5.html', ['t5-lazo', 't5-pid', 't5-zmod']],

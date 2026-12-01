@@ -206,7 +206,42 @@ var G = {
  'Así se resuelve un diseño completo en el examen: pasas la planta con su retenedor a z, eliges la ganancia para cumplir el error, compruebas estabilidad, y al final miras dónde han quedado los polos. Este último paso es el que más se olvida.',
  'Supongamos que piden un error ante rampa de como mucho cero coma cinco. La constante de velocidad es K, así que K tiene que ser dos. Jury dice que es estable hasta dos coma treinta y nueve, así que dos vale. Parece que hemos terminado.',
  'Pero mira los polos: tienen módulo cero coma noventa y cinco, casi en el borde del círculo. El sistema es estable, sí, pero oscila muchísimo. Para cumplir el error y además estar bien amortiguado hace falta un compensador.',
- 'Error para elegir K, Jury para la estabilidad, y los polos para ver si la respuesta es aceptable.']
+ 'Error para elegir K, Jury para la estabilidad, y los polos para ver si la respuesta es aceptable.'],
+'b-geom-finita': [
+ 'Esta suma aparece en casi todos los temas: en estabilidad, en la transformada Z y en la convolución. Se llama geométrica porque cada término es el anterior multiplicado por el mismo número r, la razón.',
+ 'El truco para sumarla es muy bonito. Escribes S, y debajo escribes r por S, que es la misma suma desplazada un puesto. Si restas una de otra, todos los términos del medio se cancelan por parejas. Solo sobreviven el uno del principio y el r elevado a N del final. Despejando S, sale uno menos r elevado a N, entre uno menos r.',
+ 'Esta es la fórmula general. Una forma de recordarla: el primer término, menos el que vendría justo después del último, todo dividido entre uno menos la razón. Y el caso especial: si r vale uno, todos los términos son unos y la suma es simplemente N.',
+ 'Compruébalo siempre con un ejemplo pequeño. Con r cero coma cinco y cuatro términos, a mano sale uno coma ochocientos setenta y cinco. Con la fórmula: uno menos cero coma cinco a la cuarta, entre cero coma cinco. Lo mismo.',
+ 'Resta S menos r S, se cancela el centro, y despejas. Y si la razón es uno, la suma es N.'],
+'b-geom-infinita': [
+ 'Ahora sumamos infinitos términos. Partimos de la fórmula finita y miramos qué pasa cuando N crece. Lo único que cambia con N es r elevado a N, así que todo depende de ese término.',
+ 'Mira las sumas parciales con r igual a cero coma cinco: uno, uno coma cinco, uno coma setenta y cinco… Cada vez recorres la mitad de lo que falta para llegar a dos. Te acercas tanto como quieras, pero nunca lo pasas. El límite es dos.',
+ 'Aquí está la desigualdad clave. Si el módulo de r es menor que uno, r elevado a N se va a cero y la suma vale uno entre uno menos r. Si el módulo de r es uno o mayor, r elevado a N no se apaga y la suma no converge. Esta desigualdad, módulo de r menor que uno, es exactamente la que da la región de convergencia de la Z y la estabilidad BIBO.',
+ 'Practica con estos. Razón cero coma cinco, suma dos. Razón negativa, menos cero coma cinco, también converge, porque lo que importa es el módulo: uno entre uno coma cinco. Cero coma nueve da diez: muy cerca de uno, la suma se hace grande. Y con r igual a uno o a menos uno no converge: o crece sin fin o va saltando.',
+ 'Si la suma no empieza en cero sino en k, sacas factor común r elevado a k, y lo que queda dentro es la suma de siempre. Así que es r elevado a k entre uno menos r.',
+ 'Uno entre uno menos r, solo si el módulo de r es menor que uno, y si empieza en k, multiplicas por r elevado a k.'],
+'b-geom-usos': [
+ 'Vamos a ver los tres sitios donde te la vas a encontrar. Primero, la estabilidad. Para saber si h igual a a elevado a n es estable, sumas los módulos. Eso es una geométrica de razón módulo de a. Converge si el módulo de a es menor que uno, y entonces el sistema es estable.',
+ 'Segundo, la transformada Z. Cuando escribes la definición, a elevado a n por z a la menos n se junta en un solo paréntesis elevado a n. Es una geométrica de razón a entre z. La condición de convergencia, módulo de a entre z menor que uno, despejada, es módulo de z mayor que módulo de a: esa es la región de convergencia.',
+ 'Tercero, la convolución de dos exponenciales. Al sacar factor común b elevado a n, lo que queda dentro es una geométrica finita de razón a entre b, con n más uno términos. Aplicas la fórmula finita, simplificas, y sale la expresión que viene en el formulario.',
+ 'En estabilidad la razón es el módulo de a; en la Z es a entre z y su condición es la ROC; y en la convolución se usa la finita.'],
+'b-triangular': [
+ 'La desigualdad triangular dice que el módulo de una suma nunca es mayor que la suma de los módulos. El nombre viene de los triángulos: un lado nunca puede medir más que los otros dos juntos. Solo hay igualdad cuando los dos números apuntan en la misma dirección.',
+ 'Con muchos términos se aplica una y otra vez: el módulo de la suma es menor o igual que la suma de los módulos. La intuición es que, cuando sumas, los términos se pueden cancelar entre sí, y eso solo hace la suma más pequeña. Ojo, al revés no se cumple.',
+ 'Así se demuestra el criterio BIBO. Escribes la salida como la convolución y le tomas el módulo. Por la desigualdad triangular, es menor o igual que la suma de módulos. Como la entrada está acotada por M, cada módulo de x es como mucho M, y lo sacas fuera. Queda M por la suma de los módulos de h. Si esa suma es finita, la salida está acotada. Ya está demostrado.',
+ 'Y otra consecuencia muy útil. Si acotas la transformada Z igual, la cota solo depende del módulo de z, no de su ángulo. Así que si la serie converge en un punto, converge en todo el círculo de ese radio. Por eso las regiones de convergencia siempre son círculos o anillos.',
+ 'El módulo de una suma es como mucho la suma de módulos; con ella se demuestra BIBO y se explica la forma de la ROC.'],
+'b-complejos': [
+ 'En este temario los polos son números complejos, y casi siempre te interesan en forma de módulo y ángulo. El módulo es la distancia al origen, la raíz de a al cuadrado más b al cuadrado. El ángulo, el arco tangente de b entre a. En el plano z, el módulo dice si el polo es estable y el ángulo cuánto oscila.',
+ 'Estas reglas se usan todo el tiempo. e elevado a j theta tiene módulo uno, siempre está sobre el círculo. Al multiplicar complejos, los módulos se multiplican y los ángulos se suman. Al dividir, los módulos se dividen.',
+ 'Un ejemplo de examen: cero coma seis más menos cero coma ocho j. El módulo es la raíz de cero coma treinta y seis más cero coma sesenta y cuatro, que es uno. Está justo en el círculo: ni crece ni decae, oscila para siempre. Es el límite de estabilidad.',
+ 'Y esto explica el filtro rápido de estabilidad. El término independiente entre el principal es el producto de todas las raíces. En módulo, es el producto de sus módulos. Si todos fueran menores que uno, el producto también lo sería. Así que si te sale uno o más, seguro que hay algún polo fuera.',
+ 'Módulo y ángulo; multiplicar es multiplicar módulos; y el módulo menor que uno es estabilidad.'],
+'b-fracciones': [
+ 'Las fracciones simples sirven para partir una función complicada en sumandos que tienen un solo polo cada uno, porque esos ya sabes invertirlos con la tabla.',
+ 'El método más rápido es el de tapar. Para calcular A, tapas el factor z menos uno en el denominador y sustituyes z igual a uno en lo que queda: uno entre uno menos cero coma cinco, dos. Para B, tapas z menos cero coma cinco y pones z igual a cero coma cinco: sale menos dos. Puedes comprobar que, sumando, vuelves al original.',
+ 'Hay casos especiales. Con un polo doble aparecen dos sumandos: el del cuadrado se tapa igual, y el otro se saca derivando o dando un valor a z. Con polos complejos, salen conjugados, así que calculas uno y el otro es su conjugado. Y si el numerador tiene grado mayor o igual que el denominador, primero divides.',
+ 'Tapar y sustituir, comprobar sumando, y en la Z, dividir entre z antes de empezar.']
 };
 (window.REELS || []).forEach(function (r) { var g = G[r.id]; if (!g) return; r.scenes.forEach(function (s, i) { if (g[i]) s.say = g[i]; }); });
 })();

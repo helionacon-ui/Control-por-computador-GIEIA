@@ -6,6 +6,42 @@ var PI = Math.PI;
 function sq(N) { return function (t) { var th = t * 4 * PI, v = 0; for (var k = 0; k < N; k++) v += Math.sin((2 * k + 1) * th) / (2 * k + 1); return 4 / PI * v; }; }
 var K = function (u) { return 3 * u; };
 window.REELS = [
+/* ================= Base matemática ================= */
+{ id: 'b-geom-finita', tema: 'Base', title: 'Suma geométrica finita', link: 'tema-1-2.html', scenes: [
+  { t: 'title', kick: 'BASE', text: '1 + r + r² + … + r^{N−1}', ts: 36, sub: 'La suma que aparece en todo el temario', d: 5, cap: 'Cada término es el anterior multiplicado por r: eso la hace geométrica.' },
+  { t: 'steps', head: 'El truco: restarla consigo misma', items: ['S = 1 + r + r² + … + r^{N−1}', 'r·S = r + r² + … + r^{N−1} + r^{N}', 'S − r·S = 1 − r^{N}  (todo lo de en medio se va)', 'S = (1 − r^{N}) / (1 − r)'], d: 13, cap: 'Al restar, solo sobreviven el primer término de S y el último de r·S.' },
+  { t: 'formula', label: 'Fórmula general', f: 'Σ_{n=0}^{N−1} rⁿ = (1 − r^{N}) / (1 − r)', note: 'Válida para cualquier r ≠ 1. Si r = 1, todos los términos valen 1 y la suma es N.', d: 8, cap: 'Regla para recordarla: (primero − el que vendría después) / (1 − razón).' },
+  { t: 'table', head: 'Compruébalo: r = 0,5 y N = 4', rows: [['A mano', '1 + 0,5 + 0,25 + 0,125'], ['Suma', '1,875'], ['Fórmula', '(1 − 0,5⁴)/(1 − 0,5)'], ['= 0,9375/0,5', '1,875 ✓', 'c6']], d: 9, cap: 'Siempre que puedas, comprueba con los dos o tres primeros términos.' },
+  { t: 'end', items: ['S − rS elimina el centro', 'S = (1 − r^{N})/(1 − r)', 'Si r = 1: S = N'], d: 6 } ] },
+{ id: 'b-geom-infinita', tema: 'Base', title: 'Suma geométrica infinita y |r| < 1', link: 'tema-1-2.html', scenes: [
+  { t: 'formula', label: '¿Qué pasa si N → ∞?', f: 'S_{N} = (1 − r^{N}) / (1 − r)', note: 'Todo depende de r^{N}: si se hace 0, la suma tiene límite; si no, no.', d: 8, cap: 'El único término que cambia con N es r^{N}.' },
+  { t: 'stems', head: 'Sumas parciales con r = 0,5', rows: [{ label: 'S_{N}', v: [1, 1.5, 1.75, 1.875, 1.9375, 1.969, 1.984, 1.992], c: 'c2', max: 2.2, vals: ['1', '1,5', '1,75', '1,88', '1,94', '', '', ''], curve: function () { return 2; }, cc: 'c4' }], d: 9, cap: 'Cada paso recorre la mitad de lo que falta hasta 2, pero nunca lo pasa.' },
+  { t: 'formula', label: 'La condición de convergencia', f: 'Σ_{n=0}^{∞} rⁿ = 1/(1 − r)   ⇔   |r| < 1', note: 'Con |r| < 1, r^{N} → 0. Con |r| ≥ 1 no tiende a 0 y la suma no converge.', d: 9, cap: 'Esta desigualdad, |r| < 1, es la que da la ROC de la Z y la estabilidad BIBO.' },
+  { t: 'table', head: 'Practica', rows: [['r = 0,5', '1/0,5 = 2', 'c6'], ['r = −0,5', '1/1,5 = 0,667', 'c6'], ['r = 0,9', '1/0,1 = 10', 'c6'], ['r = 1', 'crece sin fin: ∞', 'bad'], ['r = −1', '1, 0, 1, 0…: no converge', 'bad']], d: 10, cap: 'Cuanto más cerca de 1, más grande la suma: el sistema «tarda» más en olvidar.' },
+  { t: 'formula', label: 'Si empieza en n = k', f: 'Σ_{n=k}^{∞} rⁿ = r^{k} / (1 − r)', note: 'Saca factor común r^{k} y lo que queda es la suma de siempre.', d: 8, cap: 'Ejemplo: Σ desde 2 de 0,5ⁿ = 0,25/0,5 = 0,5.' },
+  { t: 'end', items: ['Σ rⁿ = 1/(1 − r)', 'Solo si |r| < 1', 'Desde k: r^{k}/(1 − r)'], d: 6 } ] },
+{ id: 'b-geom-usos', tema: 'Base', title: 'Dónde aparece la suma geométrica', link: 'tema-4.html', scenes: [
+  { t: 'steps', head: '1 · Estabilidad BIBO de h = aⁿ·1[n]', items: ['Σ|h[n]| = Σ |a|ⁿ', 'Es geométrica con r = |a|', 'Converge ⇔ |a| < 1', 'Vale 1/(1 − |a|) → estable'], d: 10, cap: 'Por eso un polo con |a| < 1 es estable: la serie de |h| converge.' },
+  { t: 'steps', head: '2 · Transformada Z de aⁿ·1[n]', items: ['X(z) = Σ aⁿ z^{−n} = Σ (a·z^{−1})ⁿ', 'Geométrica con r = a/z', 'Converge ⇔ |a/z| < 1 ⇔ |z| > |a|', 'X(z) = 1/(1 − a z^{−1}) = z/(z − a)'], d: 11, cap: 'La desigualdad |r| < 1, despejada, es la región de convergencia.' },
+  { t: 'steps', head: '3 · Convolución aⁿ ∗ bⁿ', items: ['y[n] = Σ_{k=0}^{n} aᵏ b^{n−k}', '= bⁿ · Σ_{k=0}^{n} (a/b)ᵏ  (finita, n + 1 términos)', '= bⁿ · (1 − (a/b)^{n+1}) / (1 − a/b)', '= (b^{n+1} − a^{n+1}) / (b − a)'], d: 12, cap: 'Aquí es la finita: va de 0 a n.' },
+  { t: 'end', items: ['BIBO: r = |a|', 'Z: r = a/z → ROC', 'Convolución: la finita'], d: 6 } ] },
+{ id: 'b-triangular', tema: 'Base', title: 'Desigualdad triangular', link: 'metodos-p1.html#p3', scenes: [
+  { t: 'formula', label: 'El módulo de una suma nunca supera la suma de módulos', f: '|a + b| ≤ |a| + |b|', note: 'Como en un triángulo: un lado nunca mide más que los otros dos juntos.', d: 8, cap: 'Funciona con reales y con complejos; se cumple con igualdad si apuntan en la misma dirección.' },
+  { t: 'formula', label: 'Con muchos términos', f: '|Σ x_{k}| ≤ Σ |x_{k}|', note: 'Aplicándola término a término. Ojo: al revés no vale.', d: 7, cap: 'Las cancelaciones solo pueden hacer la suma más pequeña, nunca más grande.' },
+  { t: 'steps', head: 'Así se demuestra BIBO', items: ['|y[n]| = |Σ h[k]·x[n − k]|', '≤ Σ |h[k]|·|x[n − k]|   (triangular)', '≤ Σ |h[k]|·M   (entrada acotada |x| ≤ M)', '= M·Σ|h[k]|: finita si Σ|h| < ∞'], d: 13, cap: 'Tres desigualdades seguidas y queda demostrado que la salida está acotada.' },
+  { t: 'steps', head: 'Y por qué la ROC son anillos', items: ['|Σ x[n] z^{−n}| ≤ Σ |x[n]|·|z|^{−n}', 'La cota solo depende de |z|, no del ángulo', 'Si converge en un punto, converge en todo su círculo', 'Por eso las ROC son círculos y anillos'], d: 12, cap: 'La convergencia de la Z depende del módulo de z, nunca de su ángulo.' },
+  { t: 'end', items: ['|a + b| ≤ |a| + |b|', 'BIBO: |y| ≤ M·Σ|h|', 'ROC: depende solo de |z|'], d: 6 } ] },
+{ id: 'b-complejos', tema: 'Base', title: 'Complejos: módulo y ángulo', link: 'tema-4.html', scenes: [
+  { t: 'formula', label: 'Un complejo es un módulo y un ángulo', f: 'z = r·e^{jθ} = r(cos θ + j sen θ)', note: 'r = |z| = √(a² + b²) y θ = atan(b/a) si z = a + jb.', d: 9, cap: 'En el plano z, el módulo decide si un polo es estable y el ángulo cuánto oscila.' },
+  { t: 'table', head: 'Reglas que se usan siempre', rows: [['|e^{jθ}|', '1 (está sobre el círculo)'], ['|z₁·z₂|', '|z₁|·|z₂|'], ['|z₁/z₂|', '|z₁| / |z₂|'], ['ángulo de z₁·z₂', 'θ₁ + θ₂']], d: 10, cap: 'Multiplicar complejos: multiplicas módulos y sumas ángulos.' },
+  { t: 'steps', head: 'Ejemplo: z = 0,6 ± 0,8j', items: ['r = √(0,36 + 0,64) = 1', 'Está justo sobre el círculo unidad', 'θ = atan(0,8/0,6) = 53,1°', 'Oscila sin crecer ni decaer: límite de estabilidad'], d: 11, cap: 'Con 0,3 ± 0,4j el módulo sería 0,5: estable.' },
+  { t: 'formula', label: 'Por qué funciona el filtro |a₀/aₙ|', f: '|a₀/aₙ| = |p₁|·|p₂|···|pₙ|', note: 'El término independiente es el producto de las raíces; en módulo, producto de módulos.', d: 8, cap: 'Si todos los |p| son < 1, el producto también: si sale ≥ 1, algún polo está fuera.' },
+  { t: 'end', items: ['z = r·e^{jθ}', '|z₁z₂| = |z₁||z₂|', 'r < 1 estable · θ: oscilación'], d: 6 } ] },
+{ id: 'b-fracciones', tema: 'Base', title: 'Fracciones simples en 30 s', link: 'tema-4.html#t4-receta-de-la-z-inversa', scenes: [
+  { t: 'formula', label: 'Separar en sumandos sencillos', f: '1/((z − 1)(z − 0,5)) = A/(z − 1) + B/(z − 0,5)', fs: 28, note: 'Cada sumando tiene un solo polo: se invierte con la tabla.', d: 8, cap: 'Es el paso clave de la Z inversa y de pasar de X(s) a X(z).' },
+  { t: 'steps', head: 'El truco de tapar', items: ['A: tapa (z − 1) y pon z = 1', 'A = 1/(1 − 0,5) = 2', 'B: tapa (z − 0,5) y pon z = 0,5', 'B = 1/(0,5 − 1) = −2'], d: 11, cap: 'Funciona para polos simples. Comprueba: 2/(z−1) − 2/(z−0,5) da el original.' },
+  { t: 'steps', head: 'Casos especiales', items: ['Polo doble (z − p)²: hay A/(z − p) + B/(z − p)²', 'B se tapa igual; A se saca derivando o con un valor de z', 'Polos complejos: salen conjugados, calcula uno', 'Grado arriba ≥ grado abajo: divide primero'], d: 11, cap: 'En la Z, divide X(z) entre z antes de empezar.' },
+  { t: 'end', items: ['Tapar y sustituir', 'Comprueba sumando', 'En Z: divide antes entre z'], d: 6 } ] },
 /* ================= T1–2 ================= */
 { id: 't1-cuantizar', tema: 'T1–2', title: 'Muestrear y cuantizar', link: 'tema-1-2.html', scenes: [
   { t: 'title', kick: 'TEMA 1', text: 'De la señal al número', sub: 'Dos pasos: tiempo y amplitud', d: 4, cap: 'Un ordenador no guarda señales continuas: guarda números.' },
