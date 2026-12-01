@@ -38,6 +38,12 @@ function nf(v,d){if(d===undefined)d=2;var s=(Math.abs(v)<5e-13?0:v).toFixed(d);r
 '.manim-bar input[type=range]{flex:1 1 140px;accent-color:var(--tc,var(--accent));min-width:120px}'+
 '.manim-t{font:13px/1 var(--mono,ui-monospace,monospace);color:var(--muted);min-width:62px;text-align:right}'+
 '.manim-cap{font:inherit;color:var(--fg,#16211d);margin:8px 4px 2px;min-height:2.9em}'+
+'.manim-q{border:1px solid var(--tc,var(--accent));border-radius:12px;padding:12px 14px;margin:8px 0;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,var(--surface,#fff))}'+
+'.manim-qq{margin:0 0 10px;max-width:none;text-align:left}.manim-qo{display:flex;flex-wrap:wrap;gap:8px}'+
+'.manim-qo button,.manim-qc{font:600 15px/1.3 var(--body,inherit);color:var(--fg);background:var(--bg,#f4f6f5);border:1px solid var(--line,#d5dcd9);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px;text-align:left}'+
+'.manim-qo button.ok{border-color:var(--c6,#2c8a52);background:color-mix(in srgb,var(--c6,#2c8a52) 18%,var(--bg,#fff))}.manim-qo button.ko{border-color:var(--warn,#b2482a);background:color-mix(in srgb,var(--warn,#b2482a) 15%,var(--bg,#fff))}'+
+'.manim-qf{margin:10px 0 0;max-width:none;text-align:left}.manim-qc{margin-left:6px;border-color:var(--tc,var(--accent));color:var(--tc,var(--accent))}'+
+'.manim-qp{font:12px var(--mono,ui-monospace,monospace);color:var(--muted);margin:6px 4px 0}'+
 '@media (max-width:560px){figure.fig.manim-fig{padding-left:6px!important;padding-right:6px!important}.manim-fig .manim{padding:0;margin-left:-2px;margin-right:-2px}}';
 document.head.appendChild(s);})();
 
@@ -82,6 +88,18 @@ function Player(el,spec){
   el.innerHTML='';el.setAttribute('role','group');el.setAttribute('aria-label','Animación: '+spec.title);
   var cv=document.createElement('canvas');cv.width=W*dpr;cv.height=H*dpr;cv.setAttribute('role','img');cv.setAttribute('aria-label',spec.alt||spec.title);el.appendChild(cv);
   var cap=document.createElement('p');cap.className='manim-cap';cap.setAttribute('aria-live','polite');el.appendChild(cap);
+  var qz=null,stops=spec.stops||[],asking=false;
+  if(stops.length){qz=document.createElement('div');qz.className='manim-q';qz.hidden=true;qz.setAttribute('aria-live','polite');el.appendChild(qz);
+    var prog=document.createElement('p');prog.className='manim-qp';el.insertBefore(prog,cap);}
+  function qprog(){if(!prog)return;var d=stops.filter(function(x){return x.ok;}).length;prog.textContent='Lección · '+stops.length+' preguntas · acertadas: '+d;}
+  function ask(st){asking=true;qz.hidden=false;var h='<p class="manim-qq"><b>Pregunta.</b> '+st.q+'</p><div class="manim-qo">'+st.o.map(function(o,i){return '<button type="button" data-i="'+i+'">'+o+'</button>';}).join('')+'</div><p class="manim-qf"></p>';
+    qz.innerHTML=h;var f=qz.querySelector('.manim-qf');
+    qz.querySelectorAll('.manim-qo button').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i'),ok=i===st.a;
+      qz.querySelectorAll('.manim-qo button').forEach(function(x,j){x.disabled=true;if(j===st.a)x.classList.add('ok');else if(j===i)x.classList.add('ko');});
+      if(ok&&st.ok===undefined)st.ok=true;if(!ok&&st.ok===undefined)st.ok=false;qprog();
+      f.innerHTML=(ok?'<b>¡Bien!</b> ':'<b>No exactamente.</b> ')+(st.why||'')+' <button type="button" class="manim-qc">Continuar ▶</button>';
+      f.querySelector('.manim-qc').addEventListener('click',function(){qz.hidden=true;asking=false;play();});f.querySelector('.manim-qc').focus();});});
+    var b0=qz.querySelector('.manim-qo button');if(b0)try{b0.focus({preventScroll:true});}catch(e){}}
   var bar=document.createElement('div');bar.className='manim-bar';
   bar.innerHTML='<button type="button" class="mp" aria-label="Reproducir">▶ Reproducir</button><button type="button" class="mr" aria-label="Volver a empezar">↺</button>'+
     '<input type="range" min="0" max="1000" value="0" aria-label="Posición de la animación"><span class="manim-t">0,0 s</span>'+
@@ -94,13 +112,15 @@ function Player(el,spec){
     if(spec.title)D.text(spec.title,W/2,40,{s:32,a:'center',c:C.y,bold:true});
     spec.draw(D,t);var c=spec.cap(t).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>');if(c!==lastCap){cap.innerHTML=c;lastCap=c;}
     rg.value=Math.round(t/spec.dur*1000);tl.textContent=nf(t,1)+' s';}
-  function frame(ts){if(!playing)return;var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;t+=dt*speed;
+  function frame(ts){if(!playing)return;var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;var nt=t+dt*speed;
+    for(var si=0;si<stops.length;si++){var st=stops[si];if(!st.done&&t<st.t&&nt>=st.t){st.done=true;t=st.t;pause();render();ask(st);return;}}
+    t=nt;
     if(t>=spec.dur){t=spec.loop===false?spec.dur:0;if(spec.loop===false){pause();render();return;}}render();requestAnimationFrame(frame);}
-  function play(){if(playing)return;if(t>=spec.dur)t=0;playing=true;last=0;bp.textContent='⏸ Pausa';bp.setAttribute('aria-label','Pausa');requestAnimationFrame(frame);}
+  function play(){if(playing)return;if(asking&&qz){qz.hidden=true;asking=false;}if(t>=spec.dur){t=0;stops.forEach(function(x){x.done=false;});}playing=true;last=0;bp.textContent='⏸ Pausa';bp.setAttribute('aria-label','Pausa');requestAnimationFrame(frame);}
   function pause(){playing=false;bp.textContent='▶ Reproducir';bp.setAttribute('aria-label','Reproducir');}
   bp.addEventListener('click',function(){playing?pause():play();});
-  br.addEventListener('click',function(){t=0;render();play();});
-  rg.addEventListener('input',function(){t=rg.value/1000*spec.dur;render();});
+  br.addEventListener('click',function(){t=0;stops.forEach(function(x){x.done=false;x.ok=undefined;});if(qz){qz.hidden=true;asking=false;}qprog();render();play();});
+  rg.addEventListener('input',function(){t=rg.value/1000*spec.dur;stops.forEach(function(x){x.done=x.t<t;});render();});
   sp.addEventListener('change',function(){speed=+sp.value;});
   var bv=bar.querySelector('.mv');if(!(window.MediaRecorder&&cv.captureStream))bv.style.display='none';
   bv.addEventListener('click',function(){if(bv.disabled)return;pause();var VW=1080,VH=1920,off=document.createElement('canvas');off.width=VW;off.height=VH;var o=off.getContext('2d');
@@ -117,12 +137,12 @@ function Player(el,spec){
     requestAnimationFrame(step);});
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.55){if(!reduce&&!el.__auto){el.__auto=true;play();}}else if(!e.isIntersecting&&playing)pause();});},{threshold:[0,.55]});io.observe(el);}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.55){if(!reduce&&!el.__auto&&!spec.lesson){el.__auto=true;play();}}else if(!e.isIntersecting&&playing)pause();});},{threshold:[0,.55]});io.observe(el);}
   window.addEventListener('resize',function(){var c=cv.clientWidth||W;if(c!==cw0){cw0=c;if(!playing)render();}});
   try{new MutationObserver(function(){snap=null;if(!playing)render();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){snap=null;if(!playing)render();});}catch(e){}
   /* estado inicial: un fotograma representativo */
-  t=spec.poster||0;render();t=spec.poster||0;
+  t=spec.poster||0;render();t=spec.poster||0;if(spec.lesson){t=0;render();qprog();bp.textContent='▶ Empezar la lección';}
   if(document.fonts&&document.fonts.load){document.fonts.ready.then(function(){snap=null;if(!playing)render();}).catch(function(){});}
 }
 
@@ -445,6 +465,32 @@ var schurA={title:'Schur‑Cohn paso a paso',H:690,dur:27,poster:12,alt:'Tabla d
  }};
 
 var SPECS={fourier:four,conv:conv,alias:alia,smap:smap,zoh:zoh,rloc:rloc,tustin:tust,schur:schurA};
+function lesson(base,title,stops){var o={};for(var k in base)o[k]=base[k];o.title=title;o.stops=stops;o.lesson=true;o.loop=false;o.poster=0;return o;}
+SPECS['l-conv']=lesson(conv,'Lección · Convolución',[
+ {t:5.45,q:'Al deslizar un rectángulo unidad sobre otro y medir el área común, ¿qué forma dibuja f ∗ g?',o:['Otro rectángulo','Un triángulo','Una exponencial'],a:1,why:'El solape crece de 0 a 1 y vuelve a 0: un triángulo de base 2.'},
+ {t:23.9,q:'x = [1, 2, 3] y h = [1, −1, 2]. ¿Cuántas muestras tiene y = x ∗ h?',o:['3','5','6'],a:1,why:'Longitud 3 + 3 − 1 = 5.'}]);
+SPECS['l-alias']=lesson(alia,'Lección · Muestreo y aliasing',[
+ {t:7.35,q:'Muestreas a fs = 10 Hz. ¿Hasta qué frecuencia de la señal se ve bien?',o:['Hasta 5 Hz','Hasta 10 Hz','Hasta 20 Hz'],a:0,why:'Hasta fs/2 = 5 Hz, la frecuencia de Nyquist (Shannon: fs > 2·fmáx).'},
+ {t:7.85,q:'Ahora la señal es de 8 Hz y fs sigue en 10 Hz. ¿Qué frecuencia parecen tener las muestras?',o:['8 Hz','2 Hz','18 Hz'],a:1,why:'Se pliega: |8 − 10| = 2 Hz. Eso es el aliasing.'},
+ {t:9.8,q:'¿Y si la señal tiene justo f = fs = 10 Hz?',o:['Se ve a 10 Hz','Parece una constante','Parece de 5 Hz'],a:1,why:'Cada muestra cae en el mismo punto del periodo: todas valen igual (0 Hz).'}]);
+SPECS['l-smap']=lesson(smap,'Lección · Del plano s al plano z',[
+ {t:1.15,q:'z = e^{sT}. Si aumento ω (la parte imaginaria del polo en s), ¿qué le pasa al polo en z?',o:['Gira (cambia el ángulo)','Se aleja del origen','No cambia'],a:0,why:'El ángulo en z es θ = ωT: la respuesta oscila más rápido.'},
+ {t:12.45,q:'Si σ = 0 (polo sobre el eje imaginario en s), ¿dónde cae en z?',o:['Dentro del círculo','Sobre el círculo unidad','Fuera'],a:1,why:'|z| = e^{σT} = 1: oscilación mantenida, límite de estabilidad.'},
+ {t:13.95,q:'¿Y con σ > 0?',o:['Fuera del círculo: inestable','Dentro: estable','En el origen'],a:0,why:'|z| = e^{σT} > 1: la respuesta crece.'}]);
+SPECS['l-zoh']=lesson(zoh,'Lección · El retenedor de orden cero',[
+ {t:2.95,q:'Entre dos muestras, ¿qué hace un D/A con retenedor de orden cero?',o:['Une las muestras con rectas','Mantiene el último valor','Pone la salida a cero'],a:1,why:'Mantiene el valor hasta la muestra siguiente: una escalera.'},
+ {t:10.95,q:'De media, ¿cuánto retrasa la escalera respecto a la señal?',o:['T/2','T','Nada'],a:0,why:'Va T/2 por detrás: por eso resta fase ≈ ωT/2.'},
+ {t:13.95,q:'Al discretizar una planta con ZOH, G(z) es…',o:['(1 − z⁻¹)·Z{G(s)/s}','Z{G(s)}','Z{G(s)}/(1 − z⁻¹)'],a:0,why:'El (1 − z⁻¹) es lo que queda del (1 − e^{−sT}) del ZOH.'}]);
+SPECS['l-schur']=lesson(schurA,'Lección · Schur‑Cohn',[
+ {t:4.95,q:'Filtro pasado (0,09 < 1). ¿Qué es p*, la siguiente fila?',o:['Los mismos coeficientes al revés','La derivada de p','p con los signos cambiados'],a:0,why:'p* = 0,09 z³ − 0,21 z² − 1,4 z + 1.'},
+ {t:7.95,q:'¿Cuánto vale k?',o:['0,09','11,1','−1,4'],a:0,why:'k = a₀/aₙ = 0,09/1, con su signo.'},
+ {t:21.45,q:'Al final queda p₂ = 0,9848 z − 1,4981. ¿Es estable?',o:['Sí','No'],a:1,why:'|a₀/a₁| = 1,52 ≥ 1: inestable (una raíz es 1,5).'}]);
+SPECS['l-rloc']=lesson(rloc,'Lección · Lugar de las raíces en z',[
+ {t:4.15,q:'Al subir K, ¿qué hacen los dos polos reales de lazo cerrado?',o:['Se juntan y se vuelven un par complejo','Se separan por el eje real','No se mueven'],a:0,why:'Al hacerse complejos aparece el sobreimpulso.'},
+ {t:9.25,q:'El término independiente del polinomio es 0,368 + 0,264K. ¿Para qué K tocan los polos el círculo?',o:['K ≈ 1','K ≈ 2,39','K ≈ 26,3'],a:1,why:'0,368 + 0,264K = 1 ⇒ K ≈ 2,39 (K crítica).'}]);
+SPECS['l-tustin']=lesson(tust,'Lección · Tustin y el warping',[
+ {t:6.1,q:'Con muestreo exacto (z = e^{jωT}), al pasar ω de π/T, ¿qué hace el punto en z?',o:['Da la vuelta y repite puntos (aliasing)','Se para en −1','Sale del círculo'],a:0,why:'Frecuencias distintas caen en el mismo z.'},
+ {t:17.6,q:'¿Conserva Tustin la estabilidad de un diseño continuo?',o:['Sí','No'],a:0,why:'Lleva todo el semiplano izquierdo al interior del círculo, sin aliasing; a cambio deforma las frecuencias altas.'}]);
 var LIO=!window.MANIM_EAGER&&'IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){LIO.unobserve(e.target);var el=e.target,s=SPECS[el.getAttribute('data-anim')];el.style.aspectRatio='';el.style.minHeight='';if(s)Player(el,s);}});},{rootMargin:'400px 0px'}):null;
 function init(){document.querySelectorAll('.manim[data-anim]').forEach(function(el){if(el.__p)return;var s=SPECS[el.getAttribute('data-anim')];if(!s)return;el.__p=true;
   if(LIO){el.style.aspectRatio=W+' / '+(s.H+150);LIO.observe(el);}else Player(el,s);});}

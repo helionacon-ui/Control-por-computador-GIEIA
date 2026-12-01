@@ -1,26 +1,25 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>T1–2 · Señales y sistemas · Control por Computador</title>
-<meta name="description" content="Apuntes de Control por Computador (GIEyA): T1–2 · Señales y sistemas">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0d6e5a">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CxC">
-
+<meta content="Apuntes de Control por Computador (GIEyA): T1–2 · Señales y sistemas" name="description"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#0d6e5a" name="theme-color"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="CxC" name="apple-mobile-web-app-title"/>
 <script>
 window.MathJax={loader:{load:['ui/lazy']}, tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
-<link rel="stylesheet" href="style.css?v=20261201d">
+<link href="style.css?v=20261201d" rel="stylesheet"/>
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="asig-nav.js?v=20261201c" defer></script>
-
+<script defer="" src="asig-nav.js?v=20261201c"></script>
 <style id="lectura">
 @media screen{
 :root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
@@ -109,17 +108,26 @@ mjx-container:not([display="true"]){padding:.2em .32em}
 mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
 .box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
 </style>
-
 <script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
-<link rel="stylesheet" href="piel.css?v=4">
-<script src="piel.js?v=4" defer></script>
-<script src="sugerencias.js?v=2" defer></script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=2"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style>
 </head>
 <body>
 <div class="hub-bar" style="max-width:1180px;margin:0 auto;padding:10px 16px 0"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/" style="display:inline-flex;align-items:center;gap:6px;font:600 13.5px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#d3dcdf);background:var(--surface,var(--card,#fff));color:var(--fg,#18232b);text-decoration:none">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-07">7 de noviembre de 2026</time></p></div><div class="crumb"><a href="index.html">Control por Computador</a><span class="sep">›</span><span>Parcial 1</span><span class="sep">›</span><span>T1–2 · Señales y sistemas</span></div>
-<a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
 <div class="wrap" id="top">
 <nav aria-label="Índice" class="toc">
 <a href="index.html" style="--tc:var(--c0)">Portada</a><div class="grp">Empezar</div>
@@ -128,6 +136,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <a href="empezar.html#clase" style="--tc:var(--c0)">Prioridades y ejercicios extra</a>
 <a href="empezar.html#oppenheim" style="--tc:var(--c0)">Qué leer del Oppenheim</a>
 <a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
+<a href="lecciones.html" style="--tc:var(--c0)">▶ Lecciones en vídeo</a>
 <div class="grp">Parcial 1</div>
 <a aria-current="page" class="cur" href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Señales y sistemas</a>
 <a href="tema-3.html" style="--tc:var(--c2)">T3 Muestreo y Fourier</a>
@@ -158,14 +167,14 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <a href="plan.html" style="--tc:var(--c0)">Plan de estudio</a>
 </nav>
 <main>
-<div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input type="search" id="gsrch" placeholder="Por ejemplo: ROC, Schur, deadbeat, aliasing…" autocomplete="off" spellcheck="false"><div id="gsrch-out" class="gs-out" hidden></div></div>
+<div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input autocomplete="off" id="gsrch" placeholder="Por ejemplo: ROC, Schur, deadbeat, aliasing…" spellcheck="false" type="search"/><div class="gs-out" hidden="" id="gsrch-out"></div></div>
 <section class="sec tema" style="--tc:var(--c1);--tcs:var(--c1s)">
-<div class="sh"><span aria-hidden="true" class="badge">1–2</span><div class="shx"><p class="kick">Parcial 1 · Tema 1–2</p><h2 id="t1">Señales, secuencias y sistemas</h2><div class="tags"><span class="tag">Parcial 1</span><span class="tag">≈3 puntos</span></div></div></div><nav aria-label="En esta página" class="onthispage"><span>En esta página</span><a href="#t1-cuantizacion-y-conversion-a-d-programa-1">Cuantización y conversión A/D</a><a href="#t1-periodicidad-de-secuencias">Periodicidad de secuencias</a><a href="#t1-propiedades-de-un-sistema">Propiedades de un sistema</a><a href="#t1-convolucion">Convolución</a><a href="#t1-mas-a-fondo-el-lazo-la-conversion-y-la-p">Más a fondo: el lazo, la conversión y la potencia</a><a href="#t1-mas-a-fondo-secuencias">Más a fondo: secuencias</a></nav>
-<div class="zero">
+<div class="sh"><span aria-hidden="true" class="badge">1–2</span><div class="shx"><p class="kick">Parcial 1 · Tema 1–2</p><h2 id="t1">Señales, secuencias y sistemas</h2><div class="tags"><span class="tag">Parcial 1</span><span class="tag">≈3 puntos</span></div></div></div><nav aria-label="En esta página" class="onthispage"><span>En esta página</span><a href="#t1-cuantizacion-y-conversion-a-d-programa-1">Cuantización y conversión A/D</a><a href="#t1-periodicidad-de-secuencias">Periodicidad de secuencias</a><a href="#t1-propiedades-de-un-sistema">Propiedades de un sistema</a><a href="#t1-convolucion">Convolución</a><a href="#t1-mas-a-fondo-el-lazo-la-conversion-y-la-p">Más a fondo: el lazo, la conversión y la potencia</a><a href="#t1-mas-a-fondo-secuencias">Más a fondo: secuencias</a></nav><div class="min1"><p class="ft">Lo esencial en 1 minuto</p><ul><li>Una <b>secuencia</b> es la señal muestreada: \(x[n]=x(nT)\). Pasar de continua a digital = <b>muestrear</b> (tiempo) + <b>cuantizar</b> (amplitud, \(\Delta=\frac{2A}{2^b}\)).</li><li>\(\cos(\Omega n)\) es periódica solo si \(\frac{\Omega}{2\pi}\) es racional.</li><li>Un sistema puede ser <b>lineal, invariante, causal y estable</b>. Lineal + invariante = LTI.</li><li>Un LTI queda definido por su respuesta al impulso: \(y[n]=\sum_k h[k]\,x[n-k]\) (convolución).</li><li>Estable BIBO ⇔ \(\sum|h[n]|&lt;\infty\).</li></ul><div class="go"><a href="metodos-p1.html#p1">Métodos de examen T1–T4 →</a><a href="lecciones.html#l-conv">Lección: convolución →</a></div></div>
+<details class="fold"><summary>Explicación desde cero <small>para empezar el tema · 2 min</small></summary><div class="fold-in"><div class="zero">
 <p class="ft">Desde cero</p>
 <p class="run"><b>Señal continua:</b> $x(t)$: existe en cada instante, como el sonido. <b>Secuencia</b> $x[n]$: una lista de números numerados por un entero $n$, como los fotogramas de un vídeo. Pasar de una a otra tiene dos pasos: <b>muestrear</b> (quedarte con el valor cada $T$ segundos, $x[n]=x(nT)$) y <b>cuantizar</b> (redondear ese valor a los niveles que el conversor A/D puede representar con sus bits).</p>
 <p class="lede">Un <b>sistema</b> es una máquina que recibe una secuencia y devuelve otra. Las «propiedades» (lineal, causal, estable…) son preguntas de sí o no sobre cómo se comporta esa máquina. Los sistemas que importan son los <b>LTI</b> (lineales e invariantes), porque quedan determinados por completo por <b>cómo responden a un golpe</b>, $\delta[n]$: su respuesta impulsiva $h[n]$.</p>
-</div>
+</div></div></details>
 <details class="nom"><summary><span aria-hidden="true" class="nom-ic">Aa</span>Nomenclatura de los temas 1 y 2 <span class="src">13 símbolos</span></summary><div class="inner">
 <div class="tw"><table><tr><th>Símbolo</th><th>Qué significa</th><th>Unidades · ejemplo</th></tr>
 <tr><td class="sym">$x(nT)=x[n]$</td><td>Valor de la señal en el instante de muestreo $n$</td><td class="u">$T=0{,}1$ s ⇒ $x[3]=x(0{,}3)$</td></tr>
@@ -283,7 +292,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <!--auv:t1-->
 <!--manim:conv--><figure class="fig manim-fig" id="anim-conv"><p class="ft">Animación · Convolución: voltear, deslizar y sumar</p><div class="manim" data-anim="conv"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra para ir a cualquier instante y cambiar la velocidad.</figcaption></figure><!--/manim-->
 <!--vid--><div class="vids"><p class="vids-h">▶ Vídeos para entenderlo</p><div class="vgrid"><div class="vcard" data-v="7MKS95H9XuE"><button aria-label="Reproducir: Concepto de señal discreta" class="vthumb" type="button"><img alt="" decoding="async" onerror="this.closest('.vcard').classList.add('noemb');this.remove()" src="https://i.ytimg.com/vi/7MKS95H9XuE/mqdefault.jpg"/><span aria-hidden="true" class="vplay"></span><span class="vdur">7:19</span></button><div class="vtx"><a class="vt" href="https://www.youtube.com/watch?v=7MKS95H9XuE" rel="noopener" target="_blank">Concepto de señal discreta</a><p class="vm">Said Pertuz · 7:19</p><p class="vn">Qué es una secuencia x[n] y en qué se diferencia de una señal continua muestreada.</p></div></div><div class="vcard" data-v="cXlm1yJzp6A"><button aria-label="Reproducir: Señales discretas básicas" class="vthumb" type="button"><img alt="" decoding="async" onerror="this.closest('.vcard').classList.add('noemb');this.remove()" src="https://i.ytimg.com/vi/cXlm1yJzp6A/mqdefault.jpg"/><span aria-hidden="true" class="vplay"></span><span class="vdur">4:59</span></button><div class="vtx"><a class="vt" href="https://www.youtube.com/watch?v=cXlm1yJzp6A" rel="noopener" target="_blank">Señales discretas básicas</a><p class="vm">Said Pertuz · 4:59</p><p class="vn">Impulso, escalón, exponencial y senoidal discretas: las secuencias de este tema.</p></div></div><div class="vcard" data-v="iGkHxYKkxG4"><button aria-label="Reproducir: Convolución discreta de forma manual" class="vthumb" type="button"><img alt="" decoding="async" onerror="this.closest('.vcard').classList.add('noemb');this.remove()" src="https://i.ytimg.com/vi/iGkHxYKkxG4/mqdefault.jpg"/><span aria-hidden="true" class="vplay"></span><span class="vdur">14:48</span></button><div class="vtx"><a class="vt" href="https://www.youtube.com/watch?v=iGkHxYKkxG4" rel="noopener" target="_blank">Convolución discreta de forma manual</a><p class="vm">víctor Romero · 14:48</p><p class="vn">Ejemplo completo con la tabla de desplazar y sumar, igual que en el examen.</p></div></div></div></div><!--/vid-->
-<h3 id="t1-mas-a-fondo-el-lazo-la-conversion-y-la-p">Más a fondo: el lazo, la conversión y la potencia</h3>
+<details class="fold" id="t1-mas-a-fondo-el-lazo-la-conversion-y-la-p"><summary>Más a fondo: el lazo, la conversión y la potencia <small>opcional</small></summary><div class="fold-in">
 <div class="box"><h4>Para qué sirve realimentar</h4>
 <p>El error se construye comparando la referencia con lo que mide el sensor: $e(t)=r(t)-b(t)$. Si el sensor tiene ganancia unitaria, $b=y$ y $e=r-y$. El objetivo es el <b>seguimiento</b>, y se entiende de dos maneras:</p>
 <ul><li><b>En tiempo finito:</b> para cualquier $\epsilon&gt;0$ existe un $T(\epsilon)$ a partir del cual $|y(t)-r(t)|&lt;\epsilon$.</li>
@@ -301,7 +310,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <p>$P_x=\lim\frac1T\int_{-T/2}^{T/2}A^2\cos^2\omega_0t\,dt=\frac{A^2}2$, porque $\cos^2=\frac{1+\cos2\omega_0t}2$ y el coseno doble promedia cero. Es la potencia que va en el numerador del SQNR. Como $\mathrm{SQNR}\approx6b$ dB, cada bit suma unos 6 dB: 8 bits (256 niveles) dan unos 48 dB, 12 bits (4096) unos 72 dB y 16 bits (65 536), los de un CD, unos 96–98 dB.</p></div>
 <div class="box"><h4>Ruido de cuantización «blanco»: qué quiere decir</h4>
 <p>Una señal aleatoria es una colección de variables aleatorias indexadas por el tiempo (un <b>proceso aleatorio</b>). La relación entre dos muestras $x[n]$ y $x[m]$ se mide con la <b>autocorrelación</b> $r_{xx}[n,m]=E\{x[n]x[m]\}$; si el proceso es estacionario solo depende del retardo $l=m-n$. Decir que el error de cuantización es <b>blanco</b> es decir que $r_{ee}[l]=\sigma_e^2\delta[l]$: muestras distintas del error no están correladas. Junto con «uniforme e incorrelado con la señal» es la hipótesis que da $\sigma_e^2=\frac{\Delta^2}{12}$.</p></div>
-<h3 id="t1-mas-a-fondo-secuencias">Más a fondo: secuencias</h3>
+</div></details><details class="fold" id="t1-mas-a-fondo-secuencias"><summary>Más a fondo: secuencias <small>opcional</small></summary><div class="fold-in">
 <div class="box"><h4>Parte par y parte impar</h4>
 <p>Toda secuencia se escribe como $x[n]=\mathrm{Ev}\{x\}+\mathrm{Od}\{x\}$ con</p>
 <p style="text-align:center">$\mathrm{Ev}\{x\}=\dfrac{x[n]+x[-n]}2,\qquad\mathrm{Od}\{x\}=\dfrac{x[n]-x[-n]}2$</p>
@@ -313,7 +322,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <div class="box"><h4>Cómo se programa una ecuación en diferencias</h4>
 <p>Despejando $y[n]=\frac1{a_0}\big(-\sum_{k\ge1}a_ky[n-k]+\sum_kb_kx[n-k]\big)$ sale la <b>forma directa I</b>: primero los ceros y luego los polos, con $2N$ retardos. Si se cambia el orden (primero $z[n]=\frac1{a_0}(x[n]-\sum a_kz[n-k])$ y luego $y=\sum b_kz[n-k]$) sale la <b>forma directa II</b>, que solo necesita $N$ retardos. Invirtiendo el grafo de flujo se obtiene la <b>forma directa II traspuesta</b>, que es la que usa <code>filter</code> en MATLAB/Octave; por eso sus condiciones iniciales son los estados $z_i$ que calcula <code>filtic</code> y no los valores $y[-1],y[-2]$ directamente.</p></div>
 <!--/auv:t1-->
-<!--deep--><h3 id="t1-profundiza">Desarrollo teórico a fondo · Tema 1</h3><div class="deep">
+<!--deep--></div></details><details class="fold" id="t1-profundiza"><summary>Desarrollo teórico a fondo · Tema 1 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Señales continuas y discretas</h4>
 <div class="box key deepnote"><b>Idea clave.</b> una señal continua existe para todo instante de tiempo. Una señal discreta solo tiene valores en instantes \(kT\), con \(T\) el periodo de muestreo. Un controlador por computador trabaja con señales discretas.</div>
 <div class="eqd">\[x[k]=x(kT)\qquad k=0,1,2,\dots\]</div>
@@ -322,21 +331,24 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <div class="box trap deepnote"><b>Cuidado.</b> La convolución tiene un límite superior de sumatorio cuando el sistema es causal. Sin causalidad, la suma va de −∞ a +∞.</div></div></details>
 <h4><span class="hn">2</span>Retenedor de orden cero</h4>
 <p>Un convertidor D/A mantiene el último valor durante todo el periodo: es el ZOH (retenedor de orden cero). Con él se modela el paso del controlador a la planta continua.</p>
-</div><!--/deep--><!--deep--><h3 id="t2-profundiza">Desarrollo teórico a fondo · Tema 2</h3><div class="deep">
+</div><!--/deep--><!--deep--></div></details><details class="fold" id="t2-profundiza"><summary>Desarrollo teórico a fondo · Tema 2 <small>teoría completa, opcional</small></summary><div class="fold-in"><div class="deep">
 <h4><span class="hn">1</span>Muestreo ideal</h4>
 <div class="box key deepnote"><b>Idea clave.</b> muestrear es tomar valores de una señal continua a intervalos regulares. El resultado es un tren de impulsos modulado por la señal.</div>
 <div class="eqd">\[x^*(t)=\sum_{k}x(kT)\,\delta(t-kT)\]</div>
-<details class="dem"><summary><span class="pn">∴</span>Teorema de Nyquist-Shannon</summary><div class="inner"><div class="eqd">\[f_s>2\,f_{max}\qquad f_N=\frac{f_s}{2}\]</div>
+<details class="dem"><summary><span class="pn">∴</span>Teorema de Nyquist-Shannon</summary><div class="inner"><div class="eqd">\[f_s&gt;2\,f_{max}\qquad f_N=\frac{f_s}{2}\]</div>
 <p>Si la frecuencia de muestreo es mayor que el doble de la máxima frecuencia de la señal, la señal se puede reconstruir sin pérdida. Por debajo, aparece aliasing: frecuencias altas se disfrazan de bajas.</p>
 <div class="box trap deepnote"><b>Cuidado.</b> El aliasing ocurre aunque el filtrado sea perfecto después. Para evitarlo, se filtra la señal analógica antes de muestrear (filtro antialiasing).</div></div></details>
 <h4><span class="hn">2</span>Espectro del muestreo</h4>
 <p>El espectro de la señal muestreada se repite cada \(\omega_s=2\pi/T\). Si las réplicas se solapan, se pierde información.</p>
-</div><!--/deep--></section>
-<nav class="pager" aria-label="Páginas"><a href="empezar.html"><small>← Anterior</small>El examen y cómo estudiar</a><a class="nx" href="tema-3.html"><small>Siguiente →</small>T3 · Muestreo y Fourier</a></nav>
+</div><!--/deep--></div></details></section>
+<nav aria-label="Páginas" class="pager"><a href="empezar.html"><small>← Anterior</small>El examen y cómo estudiar</a><a class="nx" href="tema-3.html"><small>Siguiente →</small>T3 · Muestreo y Fourier</a></nav>
 <p class="inicio" style="margin:36px 0 8px;text-align:center;font-size:13px;color:var(--muted)">Guía no oficial de Control por Computador · Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time></p>
 </main>
 </div>
 <script src="app.js?v=37"></script>
-<script src="anim-cxc.js?v=8" defer></script>
+<script defer="" src="anim-cxc.js?v=9"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script>
 </body>
 </html>
