@@ -39,7 +39,7 @@ function plotSVG(o,items){
   for(const it of items){
     const c=it.c||'s1';
     if(it.t==='stem'){ it.n.forEach((n,i)=>{ if(n<o.x0||n>o.x1) return; const yy=it.y[i]; s+=`<line class="st ${c}" x1="${X(n)}" x2="${X(n)}" y1="${Y(base)}" y2="${Y(yy)}"/><circle class="${c}" cx="${X(n)}" cy="${Y(yy)}" r="${it.hl===n?6:(it.r||3.5)}"/>`; }); }
-    else if(it.t==='line'||it.t==='step'){ let d=''; it.x.forEach((x,i)=>{ if(it.t==='step'&&i>0) d+=`L${X(x)},${Y(it.y[i-1])}`; d+=(i?'L':'M')+X(x)+','+Y(it.y[i]); }); s+=`<path class="ln ${c}" d="${d}"${it.dash?' stroke-dasharray="5 4"':''}${it.w?` stroke-width="${it.w}"`:''}/>`; }
+    else if(it.t==='line'||it.t==='step'){ let d=''; it.x.forEach((x,i)=>{ if(it.t==='step'&&i>0) d+=`L${X(x)},${Y(it.y[i-1])}`; d+=(i?'L':'M')+X(x)+','+Y(it.y[i]); }); s+=`<path class="ln ${c}" d="${d}"${it.dash?' stroke-dasharray="5 4"':''}${(it.w||it.o)?` style="${it.w?'stroke-width:'+it.w+'px;':''}${it.o?'opacity:'+it.o:''}"`:''}/>`; }
     else if(it.t==='area'){ let d=`M${X(it.x[0])},${Y(base)}`; it.x.forEach((x,i)=>{d+=`L${X(x)},${Y(it.y[i])}`}); d+=`L${X(it.x[it.x.length-1])},${Y(base)}Z`; s+=`<path class="ar ${c}" d="${d}"/>`; }
     else if(it.t==='poly'){ const d=it.pts.map((p,i)=>(i?'L':'M')+X(p[0])+','+Y(p[1])).join('')+'Z'; s+=`<path class="ar ${c}" d="${d}"/>`; }
     else if(it.t==='pt'){ s+=`<circle class="${c}" cx="${X(it.x)}" cy="${Y(it.y)}" r="${it.r||5}"/>`; }
@@ -376,7 +376,7 @@ function drawW1(){
   const L=Math.pow(2,b-1),D=3/Math.pow(2,b),q=v=>D*Math.max(-L,Math.min(L-1,Math.round(v/D)));
   const tc=rng(0,4,0.01),tk=rng(0,4,T),xq=tk.map(t=>q(xs(t)));
   const items=[];
-  if(Math.pow(2,b)<=16) for(let k=-L;k<=L-1;k++) items.push({t:'line',x:[0,4],y:[k*D,k*D],c:'s3',w:0.35,dash:true});
+  if(Math.pow(2,b)<=16) for(let k=-L;k<=L-1;k++) items.push({t:'line',x:[0,4],y:[k*D,k*D],c:'s3',w:0.8,o:0.28,dash:true});
   items.push({t:'line',x:tc,y:tc.map(xs),c:'s3',w:1.4,dash:true},{t:'step',x:[...tk,4],y:[...xq,xq[xq.length-1]],c:'s1',w:2},{t:'stem',n:tk,y:xq,c:'s1',r:3});
   $('w1-plot').innerHTML=plotSVG({x0:0,x1:4,y0:-1.7,y1:1.7,yt:[-1.5,0,1.5],ytf:v=>v.toFixed(1),xt:[0,1,2,3,4],xtf:v=>v+' s',h:220,label:'Señal, muestras cuantizadas y escalera'},items);
   const e=tk.map((t,i)=>xq[i]-xs(t)),m=Math.max(D/2,1e-3)*1.4;
