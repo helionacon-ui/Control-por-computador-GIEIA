@@ -163,8 +163,14 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 </nav>
 <main>
 <section class="sec tema" style="--tc:var(--c0);--tcs:var(--c0s)">
-<div class="sh"><span aria-hidden="true" class="badge">▶</span><div class="shx"><p class="kick">Empezar</p><h2 id="lecciones">Lecciones en vídeo</h2></div></div>
-<p class="obj"><b>Cómo funcionan</b>Pulsa «Empezar la lección». La animación se para antes de cada idea importante y te pregunta qué va a pasar; respondes y continúa. Puedes descargar cada una como vídeo vertical con «⬇ Vídeo».</p>
+<div class="sh"><span aria-hidden="true" class="badge">▶</span><div class="shx"><p class="kick">Empezar</p><h2 id="lecciones-tema">Todo el temario en 10 lecciones</h2></div></div>
+<p class="obj"><b>Cómo funcionan</b>Cada lección explica un bloque del temario con voz, de principio a fin. Al acabar cada parte se para y te hace una pregunta; respondes y sigue. Toca el vídeo para pausar y 🔊 para silenciar.</p>
+<nav class="lxs" aria-label="Lecciones por tema"><a class="lx" href="#l-t1"><span class="tag">T1–2</span> Señales y sistemas discretos<small>5 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t2"><span class="tag">T1–2</span> Sistemas LTI: ecuación, convolución y BIBO<small>3 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t3"><span class="tag">T3</span> Muestreo, Shannon y reconstrucción<small>5 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t4a"><span class="tag">T4</span> La transformada Z y su ROC<small>3 preguntas · unos 2–3 min con voz</small></a><a class="lx" href="#l-t4b"><span class="tag">T4</span> Z inversa y ecuaciones en diferencias<small>4 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t5a"><span class="tag">T5</span> De continuo a discreto: FT pulso<small>5 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t5b"><span class="tag">T5</span> Lazo cerrado, PID y entre muestras<small>3 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t6a"><span class="tag">T6</span> Estabilidad: filtro, Jury, Schur‑Cohn y bilineal<small>5 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t6b"><span class="tag">T6</span> Rango de K, especificaciones y error<small>4 preguntas · unos 4–6 min con voz</small></a><a class="lx" href="#l-t7"><span class="tag">T7</span> Diseño de controladores digitales<small>5 preguntas · unos 6–9 min con voz</small></a></nav>
+<div class="reels" id="lecciones-r"></div>
+</section>
+<section class="sec tema" style="--tc:var(--c0);--tcs:var(--c0s)">
+<div class="sh"><span aria-hidden="true" class="badge">▶</span><div class="shx"><p class="kick">Empezar</p><h2 id="lecciones">Animaciones con preguntas</h2></div></div>
+<p class="obj"><b>Cómo funcionan</b>Pulsa «Empezar la lección». La animación se para antes de cada idea importante y te pregunta qué va a pasar; respondes y continúa.</p>
 <nav class="lxs" aria-label="Lecciones"><a class="lx" href="#l-conv"><span class="tag">T1–2</span> Convolución<small>2 preguntas · 30 s</small></a><a class="lx" href="#l-alias"><span class="tag">T3</span> Muestreo y aliasing<small>3 preguntas · 20 s</small></a><a class="lx" href="#l-smap"><span class="tag">T4–T6</span> Del plano s al plano z<small>3 preguntas · 20 s</small></a><a class="lx" href="#l-zoh"><span class="tag">T5</span> El retenedor de orden cero<small>3 preguntas · 18 s</small></a><a class="lx" href="#l-schur"><span class="tag">T6</span> Schur‑Cohn paso a paso<small>3 preguntas · 27 s</small></a><a class="lx" href="#l-rloc"><span class="tag">T6–T7</span> Lugar de las raíces y K crítica<small>2 preguntas · 19 s</small></a><a class="lx" href="#l-tustin"><span class="tag">T7</span> Tustin y el warping<small>2 preguntas · 18 s</small></a></nav>
 <figure class="fig manim-fig" id="l-conv"><p class="ft">T1–2 · Convolución</p><div class="manim" data-anim="l-conv"><p class="muted">Activa JavaScript para ver la lección.</p></div><figcaption>2 preguntas · 30 s. <a href="tema-1-2.html">Ir al tema →</a></figcaption></figure><!--/manim-->
 <figure class="fig manim-fig" id="l-alias"><p class="ft">T3 · Muestreo y aliasing</p><div class="manim" data-anim="l-alias"><p class="muted">Activa JavaScript para ver la lección.</p></div><figcaption>3 preguntas · 20 s. <a href="tema-3.html">Ir al tema →</a></figcaption></figure><!--/manim-->
@@ -177,10 +183,23 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <p class="inicio" style="margin:36px 0 8px;text-align:center;font-size:13px;color:var(--muted)">Guía no oficial de Control por Computador · Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time></p>
 </main>
 </div>
-<style>.lxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin:0 0 24px}
+<style>.reels{display:flex;flex-direction:column;align-items:center;gap:28px}
+.reel{width:min(100%,calc((100vh - 170px)*.5625),460px);scroll-margin-top:80px}
+.reel-frame{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25);cursor:pointer}
+.reel-frame canvas{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.reel-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer}
+.reel-play[hidden]{display:none}
+.reel-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 4px 0}
+.reel-bar a{font:600 14px/1 var(--body,inherit);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:9px 14px;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:600px){.reel{width:100%}}
+.lxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin:0 0 24px}
 .lx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);text-decoration:none;color:var(--fg);font-weight:600}
 .lx small{flex-basis:100%;font:12px var(--mono,monospace);color:var(--muted);font-weight:400}.lx:hover{border-color:var(--tc,var(--accent))}</style>
 <script src="app.js?v=37"></script>
-<script src="anim-cxc.js?v=10" defer></script>
+<script src="anim-cxc.js?v=11" defer></script>
+<script src="reels-data.js?v=2"></script>
+<script src="reels-voz.js?v=2"></script>
+<script src="lecciones-data.js?v=1"></script>
+<script src="reels.js?v=7"></script>
 </body>
 </html>
