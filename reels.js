@@ -462,7 +462,7 @@ function Reel(el, R) {
     var nt = t + dt, end = sceneEnd(i);
     if (spk.busy && nt >= end - .25) nt = Math.max(t, end - .25);
     else if (VOZ.on && !spk.busy && i < R.scenes.length - 1 && nt < end - .6 && p.u > .5 && spk.i === i) nt = Math.min(end - .3, nt + dt * 1.5);
-    for (var si = 0; si < stops.length; si++) { var st = stops[si], se = sceneEnd(st.after); if (!st.done && t < se && nt >= se - .02) { st.done = true; t = se - .05; render(); playing = false; vozPara(); spk.busy = false; ask(st); return; } }
+    for (var si = 0; si < stops.length; si++) { var st = stops[si], se = sceneEnd(st.after); if (!st.done && t < se && nt >= se - .02) { st.done = true; t = se - .45; playing = false; vozPara(); spk.busy = false; ask(st); render(); return; } }
     t = nt;
     if (t >= total || (VOZ.on && !spk.busy && i === R.scenes.length - 1 && t >= total - .3)) { t = total - 0.001; render(); fin(); return; }
     render(); requestAnimationFrame(frame); }
@@ -495,7 +495,7 @@ function Reel(el, R) {
   function ask(st) { asking = true; qz.hidden = false; bp.hidden = true; sl.hidden = true;
     var Q = mezcla(st);
     if (VOZ.on) voz('Pregunta. ' + Q.q + ' Elige una opción.');
-    qz.innerHTML = '<p class="reel-qq"><b>Pregunta' + (st.gen ? ' · números nuevos cada vez' : '') + '</b>' + fmt(Q.q) + '</p><div class="reel-qo">' + Q.o.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + fmt(o) + '</button>'; }).join('') + '</div><p class="reel-qf"></p>';
+    qz.innerHTML = '<p class="reel-qq"><b>Pregunta' + (st.gen ? ' · cambia cada vez' : '') + '</b>' + fmt(Q.q) + '</p><div class="reel-qo">' + Q.o.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + fmt(o) + '</button>'; }).join('') + '</div><p class="reel-qf"></p>';
     var f = qz.querySelector('.reel-qf');
     [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'), ok = i === Q.a;
       [].forEach.call(qz.querySelectorAll('.reel-qo button'), function (x, j) { x.disabled = true; if (j === Q.a) x.classList.add('ok'); else if (j === i) x.classList.add('ko'); });
