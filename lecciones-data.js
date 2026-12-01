@@ -2,6 +2,13 @@
    (con su voz) y se paran a preguntar al acabar cada parte. Necesita reels-data.js y reels-voz.js. */
 (function () {
 var Q = {
+ 'ex-ep1-p1': ['En la suma del EP1, ¿qué hay que justificar antes de usar la fórmula de la geométrica?', ['Que r ≠ 1', 'Que |r| < 1', 'Que N es par'], 0, 'La fórmula (1 − r^{N})/(1 − r) solo vale con r ≠ 1; ahí entra el lema de Euclides.'],
+ 'ex-ep1-p2': ['En el FIR del EP1, ¿cuándo puede anularse la salida?', ['Solo si a = ±1', 'Para cualquier a', 'Nunca'], 0, 'λ = 0 exige |a|ᴾ = 1.'],
+ 'ex-ep1-p3': ['60 Hz muestreados a 50 Hz. ¿Pulsación principal?', ['0,4π', '2,4π', '−0,4π'], 0, '2,4π − 2π = 0,4π.'],
+ 'ex-2526-p1': ['¿Es periódica x[n] = cos(5n)?', ['No', 'Sí, N = 5', 'Sí, N = 2π/5'], 0, '5/2π no es racional.'],
+ 'ex-2526-p2': ['Polos {−3, ½, 2}. ¿Cuántos sistemas distintos?', ['4', '3', '1'], 0, 'Tres circunferencias → cuatro anillos posibles.'],
+ 'ex-2526-p3': ['G₁ y G₃ en serie sin muestreador entre ellos. ¿Cómo se discretizan?', ['Juntos: (G₁G₃)(z)', 'Por separado: G₁(z)·G₃(z)', 'Solo G₃'], 0, 'Sin muestreador en medio, el producto se transforma de una vez.'],
+ 'ex-2526-p4': ['La planta tiene un cero en −1,5. En Ragazzini…', ['Debe ser también cero de H', 'Se cancela con el controlador', 'No importa'], 0, 'Cancelarlo dejaría un polo inestable oculto.'],
  'b-geom-finita': ['¿Cuánto vale 1 + 2 + 4 + 8 + 16?', ['31', '32', '30'], 0, 'r = 2, N = 5: (1 − 2⁵)/(1 − 2) = (1 − 32)/(−1) = 31.'],
  'b-geom-infinita': ['¿Cuánto vale Σ (0,8)ⁿ desde n = 0 hasta ∞?', ['5', '0,8', 'No converge'], 0, '|0,8| < 1, así que vale 1/(1 − 0,8) = 1/0,2 = 5.'],
  'b-geom-usos': ['x[n] = 3ⁿ·1[n]. ¿Cuál es su ROC?', ['|z| > 3', '|z| < 3', '|z| > 1/3'], 0, 'La serie Σ(3/z)ⁿ converge si |3/z| < 1, es decir |z| > 3.'],
@@ -51,6 +58,45 @@ var Q = {
  't7-deadbeat': ['Deadbeat con d = 1: H(z) =', ['z^{−1}', '1', 'z/(z − 1)'], 0, 'La salida copia la referencia con una muestra de retraso.'],
  't7-receta': ['Cumples el error y Jury dice estable. ¿Qué falta comprobar?', ['El amortiguamiento (dónde están los polos)', 'Nada', 'El aliasing'], 0, 'Polos casi en el borde ⇒ oscila mucho.']
 };
+
+/* preguntas con números nuevos cada vez: devuelven [pregunta, opciones, correcta, explicación] */
+function f(v, d) { return (+v.toFixed(d === undefined ? 2 : d)).toString().replace('.', ',').replace('-', '−'); }
+function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function dist(ok, xs) { var o = [ok]; xs.forEach(function (x) { if (o.indexOf(x) < 0 && o.length < 3) o.push(x); }); return o; }
+var GEN = {
+ 'b-geom-finita': function () { var r = ri(2, 3), N = ri(4, 6), S = (Math.pow(r, N) - 1) / (r - 1), t = []; for (var k = 0; k < N; k++) t.push(Math.pow(r, k));
+   return ['¿Cuánto vale ' + t.join(' + ') + '?', dist(String(S), [String(S + Math.pow(r, N - 1)), String(Math.pow(r, N)), String(S - 1)]), 0, 'r = ' + r + ', N = ' + N + ': (' + r + '^' + N + ' − 1)/(' + r + ' − 1) = ' + S + '.']; },
+ 'b-geom-infinita': function () { var r = pick([.2, .25, .5, .6, .75, .8, .9, -.5]), v = 1 / (1 - r);
+   return ['¿Cuánto vale Σ (' + f(r) + ')ⁿ desde n = 0 hasta ∞?', dist(f(v, 3), [f(1 / (1 + Math.abs(r)) + (r < 0 ? .5 : 0), 3), f(r / (1 - r) + (r < 0 ? 1 : 0), 3), 'No converge']), 0, '|' + f(r) + '| < 1 ⇒ 1/(1 − (' + f(r) + ')) = ' + f(v, 3) + '.']; },
+ 'b-complejos': function () { var p = pick([[.3, .4], [.6, .8], [.5, .5], [.8, .6], [.9, .4], [.6, .6]]), m = Math.hypot(p[0], p[1]);
+   var e = m < .999 ? 'estable' : m > 1.001 ? 'inestable' : 'límite';
+   return ['Polo en z = ' + f(p[0]) + ' ± ' + f(p[1]) + 'j. ¿Su módulo y qué significa?', dist(f(m, 3) + ': ' + e, [f(p[0] + p[1], 3) + ': ' + (p[0] + p[1] < 1 ? 'estable' : 'inestable'), f(p[0] * p[1] + .1, 3) + ': estable']), 0, '√(' + f(p[0] * p[0], 4) + ' + ' + f(p[1] * p[1], 4) + ') = ' + f(m, 3) + '.']; },
+ 'b-fracciones': function () { var a = ri(2, 4), b = ri(-2, 1); var A = 1 / (a - b), zb = b === 0 ? 'z' : b < 0 ? '(z + ' + (-b) + ')' : '(z − ' + b + ')';
+   return ['1/((z − ' + a + ')·' + zb + ') = A/(z − ' + a + ') + B/' + zb + '. ¿A?', dist(f(A, 3), [f(-A, 3), f(1 / a, 3), String(a - b)]), 0, 'Tapa (z − ' + a + ') y pon z = ' + a + ': 1/(' + a + (b < 0 ? ' + ' + (-b) : ' − ' + b) + ') = ' + f(A, 3) + '.']; },
+ 't1-diferencias': function () { var a = pick([.2, .5, .6, .75, .8, .9]), g = 1 / (1 - a);
+   return ['y[n] = ' + f(a) + '·y[n−1] + x[n] con escalón unidad. ¿A qué valor tiende y?', dist(f(g, 3), [f(a, 3), f(1 / (1 + a), 3), f(g + 1, 3)]), 0, 'Ganancia estática 1/(1 − ' + f(a) + ') = ' + f(g, 3) + '.']; },
+ 't2-convolucion': function () { var a = ri(2, 7), b = ri(2, 7);
+   return ['x tiene ' + a + ' muestras y h tiene ' + b + '. ¿Cuántas tiene x ∗ h?', dist(String(a + b - 1), [String(a + b), String(a * b), String(Math.max(a, b))]), 0, a + ' + ' + b + ' − 1 = ' + (a + b - 1) + '.']; },
+ 't3-espectro': function () { var B = pick([20, 50, 100, 150, 400, 1000]);
+   return ['Señal de banda ' + B + ' Hz. ¿Mínima fs para no tener aliasing?', dist('Más de ' + 2 * B + ' Hz', ['Más de ' + B + ' Hz', 'Más de ' + B / 2 + ' Hz', 'Más de ' + 4 * B + ' Hz']), 0, 'Shannon: fs > 2·' + B + ' = ' + 2 * B + ' Hz.']; },
+ 't3-aliasing': function () { var fs = pick([10, 20, 50, 100]), fr = ri(Math.ceil(fs / 2) + 1, fs + fs / 2 - 1), al = Math.abs(fr - Math.round(fr / fs) * fs);
+   return ['Una señal de ' + fr + ' Hz muestreada a ' + fs + ' Hz parece de…', dist(al + ' Hz', [fr + ' Hz', (fr + fs) + ' Hz', (fs / 2) + ' Hz']), 0, '|' + fr + ' − k·' + fs + '| con el k que la deja entre 0 y ' + fs / 2 + ': ' + al + ' Hz.']; },
+ 't4-z': function () { var a = pick([.2, .4, .5, .8, .9, -.5, 2]);
+   return ['¿Cuál es la Z de (' + f(a) + ')ⁿ·1[n]?', dist('z/(z − ' + f(a) + ')', ['1/(z − ' + f(a) + ')', 'z/(z + ' + f(a) + ')', '(z − ' + f(a) + ')/z']), 0, 'aⁿ → z/(z − a), ROC |z| > ' + f(Math.abs(a)) + '.']; },
+ 't4-final': function () { var p = pick([.2, .5, .6, .75, .8]), v = 1 / (1 - p);
+   return ['X(z) = z/((z − 1)(z − ' + f(p) + ')). ¿Cuánto vale x[∞]?', dist(f(v, 3), ['1', f(p, 3), f(1 / p, 3)]), 0, '(1 − z^{−1})X = 1/(z − ' + f(p) + ') → en z = 1: 1/' + f(1 - p) + ' = ' + f(v, 3) + '.']; },
+ 't5-mapa': function () { var s = pick([-1, -2, -3, -5, -10]), T = pick([.05, .1, .2, .5]), z = Math.exp(s * T);
+   return ['Un polo en s = ' + f(s) + ' con T = ' + f(T) + ' cae en z =', dist('e^{' + f(s * T) + '} ≈ ' + f(z, 3), [f(s * T, 3), f(1 + s * T + 1.2, 3), f(Math.exp(-s * T), 3)]), 0, 'z = e^{sT} = e^{' + f(s * T) + '} ≈ ' + f(z, 3) + '.']; },
+ 't5-zoh': function () { var a = pick([1, 2, 4, 5]), T = pick([.1, .2, .5, 1]), p = Math.exp(-a * T);
+   return ['Con ZOH, ' + a + '/(s + ' + a + ') y T = ' + f(T) + '. ¿G(z)?', dist(f(1 - p, 3) + '/(z − ' + f(p, 3) + ')', [f(p, 3) + '/(z − ' + f(1 - p, 3) + ')', '1/(z − ' + f(p, 3) + ')', f(1 - p, 3) + '/(z − ' + f(a * T, 3) + ')']), 0, 'p = e^{−' + a + '·' + f(T) + '} = ' + f(p, 3) + ' y G = (1 − p)/(z − p).']; },
+ 't6-filtro': function () { var an = ri(1, 4), a0 = ri(1, 6), mx = ri(2, 9);
+   var ok = a0 / an >= 1 ? 'Inestable seguro' : 'Candidato: hay que seguir';
+   return ['P(z) = ' + (an === 1 ? '' : an) + 'z^{' + mx + '} + … + ' + a0 + '. Según el filtro |a₀/aₙ|…', dist(ok, ['Estable seguro', a0 / an >= 1 ? 'Candidato: hay que seguir' : 'Inestable seguro']), 0, '|a₀/aₙ| = ' + a0 + '/' + an + ' = ' + f(a0 / an, 3) + (a0 / an >= 1 ? ' ≥ 1.' : ' < 1: solo candidato.')]; },
+ 't6-jury': function () { var a1 = pick([-1.5, -1.2, -0.8, -0.5, 0.3, 0.6, 1.1, 1.8]), a0 = pick([.2, .4, .5, .7, .9, -.3, -.6]);
+   var c1 = Math.abs(a0) < 1, P1 = 1 + a1 + a0, Pm = 1 - a1 + a0, ok = c1 && P1 > 0 && Pm > 0;
+   return ['z² ' + (a1 < 0 ? '− ' : '+ ') + f(Math.abs(a1)) + 'z ' + (a0 < 0 ? '− ' : '+ ') + f(Math.abs(a0)) + '. ¿Es estable?', ['Sí', 'No'], ok ? 0 : 1, '|a₀| = ' + f(Math.abs(a0)) + (c1 ? ' < 1 ✓' : ' ✗') + ', P(1) = ' + f(P1) + (P1 > 0 ? ' ✓' : ' ✗') + ', P(−1) = ' + f(Pm) + (Pm > 0 ? ' ✓' : ' ✗') + '.']; }
+};
 var L = [
  ['l-base', 'Base', 'Las matemáticas que necesitas', 'tema-1-2.html', ['b-geom-finita', 'b-geom-infinita', 'b-geom-usos', 'b-triangular', 'b-complejos', 'b-fracciones']],
  ['l-t1', 'T1–2', 'Señales y sistemas discretos', 'tema-1-2.html', ['t1-cuantizar', 't1-periodica', 't1-parimpar', 't2-propiedades', 't1-autofuncion']],
@@ -62,7 +108,8 @@ var L = [
  ['l-t5b', 'T5', 'Lazo cerrado, PID y entre muestras', 'tema-5.html', ['t5-lazo', 't5-pid', 't5-zmod']],
  ['l-t6a', 'T6', 'Estabilidad: filtro, Jury, Schur‑Cohn y bilineal', 'tema-6.html', ['t6-filtro', 't6-jury', 't6-jury3', 't6-schur', 't6-bilineal']],
  ['l-t6b', 'T6', 'Rango de K, especificaciones y error', 'tema-6.html', ['t6-rangok', 't6-especificaciones', 't6-error', 't6-tipos']],
- ['l-t7', 'T7', 'Diseño de controladores digitales', 'tema-7.html', ['t7-tustin', 't7-emulacion', 't7-lugar', 't7-deadbeat', 't7-receta']]
+ ['l-t7', 'T7', 'Diseño de controladores digitales', 'tema-7.html', ['t7-tustin', 't7-emulacion', 't7-lugar', 't7-deadbeat', 't7-receta']],
+ ['l-ex', 'Examen', 'Exámenes reales resueltos', 'examenes.html', ['ex-ep1-p1', 'ex-ep1-p2', 'ex-ep1-p3', 'ex-2526-p1', 'ex-2526-p2', 'ex-2526-p3', 'ex-2526-p4']]
 ];
 var map = {}; (window.REELS || []).forEach(function (r) { map[r.id] = r; });
 function copia(s) { var o = {}; for (var k in s) o[k] = s[k]; return o; }
@@ -76,7 +123,7 @@ window.LECCIONES = L.map(function (l) {
     else body.unshift({ t: 'title', kick: 'PARTE ' + (k + 1), text: r.title, d: 3, say: 'Parte ' + (k + 1) + ': ' + r.title.replace(/[¿?]/g, '') + '.' });
     sc = sc.concat(body);
     if (e && e.items) fin.push(e.items[0]);
-    var q = Q[id]; if (q) stops.push({ after: sc.length - 1, q: q[0], o: q[1], a: q[2], why: q[3] });
+    var q = Q[id], g = GEN[id]; if (g) { var q0 = g(); stops.push({ after: sc.length - 1, q: q0[0], o: q0[1], a: q0[2], why: q0[3], gen: (function (g) { return function () { var x = g(); return { q: x[0], o: x[1], a: x[2], why: x[3] }; }; })(g) }); } else if (q) stops.push({ after: sc.length - 1, q: q[0], o: q[1], a: q[2], why: q[3] });
   });
   sc.push({ t: 'end', items: fin.slice(0, 5), d: 8, say: 'Repasemos lo más importante de la lección. ' + fin.slice(0, 5).join('. ') + '. Si has fallado alguna pregunta, vuelve a esa parte o mira el tema completo.' });
   return { id: l[0], tema: l[1], title: l[2], link: l[3], scenes: sc, stops: stops, poster: 2 };

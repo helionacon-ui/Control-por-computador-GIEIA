@@ -252,7 +252,39 @@ window.REELS = [
   { t: 'steps', head: 'La receta de examen', items: ['Planta con ZOH a z', 'Elige K por la especificación de error', 'Comprueba estabilidad con Jury', 'Mira dónde quedan los polos'], d: 9, cap: 'Las tres primeras ya las has visto; la cuarta es la que más se olvida.' },
   { t: 'steps', head: 'Piden error ante rampa ≤ 0,5', items: ['G = (0,368z + 0,264)/((z − 1)(z − 0,368))', 'Kᵥ = K ≥ 2 → K = 2', 'Jury: 0 < K < 2,39 → estable ✓', 'P(z) = z² − 0,632z + 0,896'], d: 10, cap: 'Cumple el error y es estable. ¿Hemos terminado?' },
   { t: 'circle', head: 'K = 2: polos en 0,32 ± 0,89j', poles: [[.316, .893], [.316, -.893]], readout: function () { return '|z| = 0,95   muy oscilante'; }, d: 8, cap: 'Están casi en el borde: oscila mucho. Hace falta un compensador además de K.' },
-  { t: 'end', items: ['Error → K', 'Jury → ¿estable?', 'Polos → ¿bien amortiguado?'], d: 6 } ] }
-
+  { t: 'end', items: ['Error → K', 'Jury → ¿estable?', 'Polos → ¿bien amortiguado?'], d: 6 } ] },
+/* ================= Exámenes reales ================= */
+{ id: 'ex-ep1-p1', tema: 'Examen', title: 'EP1 2026 · P1: suma de exponenciales', link: 'ep1-2026.html', scenes: [
+  { t: 'formula', label: 'Demuestra que vale N si N | k, y 0 si no', f: 'S = Σ_{n=n₀}^{n₀+N−1} e^{j2πkMn/N}', fs: 30, note: 'Con mcd(M, N) = 1. Es el problema 1 del parcial de este curso (3,5 puntos).', d: 9, cap: 'Parece difícil, pero es una suma geométrica disfrazada.' },
+  { t: 'steps', head: 'Resolución', items: ['Razón r = e^{j2πkM/N}: es geométrica', 'Si N | k: r = 1 → cada término vale 1 → S = N', 'Si N ∤ k: r ≠ 1 (lema de Euclides, mcd = 1)', 'S = r^{n₀}(1 − r^{N})/(1 − r) y r^{N} = e^{j2πkM} = 1 → S = 0'], d: 14, cap: 'El punto que puntúa: justificar que r ≠ 1 antes de usar la fórmula.' },
+  { t: 'formula', label: 'Interpretación geométrica', f: 'N vectores unitarios equiespaciados → suma 0', note: 'Forman un polígono regular cerrado: puestos uno tras otro vuelven al origen.', d: 8, cap: 'Si N divide a k, todos apuntan igual y se suman: N.' },
+  { t: 'end', items: ['Reconoce la geométrica', 'Justifica r ≠ 1', 'Polígono cerrado → 0'], d: 6 } ] },
+{ id: 'ex-ep1-p2', tema: 'Examen', title: 'EP1 2026 · P2: FIR con una exponencial', link: 'ep1-2026.html', scenes: [
+  { t: 'formula', label: 'h[n] = Σ_{m=0}^{P−1} aᵐ δ[n − m],  x[n] = e^{jΩ₀n}', f: 'Demuestra y[n] = λ·x[n] y calcula λ', fs: 30, note: 'Y después: ¿qué pulsaciones anulan la salida?', d: 8, cap: 'Es la propiedad de autofunción: la exponencial sale igual, por un número.' },
+  { t: 'steps', head: 'Resolución', items: ['y[n] = Σ aᵐ e^{jΩ₀(n − m)} = e^{jΩ₀n}·Σ (a e^{−jΩ₀})ᵐ', 'λ = Σ qᵐ con q = a e^{−jΩ₀}: geométrica finita', 'λ = (1 − aᴾ e^{−jΩ₀P}) / (1 − a e^{−jΩ₀})', 'Salida nula ⇔ λ = 0 ⇔ |a|ᴾ = 1 ⇒ a = ±1'], d: 14, cap: 'Con a = 1 se anula en Ω₀ = 2πk/P (P ∤ k): media móvil que borra esas frecuencias.' },
+  { t: 'table', head: 'Ejemplo P = 4, a = 1', rows: [['Ω₀ = 0', '|λ| = 4', 'c6'], ['Ω₀ = π/2', 'λ = 0', 'bad'], ['Ω₀ = π', 'λ = 0', 'bad'], ['Ω₀ = −π/2', 'λ = 0', 'bad']], d: 8, cap: 'Son los 4 vectores del problema 1 sumándose a cero.' },
+  { t: 'end', items: ['Saca e^{jΩ₀n} factor común', 'λ es una geométrica', 'Se anula solo si a = ±1'], d: 6 } ] },
+{ id: 'ex-ep1-p3', tema: 'Examen', title: 'EP1 2026 · P3: 60 Hz muestreados a 50 Hz', link: 'ep1-2026.html', scenes: [
+  { t: 'formula', label: 'x(t) = e^{j(ω₀t + θ₀)},  f₀ = 60 Hz,  fs = 50 Hz', f: 'Ω = ω₀Tₛ = 120π · 0,02 = 2,4π', note: 'Pulsación principal: réstale 2π hasta caer en (−π, π].', d: 8, cap: 'Primer paso siempre: sustituir t = nTₛ.' },
+  { t: 'steps', head: 'Resolución', items: ['2,4π − 2π = 0,4π → x[n] = e^{j(0,4πn + θ₀)}', 'Alias: f₀ − fs = 60 − 50 = 10 Hz', 'Gira 1,2 vueltas por muestra; se ven 0,2', '0,4π > 0: mismo sentido, pero mucho más lento'], d: 12, cap: 'Con 90 Hz el giro se invertiría: el efecto de la rueda de carro.' },
+  { t: 'end', items: ['Ω = ω₀Tₛ', 'Reduce a (−π, π]', 'El signo de Ω da el sentido de giro'], d: 6 } ] },
+{ id: 'ex-2526-p1', tema: 'Examen', title: 'Examen 2025-26 · P1: periodicidad', link: 'examen-2025-26.html', scenes: [
+  { t: 'formula', label: 'x(t) = A·cos(ωt + θ) muestreada con Tₛ', f: 'x[n] = A·cos(Ωn + θ),   Ω = ωTₛ = 2π f/fs', note: 'Distingue x*(t) (tren de impulsos, continua) de x[n] (lista de números).', d: 9, cap: 'Te piden las dos: la señal de datos muestreados y la secuencia.' },
+  { t: 'steps', head: 'Resolución', items: ['x[n + N] = x[n] ⇔ ΩN = 2πk', '⇔ Ω/2π = f/fs = k/N racional', 'cos(5n) nunca se repite: 5/2π es irracional', 'Secuencias distintas solo para 0 ≤ f ≤ fs/2'], d: 13, cap: 'Fuera de ese rango, frecuencias separadas fs dan la misma secuencia: aliasing.' },
+  { t: 'end', items: ['Ω = ωTₛ', 'Periódica ⇔ f/fs racional', 'Rango útil: 0 ≤ f ≤ fs/2'], d: 6 } ] },
+{ id: 'ex-2526-p2', tema: 'Examen', title: 'Examen 2025-26 · P2: ¿cuántos sistemas?', link: 'examen-2025-26.html', scenes: [
+  { t: 'formula', label: 'Polos {−3, ½, 2}, cero {1}', f: '¿ROC si es estable?  ¿Causal y estable?  ¿Cuántos sistemas?', fs: 26, note: 'Los ceros no influyen: solo cuentan los módulos de los polos, 0,5, 2 y 3.', d: 8, cap: 'Las fronteras posibles de la ROC son las circunferencias de esos radios.' },
+  { t: 'circle', head: 'La estable: ½ < |z| < 2', roc: 'ann', r1: .5, r2: 1.4, poles: [[.5, 0], [1.4, 0], [-1.45, 0]], d: 8, cap: 'Es el único anillo que contiene |z| = 1. (El 2 y el −3 están dibujados más cerca para que quepan.)' },
+  { t: 'table', head: 'Las 4 ROC posibles', rows: [['|z| < ½', 'anticausal, inestable', 'bad'], ['½ < |z| < 2', 'bilateral, ESTABLE', 'c6'], ['2 < |z| < 3', 'bilateral, inestable', 'bad'], ['|z| > 3', 'causal, inestable', 'bad']], d: 10, cap: 'Causal y estable a la vez es imposible: hay polos fuera del círculo. Respuesta: 4 sistemas.' },
+  { t: 'end', items: ['Ordena polos por módulo', 'Estable: la ROC contiene |z| = 1', 'Nº de sistemas = nº de anillos'], d: 6 } ] },
+{ id: 'ex-2526-p3', tema: 'Examen', title: 'Examen 2025-26 · P3: lazo con dos ramas', link: 'examen-2025-26.html', scenes: [
+  { t: 'formula', label: 'C = G₃[G₁E* − H·C*] + G₂E*', f: 'C*/R* = A / (1 + A + B)', note: 'A = (G₁G₃)(z) + G₂(z)     B = (G₃H)(z)', d: 10, cap: 'G₃ va detrás de G₁ y de H sin muestreador: se discretizan juntos.' },
+  { t: 'steps', head: 'Resolución (T = 2 s)', items: ['Escribe C en s siguiendo el diagrama', 'Muestrea: (G₁G₃)*, G₂*, (G₃H)*, y E* = R* − C*', 'Con a = e^{−2}: (G₁G₃) = 1,729/(z − 0,135)', 'C/R = (2,22z − 0,098)/(z² + 6,39z − 0,175)'], d: 14, cap: 'Cada bloque con ZOH: (1 − z^{−1})·Z{F(s)/s}.' },
+  { t: 'formula', label: 'Y coméntalo aunque no lo pidan', f: 'Polos: −6,42 y 0,027 → INESTABLE', note: 'Uno está fuera del círculo unidad.', d: 7, cap: 'Decir algo de la estabilidad suele sumar puntos.' },
+  { t: 'end', items: ['Ecuación en s, luego muestrear', 'Bloques sin T en medio: juntos', 'Comprueba la estabilidad'], d: 6 } ] },
+{ id: 'ex-2526-p4', tema: 'Examen', title: 'Examen 2025-26 · P4: Ragazzini', link: 'examen-2025-26.html', scenes: [
+  { t: 'formula', label: 'G(z) = 0,4(z + 1,5)/(z(z − 0,8))', f: 'Polos en 0,4 y 0,5,  error nulo ante escalón', fs: 28, note: 'El cero −1,5 está fuera del círculo: no se puede cancelar.', d: 9, cap: 'Regla: un cero de G fuera del círculo tiene que ser también cero de H.' },
+  { t: 'steps', head: 'Resolución', items: ['H(z) = K(z + 1,5)/((z − 0,4)(z − 0,5))', 'H(1) = 1 → K·2,5/(0,6·0,5) = 1 → K = 0,12', '1 − H = (z − 1)(z − 0,02)/((z − 0,4)(z − 0,5))', 'G_{c} = 0,3z(z − 0,8)/((z − 1)(z − 0,02))'], d: 14, cap: 'El (z − 1) de 1 − H es el integrador que da error nulo.' },
+  { t: 'end', items: ['Cero de G fuera → cero de H', 'H(1) = 1 para el escalón', 'G_{c} = (1/G)·H/(1 − H)'], d: 6 } ] }
 ];
 })();

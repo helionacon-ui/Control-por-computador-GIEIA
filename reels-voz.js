@@ -241,7 +241,68 @@ var G = {
  'Las fracciones simples sirven para partir una función complicada en sumandos que tienen un solo polo cada uno, porque esos ya sabes invertirlos con la tabla.',
  'El método más rápido es el de tapar. Para calcular A, tapas el factor z menos uno en el denominador y sustituyes z igual a uno en lo que queda: uno entre uno menos cero coma cinco, dos. Para B, tapas z menos cero coma cinco y pones z igual a cero coma cinco: sale menos dos. Puedes comprobar que, sumando, vuelves al original.',
  'Hay casos especiales. Con un polo doble aparecen dos sumandos: el del cuadrado se tapa igual, y el otro se saca derivando o dando un valor a z. Con polos complejos, salen conjugados, así que calculas uno y el otro es su conjugado. Y si el numerador tiene grado mayor o igual que el denominador, primero divides.',
- 'Tapar y sustituir, comprobar sumando, y en la Z, dividir entre z antes de empezar.']
+ 'Tapar y sustituir, comprobar sumando, y en la Z, dividir entre z antes de empezar.'],
+'ex-ep1-p1': [
+ 'Este es el problema uno del primer parcial de este curso. Te piden demostrar que una suma de exponenciales complejas vale N o vale cero. Asusta, pero en cuanto ves que cada término es el anterior multiplicado por lo mismo, es una suma geométrica.',
+ 'Llamas r a la razón. Si N divide a k, r es uno, cada término vale uno, y la suma es N. Si no lo divide, hay que justificar que r no es uno, y eso sale del lema de Euclides porque M y N no tienen divisores comunes. Este paso es el que puntúa. Con r distinto de uno ya puedes usar la fórmula, y como r a la N es uno, el numerador se anula: la suma es cero.',
+ 'La interpretación es muy visual: son N flechas de longitud uno repartidas por igual alrededor del círculo. Puestas una detrás de otra forman un polígono cerrado y vuelves al punto de partida, así que suman cero. Si N divide a k, todas apuntan igual y se suman.',
+ 'Reconoce la geométrica, justifica que la razón no es uno, y piensa en el polígono cerrado.'],
+'ex-ep1-p2': [
+ 'Problema dos del parcial. Un filtro de respuesta finita con coeficientes a elevado a m, al que le entra una exponencial compleja. Te piden demostrar que sale la misma exponencial multiplicada por un número lambda.',
+ 'Escribes la convolución y sacas factor común la exponencial de n. Lo que queda dentro no depende de n: es lambda, y es otra vez una geométrica, de razón a por e elevado a menos j omega cero. La sumas con la fórmula finita. Para que la salida sea cero, lambda tiene que ser cero; tomando módulos eso obliga a que a valga más o menos uno.',
+ 'Con a igual a uno y cuatro coeficientes, la salida se borra en pi medios, en pi y en menos pi medios. Son exactamente los vectores del problema uno sumando cero.',
+ 'Factor común la exponencial, lambda es una geométrica, y solo se anula si a vale más o menos uno.'],
+'ex-ep1-p3': [
+ 'Problema tres: una exponencial de sesenta hercios muestreada a cincuenta. Lo primero siempre es sustituir t por n por T sub s, y sale una pulsación discreta de dos coma cuatro pi.',
+ 'Como sumar dos pi no cambia nada en discreto, le restas dos pi y queda cero coma cuatro pi: esa es la pulsación principal. La frecuencia alias es sesenta menos cincuenta, diez hercios. La señal da una vuelta y un quinto entre muestra y muestra, pero solo vemos el quinto de vuelta, así que parece girar despacio y en el mismo sentido.',
+ 'Multiplica por T sub s, reduce entre menos pi y pi, y el signo te dice hacia dónde gira.'],
+'ex-2526-p1': [
+ 'Del examen del curso pasado. Al muestrear un coseno tienes que distinguir dos cosas: la señal de datos muestreados, que sigue siendo continua, un tren de impulsos, y la secuencia, que es solo la lista de números. La secuencia es otro coseno con pulsación omega mayúscula igual a omega por T sub s.',
+ 'Para que sea periódica, avanzar N muestras tiene que sumar un múltiplo de dos pi. Eso es lo mismo que decir que f entre f s es un número racional. Por eso coseno de cinco n nunca se repite. Y como frecuencias separadas f s dan la misma secuencia, solo obtienes secuencias distintas entre cero y f s medios.',
+ 'Omega mayúscula es omega por T, periódica si f entre f s es racional, y rango útil hasta f s medios.'],
+'ex-2526-p2': [
+ 'Te dan los polos y un cero, y preguntan por la región de convergencia. El cero no importa para nada. Lo que importa son los módulos de los polos: cero coma cinco, dos y tres. Esas tres circunferencias son las únicas fronteras posibles.',
+ 'Para que sea estable, la región tiene que contener el círculo unidad. Solo hay un anillo que lo cumple: entre un medio y dos.',
+ 'En total hay cuatro anillos posibles, y cada uno es un sistema distinto. Ninguno es causal y estable a la vez, porque para ser causal la región tiene que estar fuera del polo más grande, y ahí no está el círculo unidad.',
+ 'Ordena los polos por módulo, busca el anillo que contiene el círculo unidad, y cuenta los anillos.'],
+'ex-2526-p3': [
+ 'Un diagrama con dos ramas y dos muestreadores. El método es siempre el mismo: escribes la salida continua en función de las señales con asterisco. La clave es ver que G tres va detrás de G uno y de H sin ningún muestreador en medio, así que se discretizan juntos.',
+ 'Muestreas la ecuación, sustituyes el error por R menos C, y despejas. Luego discretizas cada bloque con su retenedor, con la fórmula de siempre. Con T igual a dos, e a la menos dos es cero coma ciento treinta y cinco, y operando llegas a la función de transferencia final.',
+ 'Y un consejo: aunque no te lo pidan, mira los polos. Uno está en menos seis coma cuarenta y dos, fuera del círculo: el sistema es inestable. Decirlo suele sumar.',
+ 'Ecuación en s, muestrear agrupando lo que no tiene muestreador en medio, despejar y comentar la estabilidad.'],
+'ex-2526-p4': [
+ 'Diseño por Ragazzini. La planta tiene un cero en menos uno coma cinco, fuera del círculo. Eso es lo primero que miras, porque ese cero no se puede cancelar con el controlador: tiene que aparecer también en el lazo cerrado.',
+ 'Así que propones H con ese cero, los polos que te piden, y una K desconocida. La K sale de exigir error nulo: H en uno igual a uno, y da cero coma doce. Calculas uno menos H, que sale con un factor z menos uno, el integrador, y aplicas la fórmula del controlador.',
+ 'Cero inestable de la planta va a H, H de uno igual a uno, y despejas el controlador.']
 };
 (window.REELS || []).forEach(function (r) { var g = G[r.id]; if (!g) return; r.scenes.forEach(function (s, i) { if (g[i]) s.say = g[i]; }); });
+
+/* «Inténtalo tú» (pausa antes del paso indicado) y escenas interactivas */
+var X = {
+ 'b-geom-finita': { 1: { try: 2, tryq: 'Tienes S y r·S escritas una encima de otra. ¿Qué queda si las restas?' } },
+ 'b-geom-usos': { 0: { try: 2, tryq: '¿Para qué valores de a converge esa geométrica?' }, 1: { try: 2, tryq: 'La razón es a/z. ¿Qué condición sobre |z| sale de |r| < 1?' }, 2: { try: 2, tryq: 'Aplica la fórmula de la suma finita con r = a/b y n + 1 términos.' } },
+ 'b-complejos': { 2: { try: 1, tryq: 'Calcula el módulo de 0,6 + 0,8j. ¿Dentro, fuera o sobre el círculo?' } },
+ 'b-fracciones': { 1: { try: 1, tryq: 'Tapa (z − 1) y sustituye z = 1. ¿Cuánto vale A?' } },
+ 't1-autofuncion': { 1: { try: 2, tryq: 'Evalúa H(z) en z = 2. ¿Qué número sale?' } },
+ 't4-inversa': { 1: { try: 1, tryq: 'Haz las fracciones simples de X/z con el truco de tapar.' } },
+ 't4-final': { 1: { try: 1, tryq: 'Multiplica X(z) por (z − 1)/z, simplifica y sustituye z = 1.' } },
+ 't4-directa': { 1: { try: 1, tryq: 'Junta 0,5ⁿ y z^{−n} en un solo paréntesis. ¿Qué serie te queda?' } },
+ 't4-division': { 1: { try: 2, tryq: 'Con la recurrencia, calcula tú x[0], x[1], x[2] y x[3].' } },
+ 't4-condiciones': { 1: { try: 1, tryq: 'Agrupa los términos con Y a la izquierda. ¿Qué te queda?' } },
+ 't5-zoh': { 1: { try: 1, tryq: 'Pasa cada fracción a z con la tabla, con p = e^{−aT}.' } },
+ 't5-lazo': { 1: { try: 1, tryq: 'Escribe tú U* e Y* en función de E*.' } },
+ 't5-residuos': { 1: { try: 0, tryq: 'Calcula el residuo en s = 0 y en s = −2.' } },
+ 't6-bilineal': { 1: { try: 1, tryq: 'Sustituye z = (1 + w)/(1 − w) y multiplica por (1 − w)². ¿Qué polinomio en w sale?' } },
+ 't6-especificaciones': { 0: { try: 1, tryq: 'Con el polo −1 ± 1,73j y T = 0,2, calcula r = e^{σT} y θ = ωT.' } },
+ 't6-tipos': { 2: { try: 1, tryq: 'Simplifica (1 − z^{−1})·G(z) y sustituye z = 1.' } },
+ 't7-receta': { 1: { try: 1, tryq: 'Kᵥ = K. ¿Qué K necesitas para que 1/Kᵥ ≤ 0,5? ¿Es estable?' } },
+ 'ex-ep1-p1': { 1: { try: 1, tryq: '¿Qué pasa si N divide a k? ¿Cuánto vale r?' } },
+ 'ex-2526-p4': { 1: { try: 1, tryq: 'Impón H(1) = 1. ¿Cuánto vale K?' } },
+ 'ex-2526-p2': { 2: {} },
+ 't3-espectro': { 1: { interactive: 'Mueve la frecuencia de muestreo: ¿cuándo se solapan?' } },
+ 't5-mapa': { 1: { interactive: 'Mueve σ y mira el polo en z' } },
+ 't6-rangok': { 2: { interactive: 'Mueve K: ¿cuándo salen del círculo?' } },
+ 't7-lugar': { 1: { interactive: 'Mueve K y sigue los polos' } }
+};
+(window.REELS || []).forEach(function (r) { var x = X[r.id]; if (!x) return; for (var i in x) { var sc = r.scenes[+i]; if (!sc) continue; for (var k in x[i]) sc[k] = x[i][k]; } });
 })();
