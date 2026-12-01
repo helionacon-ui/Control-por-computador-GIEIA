@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Métodos de examen T5–T6 · Control por Computador</title>
+<meta name="description" content="Control por Computador: función de transferencia pulso y estabilidad discreta (filtro |a0/an|, Jury, Schur-Cohn, rango de K) con ejemplos tipo examen resueltos paso a paso">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d6e5a">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CxC">
+
+<script>
+window.MathJax={loader:{load:['ui/lazy']}, tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="style.css?v=36">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="asig-nav.js" defer></script>
+
+<style id="lectura">
+@media screen{
+:root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:19.5px;line-height:1.6;letter-spacing:.004em;word-spacing:.02em;font-optical-sizing:auto}
+p{margin:0 0 1.5em;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+ text-wrap:pretty;overflow-wrap:break-word;hanging-punctuation:first last}
+li{margin:.72em 0;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+h2{margin-top:64px;margin-bottom:18px;line-height:1.25}
+h3{font-size:23px;margin:50px 0 16px;line-height:1.3}
+h4{margin:38px 0 12px;line-height:1.4}
+/* ---- entradilla con capitular ---- */
+.zero .lede{font-size:1.05em;line-height:1.65;text-align:justify}
+.zero[style] .lede::first-line{font-weight:600;letter-spacing:.03em}
+.zero:not([style]) .lede::first-letter{float:left;font-size:3.05em;line-height:.84;font-weight:700;padding:.06em .14em 0 0;color:var(--tc,var(--accent))}
+/* ---- sumario del tema ---- */
+p.obj{max-width:none;text-align:left;margin:0 0 1.7em;padding:14px 20px;border-radius:10px;
+ background:color-mix(in srgb,var(--surface) 62%,transparent);
+ border-left:3px solid var(--tc,var(--accent));font-size:.95em;line-height:1.75}
+p.obj>b:first-child{display:block;font-weight:700;font-size:.9em;line-height:1.7;
+ letter-spacing:.04em;color:var(--tc,var(--accent))}
+/* ---- términos con entrada, al modo de un manual ---- */
+p.run{margin:0 0 1.38em}
+p.run>b:first-child{display:block;font-weight:700;font-size:.95em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+/* ---- rótulos internos ---- */
+.zero>.ft{font:700 11.5px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.zero>.ft:not(:first-child){margin-top:2.1em;font-family:var(--body);font-size:1em;
+ font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--fg);opacity:.9}
+/* ---- desarrollo teórico ---- */
+.deep h4{position:relative;padding-left:2.35em;font-size:1.03em}
+.deep h4 .hn{position:absolute;left:0;top:.06em;font:700 .84em/1.7 var(--mono,monospace);
+ color:var(--tc,var(--accent));opacity:.8}
+.deep>h4:not(:first-child){border-top:1px solid var(--line);padding-top:30px;margin-top:42px}
+/* ---- formulas aparte: bloque propio, con aire ---- */
+.eqd{margin:2.1em 0;padding:24px 26px;border-radius:12px;text-align:center;
+ max-width:none;overflow-x:auto;overflow-y:hidden;
+ background:color-mix(in srgb,var(--surface) 66%,transparent);
+ border-left:3px solid var(--tc,var(--accent))}
+/* ---- formulas dentro del texto: que no se apelotonen ---- */
+mjx-container{font-size:1.05em}
+/* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
+   proporcional a su altura y sin cortes al partir de linea */
+mjx-container:not([display="true"]){
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
+mjx-container:not([display="true"]) svg{overflow:visible}
+.box mjx-container:not([display="true"]),
+.inner mjx-container:not([display="true"]){
+ background:color-mix(in srgb,var(--tc,var(--accent)) 13%,transparent)}
+/* la formula aparte manda sobre el panel: ni se recorta ni se encoge */
+.eqd mjx-container{margin:0!important;padding:0;background:none;
+ max-width:100%;min-width:0!important;display:inline-block}
+.eqd mjx-container svg{max-width:100%;height:auto}
+p code,li code,td code{padding:.14em .4em;margin:0 .08em;border-radius:6px;font-size:.95em;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent)}
+/* las listas y pasos con formula, con mas aire entre renglones */
+li{line-height:2}
+/* ---- notas al margen, sin duplicar el rótulo ---- */
+.box.deepnote{padding:15px 20px;margin:1.5em 0;border-radius:0 10px 10px 0;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.box.key.deepnote::before,.box.trap.deepnote::before{content:none}
+.box.deepnote>b:first-child{display:block;font-weight:700;font-size:.92em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+.box.trap.deepnote>b:first-child{color:var(--warn)}
+/* ---- resto ---- */
+.box{padding:22px 28px;margin:30px 0}
+table{font-size:18px;line-height:1.6}
+td,th{padding-top:.8em;padding-bottom:.8em}
+figure.fig figcaption{font-size:18.5px;line-height:1.78;margin-top:12px}
+figure.fig{margin-block:34px}
+.toc a{font-size:16.5px;padding:8px 0 8px 10px}
+svg,svg text,canvas,.katex,mjx-container{letter-spacing:normal;word-spacing:normal}
+mjx-container[display]{margin:0!important}
+details>summary{line-height:1.7;padding-block:.5em}
+@media (max-width:600px){
+body{font-size:18px;line-height:1.6}
+.eqd{padding:16px 12px;font-size:.94em}
+mjx-container:not([display="true"]){padding:.2em .32em}
+.zero:not([style]) .lede::first-letter{font-size:2.6em}
+.deep h4{padding-left:0}
+.deep h4 .hn{position:static;margin-right:.5em}
+}
+}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
+</style>
+
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<link rel="stylesheet" href="piel.css?v=4">
+<script src="piel.js?v=4" defer></script>
+<script src="sugerencias.js?v=2" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="hub-bar" style="max-width:1180px;margin:0 auto;padding:10px 16px 0"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/" style="display:inline-flex;align-items:center;gap:6px;font:600 13.5px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#d3dcdf);background:var(--surface,var(--card,#fff));color:var(--fg,#18232b);text-decoration:none">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-12-01">1 de diciembre de 2026</time></p></div><div class="crumb"><a href="index.html">Control por Computador</a><span class="sep">›</span><span>Parcial 2</span><span class="sep">›</span><span>Métodos de examen T5–T6</span></div>
+<a href="#top" class="totop" id="totop" aria-label="Volver arriba">↑</a>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<a href="index.html" style="--tc:var(--c0)">Portada</a><div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Empieza aquí desde cero</a>
+<a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
+<a href="empezar.html#clase" style="--tc:var(--c0)">Prioridades y ejercicios extra</a>
+<a href="empezar.html#oppenheim" style="--tc:var(--c0)">Qué leer del Oppenheim</a>
+<a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
+<div class="grp">Parcial 1</div>
+<a href="tema-1-2.html" style="--tc:var(--c1)">T1–2 Señales y sistemas</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Muestreo y Fourier</a>
+<a href="tema-4.html" style="--tc:var(--c3)">T4 Transformada Z</a>
+<div class="grp">Parcial 2</div>
+<a href="tema-5.html" style="--tc:var(--c4)">T5 Datos muestreados</a>
+<a href="tema-6.html" style="--tc:var(--c5)">T6 Estabilidad y análisis</a>
+<a aria-current="page" class="cur" href="metodos-p2.html" style="--tc:var(--c5)">★ Métodos de examen T5–T6</a>
+<a href="tema-7.html" style="--tc:var(--c6)">T7 Diseño de controladores</a>
+<a href="practicas.html" style="--tc:var(--c7)">Examen de prácticas (resueltas)</a>
+<a href="laboratorio.html" style="--tc:var(--c7)">Laboratorio Octave + simulador</a>
+<div class="grp">Practicar</div>
+<a href="ep1-2026.html" style="--tc:var(--c8)">EP1 3-11-2026 resuelto</a>
+<a href="examen-2025-26.html" style="--tc:var(--c8)">Examen 2025-26 resuelto</a>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes resueltos paso a paso</a>
+<a href="hojas.html" style="--tc:var(--c8)">Hojas de problemas resueltas</a>
+<a href="simulacro-ep2.html" style="--tc:var(--c8)">Simulacro del EP2</a>
+<a href="demostraciones.html" style="--tc:var(--c8)">Demostraciones</a>
+<a href="autoevaluacion.html" style="--tc:var(--c8)">Autoevaluación</a>
+<a href="complementarios.html" style="--tc:var(--c8)">Ejercicios complementarios</a>
+<a href="simulacro.html" style="--tc:var(--c8)">Simulacro con soluciones</a>
+<a href="formulario.html" style="--tc:var(--c0)">Formulario por tema</a>
+<a href="glosario.html" style="--tc:var(--c0)">Glosario</a>
+<a href="plan.html" style="--tc:var(--c0)">Plan de estudio</a>
+</nav>
+<main>
+<section class="sec tema" style="--tc:var(--c5);--tcs:var(--c5s)">
+<div class="sh"><span aria-hidden="true" class="badge">5·6</span><div class="shx"><p class="kick">Parcial 2 · Métodos de examen</p>
+<h2 id="metodos">Función de transferencia pulso y estabilidad, con ejemplos de examen</h2></div></div>
+<p class="obj"><b>Para qué sirve esta página</b>Poca teoría y muchos ejemplos. En el examen del segundo parcial casi siempre te piden dos cosas: <b>sacar la función de transferencia pulso</b> de un diagrama de bloques y decir <b>si el sistema es estable</b> (o para qué valores de \(K\) lo es). Aquí tienes la receta de cada método, un dibujo y ejercicios resueltos paso a paso.</p>
+<div class="tw"><table><thead><tr><th>Te piden…</th><th>Método</th><th>Ir a</th></tr></thead><tbody>
+<tr><td>\(Y(z)/X(z)\) de bloques en serie</td><td>Mirar dónde están los muestreadores</td><td><a href="#m1">Método 1</a></td></tr>
+<tr><td>Lazo cerrado con controlador digital</td><td>Escribir \(E^*,\,U^*,\,Y^*\) y despejar</td><td><a href="#m2">Método 2</a></td></tr>
+<tr><td>¿Es estable? (cualquier grado)</td><td>Filtro \(|a_0/a_n|\) y luego Schur‑Cohn</td><td><a href="#m3">Método 3</a> y <a href="#m5">5</a></td></tr>
+<tr><td>¿Es estable? (grado 2)</td><td>Las 3 condiciones de Jury</td><td><a href="#m4">Método 4</a></td></tr>
+<tr><td>¿Para qué \(K\) es estable?</td><td>Jury con \(K\) dentro</td><td><a href="#m6">Método 6</a></td></tr>
+</tbody></table></div>
+
+<h3 id="m1">Método 1 · Bloques en serie: ¿dónde están los muestreadores?</h3>
+<p><b>La única regla:</b> todo lo que queda <b>entre dos muestreadores</b> se pasa a \(z\) <b>de una vez</b>, como un solo bloque. Si hay un muestreador en medio, cada trozo se pasa por separado y se multiplican.</p>
+<figure class="fig"><p class=ft>La regla de oro</p><div class="fsc"><svg viewBox="0 0 558 124" role="img" aria-label="Sin muestreador entre bloques" style="width:100%;max-width:558px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><line x1="10" y1="46" x2="56" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="30" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >x</text><line x1="56" y1="46" x2="68" y2="46" stroke="var(--fg)" stroke-width="2"/><line x1="68" y1="46" x2="86" y2="32" stroke="var(--c5)" stroke-width="3"/><circle cx="68" cy="46" r="3" fill="var(--c5)"/><circle cx="88" cy="46" r="3" fill="var(--c5)"/><text x="78" y="26" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="90" y1="46" x2="136" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="110" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >x*</text><rect x="136" y="26" width="80" height="40" rx="7" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="176.0" y="51" text-anchor="middle" fill="var(--fg)" font-size="14" >G₁(s)</text><rect x="216" y="26" width="80" height="40" rx="7" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="256.0" y="51" text-anchor="middle" fill="var(--fg)" font-size="14" >G₂(s)</text><line x1="296" y1="46" x2="342" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="316" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >y</text><line x1="342" y1="46" x2="354" y2="46" stroke="var(--fg)" stroke-width="2"/><line x1="354" y1="46" x2="372" y2="32" stroke="var(--c5)" stroke-width="3"/><circle cx="354" cy="46" r="3" fill="var(--c5)"/><circle cx="374" cy="46" r="3" fill="var(--c5)"/><text x="364" y="26" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="376" y1="46" x2="422" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="396" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >y*</text><path d="M146 74 q0 10 10 10 h60.0 q10 0 10 10 q0 -10 10 -10 h60.0 q10 0 10 -10" fill="none" stroke="var(--c2)" stroke-width="2"/><text x="226.0" y="114" text-anchor="middle" fill="var(--c2)" font-size="14" font-weight="700">juntos: (G₁G₂)(z)</text></svg><p style="text-align:center;margin:.2em 0 1.2em;font-weight:700;color:var(--c5)">⇣ ahora con un muestreador en medio ⇣</p><svg viewBox="0 0 558 124" role="img" aria-label="Con muestreador entre bloques" style="width:100%;max-width:558px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><line x1="10" y1="46" x2="56" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="30" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >x</text><line x1="56" y1="46" x2="68" y2="46" stroke="var(--fg)" stroke-width="2"/><line x1="68" y1="46" x2="86" y2="32" stroke="var(--c5)" stroke-width="3"/><circle cx="68" cy="46" r="3" fill="var(--c5)"/><circle cx="88" cy="46" r="3" fill="var(--c5)"/><text x="78" y="26" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="90" y1="46" x2="136" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="110" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >x*</text><rect x="136" y="26" width="80" height="40" rx="7" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="176.0" y="51" text-anchor="middle" fill="var(--fg)" font-size="14" >G₁(s)</text><line x1="216" y1="46" x2="262" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="236" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >u</text><line x1="262" y1="46" x2="274" y2="46" stroke="var(--fg)" stroke-width="2"/><line x1="274" y1="46" x2="292" y2="32" stroke="var(--c5)" stroke-width="3"/><circle cx="274" cy="46" r="3" fill="var(--c5)"/><circle cx="294" cy="46" r="3" fill="var(--c5)"/><text x="284" y="26" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="296" y1="46" x2="342" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="316" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >u*</text><rect x="342" y="26" width="80" height="40" rx="7" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="382.0" y="51" text-anchor="middle" fill="var(--fg)" font-size="14" >G₂(s)</text><line x1="422" y1="46" x2="468" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="442" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >y</text><line x1="468" y1="46" x2="480" y2="46" stroke="var(--fg)" stroke-width="2"/><line x1="480" y1="46" x2="498" y2="32" stroke="var(--c5)" stroke-width="3"/><circle cx="480" cy="46" r="3" fill="var(--c5)"/><circle cx="500" cy="46" r="3" fill="var(--c5)"/><text x="490" y="26" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="502" y1="46" x2="548" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="522" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >y*</text><path d="M146 74 q0 10 10 10 h20.0 q10 0 10 10 q0 -10 10 -10 h20.0 q10 0 10 -10" fill="none" stroke="var(--c2)" stroke-width="2"/><text x="186.0" y="114" text-anchor="middle" fill="var(--c2)" font-size="14" font-weight="700">G₁(z)</text><path d="M352 74 q0 10 10 10 h20.0 q10 0 10 10 q0 -10 10 -10 h20.0 q10 0 10 -10" fill="none" stroke="var(--c2)" stroke-width="2"/><text x="392.0" y="114" text-anchor="middle" fill="var(--c2)" font-size="14" font-weight="700">G₂(z)</text></svg></div><figcaption>Arriba no hay muestreador entre G₁ y G₂: se multiplican en s y luego se pasa a z. Abajo sí lo hay: cada bloque se pasa a z por su cuenta.</figcaption></figure>
+<div class="box trap"><b>El error que más cae.</b> \((G_1G_2)(z)\neq G_1(z)\,G_2(z)\). Pasar a \(z\) un producto <b>no</b> es multiplicar los dos ya pasados. Lo vas a ver con números en los dos ejemplos siguientes: salen resultados distintos.</div>
+
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 1</span><b>Sin muestreador en medio</b></p><p>\(G_1(s)=\dfrac{1}{s+1}\), \(G_2(s)=\dfrac{2}{s+2}\), \(T=1\) s. Montaje de <b>arriba</b>. Calcula \(Y(z)/X(z)\).</p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>Junta los bloques (no hay muestreador entre ellos)</td><td>\(G_1G_2=\dfrac{2}{(s+1)(s+2)}\)</td></tr><tr><td><b>2</b></td><td>Fracciones simples</td><td>\(\dfrac{2}{s+1}-\dfrac{2}{s+2}\)</td></tr><tr><td><b>3</b></td><td>Tabla: \(\dfrac{1}{s+a}\to\dfrac{z}{z-e^{-aT}}\)</td><td>\(\dfrac{2z}{z-e^{-1}}-\dfrac{2z}{z-e^{-2}}\)</td></tr><tr><td><b>4</b></td><td>Números: \(e^{-1}=0{,}368\), \(e^{-2}=0{,}135\); común denominador</td><td>\(\dfrac{2(0{,}368-0{,}135)\,z}{(z-0{,}368)(z-0{,}135)}\)</td></tr></tbody></table></div><div class="eqd">\[\frac{Y(z)}{X(z)}=\frac{0{,}465\,z}{(z-0{,}368)(z-0{,}135)}\]</div></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 2</span><b>Con muestreador en medio</b></p><p>Los mismos bloques, pero ahora con un muestreador entre \(G_1\) y \(G_2\) (montaje de <b>abajo</b>).</p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>Pasa \(G_1\) a \(z\) sola</td><td>\(G_1(z)=\dfrac{z}{z-0{,}368}\)</td></tr><tr><td><b>2</b></td><td>Pasa \(G_2\) a \(z\) sola</td><td>\(G_2(z)=\dfrac{2z}{z-0{,}135}\)</td></tr><tr><td><b>3</b></td><td>Multiplica</td><td>\(G_1(z)\,G_2(z)\)</td></tr></tbody></table></div><div class="eqd">\[\frac{Y(z)}{X(z)}=\frac{2z^2}{(z-0{,}368)(z-0{,}135)}\]</div><p>Mismos polos, pero <b>otro numerador</b>: \(0{,}465\,z\) frente a \(2z^2\). Por eso importa dónde está el muestreador.</p></div></details></div>
+<h4>El ZOH siempre va pegado a la planta</h4>
+<p>Entre la salida del ZOH y el siguiente muestreador no hay nada que corte, así que ZOH y planta forman <b>un solo bloque</b>. Truco: como \(G_{ZOH}=\frac{1-e^{-sT}}{s}\), siempre sale lo mismo:</p>
+<div class="eqd">\[(G_{ZOH}G)(z)=(1-z^{-1})\;\mathcal Z\!\left\{\frac{G(s)}{s}\right\}\]</div>
+<figure class="fig"><p class=ft>ZOH + planta</p><div class="fsc"><svg viewBox="0 0 462 124" role="img" aria-label="ZOH y planta juntos" style="width:100%;max-width:462px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><line x1="10" y1="46" x2="56" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="30" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >u</text><line x1="56" y1="46" x2="68" y2="46" stroke="var(--fg)" stroke-width="2"/><line x1="68" y1="46" x2="86" y2="32" stroke="var(--c5)" stroke-width="3"/><circle cx="68" cy="46" r="3" fill="var(--c5)"/><circle cx="88" cy="46" r="3" fill="var(--c5)"/><text x="78" y="26" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="90" y1="46" x2="136" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="110" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >u*</text><rect x="136" y="26" width="70" height="40" rx="7" fill="var(--surface)" stroke="var(--c4)" stroke-width="2"/><text x="171.0" y="51" text-anchor="middle" fill="var(--fg)" font-size="14" >ZOH</text><rect x="206" y="26" width="120" height="40" rx="7" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="266.0" y="51" text-anchor="middle" fill="var(--fg)" font-size="14" >1/(s(s+1))</text><line x1="326" y1="46" x2="372" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="346" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >y</text><line x1="372" y1="46" x2="384" y2="46" stroke="var(--fg)" stroke-width="2"/><line x1="384" y1="46" x2="402" y2="32" stroke="var(--c5)" stroke-width="3"/><circle cx="384" cy="46" r="3" fill="var(--c5)"/><circle cx="404" cy="46" r="3" fill="var(--c5)"/><text x="394" y="26" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="406" y1="46" x2="452" y2="46" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="426" y="36" text-anchor="middle" fill="var(--fg)" font-size="14" >y*</text><path d="M146 74 q0 10 10 10 h75.0 q10 0 10 10 q0 -10 10 -10 h75.0 q10 0 10 -10" fill="none" stroke="var(--c4)" stroke-width="2"/><text x="241.0" y="114" text-anchor="middle" fill="var(--c4)" font-size="14" font-weight="700">un solo bloque: (G_ZOH·G)(z)</text></svg></div><figcaption>Entre u* e y* hay ZOH y planta sin muestreador en medio: un solo bloque.</figcaption></figure>
+
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 3</span><b>ZOH con planta \(G(s)=\dfrac{1}{s(s+1)}\), \(T=1\) s (el clásico)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>Divide la planta entre \(s\)</td><td>\(\dfrac{G(s)}{s}=\dfrac{1}{s^2(s+1)}\)</td></tr><tr><td><b>2</b></td><td>Fracciones simples</td><td>\(\dfrac{1}{s^2}-\dfrac{1}{s}+\dfrac{1}{s+1}\)</td></tr><tr><td><b>3</b></td><td>Tabla: \(\frac1{s^2}\to\frac{Tz}{(z-1)^2}\), \(\frac1s\to\frac{z}{z-1}\)</td><td>\(\dfrac{z}{(z-1)^2}-\dfrac{z}{z-1}+\dfrac{z}{z-0{,}368}\)</td></tr><tr><td><b>4</b></td><td>Multiplica por \((1-z^{-1})=\frac{z-1}{z}\) y simplifica</td><td>\(\dfrac{1}{z-1}-1+\dfrac{z-1}{z-0{,}368}\)</td></tr><tr><td><b>5</b></td><td>Común denominador</td><td>numerador \(0{,}368z+0{,}264\)</td></tr></tbody></table></div><div class="eqd">\[G(z)=\frac{0{,}368\,z+0{,}264}{(z-1)(z-0{,}368)}=\frac{0{,}368\,z+0{,}264}{z^2-1{,}368\,z+0{,}368}\]</div><p>Guárdala: la vas a usar en el <a href="#m6">método 6</a>.</p></div></details></div>
+<h3 id="m2">Método 2 · Lazo cerrado: tres ecuaciones y despejar</h3>
+<p>No hace falta memorizar fórmulas de lazo. Se hace siempre igual, en <b>3 ecuaciones</b>, una por cada señal con asterisco:</p>
+<figure class="fig"><p class=ft>El lazo de examen</p><div class="fsc"><svg viewBox="0 0 696 150" role="img" aria-label="Lazo cerrado con controlador digital" style="width:100%;max-width:696px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><text x="20" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >r</text><line x1="8" y1="60" x2="58" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><circle cx="72" cy="60" r="14" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="72" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >Σ</text><text x="62" y="94" text-anchor="middle" fill="var(--fg)" font-size="18" >−</text><line x1="86" y1="60" x2="132" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="106" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >e</text><line x1="132" y1="60" x2="144" y2="60" stroke="var(--fg)" stroke-width="2"/><line x1="144" y1="60" x2="162" y2="46" stroke="var(--c5)" stroke-width="3"/><circle cx="144" cy="60" r="3" fill="var(--c5)"/><circle cx="164" cy="60" r="3" fill="var(--c5)"/><text x="154" y="40" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="166" y1="60" x2="212" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="186" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >e*</text><rect x="212" y="40" width="84" height="40" rx="7" fill="var(--surface)" stroke="var(--c6)" stroke-width="2"/><text x="254.0" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >Gc(z)</text><line x1="296" y1="60" x2="342" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="316" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >u</text><line x1="342" y1="60" x2="354" y2="60" stroke="var(--fg)" stroke-width="2"/><line x1="354" y1="60" x2="372" y2="46" stroke="var(--c5)" stroke-width="3"/><circle cx="354" cy="60" r="3" fill="var(--c5)"/><circle cx="374" cy="60" r="3" fill="var(--c5)"/><text x="364" y="40" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="376" y1="60" x2="422" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="396" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >u*</text><rect x="422" y="40" width="64" height="40" rx="7" fill="var(--surface)" stroke="var(--c4)" stroke-width="2"/><text x="454.0" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >ZOH</text><rect x="486" y="40" width="74" height="40" rx="7" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="523.0" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >G(s)</text><line x1="560" y1="60" x2="606" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="580" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >y</text><line x1="606" y1="60" x2="618" y2="60" stroke="var(--fg)" stroke-width="2"/><line x1="618" y1="60" x2="636" y2="46" stroke="var(--c5)" stroke-width="3"/><circle cx="618" cy="60" r="3" fill="var(--c5)"/><circle cx="638" cy="60" r="3" fill="var(--c5)"/><text x="628" y="40" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="640" y1="60" x2="686" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="660" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >y*</text><polyline points="606,60 606,130 72,130 72,74" fill="none" stroke="var(--fg)" stroke-width="2" marker-end="url(#ah)"/></svg></div><figcaption>Lazo típico de examen: controlador digital Gc(z), ZOH y planta, con realimentación unitaria.</figcaption></figure>
+<div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>Ecuación del restador (muestrear es lineal)</td><td>\(E^*=R^*-Y^*\)</td></tr><tr><td><b>2</b></td><td>Ecuación del controlador</td><td>\(U^*=G_c\,E^*\)</td></tr><tr><td><b>3</b></td><td>Ecuación de la planta (ZOH y G juntos, método 1)</td><td>\(Y^*=(G_{ZOH}G)^*\,U^*\)</td></tr><tr><td><b>4</b></td><td>Sustituye la 1 y la 2 en la 3</td><td>\(Y^*=(G_{ZOH}G)^*\,G_c\,(R^*-Y^*)\)</td></tr><tr><td><b>5</b></td><td>Pasa todo lo que lleva \(Y^*\) a la izquierda y despeja</td><td>ver recuadro</td></tr></tbody></table></div>
+<div class="eqd">\[\boxed{\;\frac{Y(z)}{R(z)}=\frac{G_c(z)\,G(z)}{1+G_c(z)\,G(z)}\;}\qquad G(z)=(G_{ZOH}G)(z)\]</div>
+<p>Es lo de siempre, <b>«camino directo / (1 + lazo)»</b>, pero en \(z\). Y lo que te interesa para la estabilidad es el denominador:</p>
+<div class="eqd">\[\text{polinomio característico: }\;1+G_c(z)\,G(z)=0\]</div>
+
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 4</span><b>Lazo cerrado con \(G_c=K\) y la planta del ejemplo 3</b></p><p>Calcula \(Y(z)/R(z)\) y el polinomio característico.</p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>Directa</td><td>\(K\,\dfrac{0{,}368z+0{,}264}{z^2-1{,}368z+0{,}368}\)</td></tr><tr><td><b>2</b></td><td>Aplica la fórmula y multiplica arriba y abajo por el denominador de \(G\)</td><td>\(\dfrac{K(0{,}368z+0{,}264)}{z^2-1{,}368z+0{,}368+K(0{,}368z+0{,}264)}\)</td></tr><tr><td><b>3</b></td><td>Agrupa por potencias de \(z\)</td><td>ver recuadro</td></tr></tbody></table></div><div class="eqd">\[P(z)=z^2+(0{,}368K-1{,}368)\,z+(0{,}368+0{,}264K)\]</div><p>Este polinomio decide la estabilidad (método 6).</p></div></details></div>
+<h4>Variante: sensor \(H(s)\) en la realimentación</h4>
+<figure class="fig"><p class=ft>Con sensor</p><div class="fsc"><svg viewBox="0 0 696 150" role="img" aria-label="Lazo cerrado con controlador digital" style="width:100%;max-width:696px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><text x="20" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >r</text><line x1="8" y1="60" x2="58" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><circle cx="72" cy="60" r="14" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="72" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >Σ</text><text x="62" y="94" text-anchor="middle" fill="var(--fg)" font-size="18" >−</text><line x1="86" y1="60" x2="132" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="106" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >e</text><line x1="132" y1="60" x2="144" y2="60" stroke="var(--fg)" stroke-width="2"/><line x1="144" y1="60" x2="162" y2="46" stroke="var(--c5)" stroke-width="3"/><circle cx="144" cy="60" r="3" fill="var(--c5)"/><circle cx="164" cy="60" r="3" fill="var(--c5)"/><text x="154" y="40" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="166" y1="60" x2="212" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="186" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >e*</text><rect x="212" y="40" width="84" height="40" rx="7" fill="var(--surface)" stroke="var(--c6)" stroke-width="2"/><text x="254.0" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >Gc(z)</text><line x1="296" y1="60" x2="342" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="316" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >u</text><line x1="342" y1="60" x2="354" y2="60" stroke="var(--fg)" stroke-width="2"/><line x1="354" y1="60" x2="372" y2="46" stroke="var(--c5)" stroke-width="3"/><circle cx="354" cy="60" r="3" fill="var(--c5)"/><circle cx="374" cy="60" r="3" fill="var(--c5)"/><text x="364" y="40" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="376" y1="60" x2="422" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="396" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >u*</text><rect x="422" y="40" width="64" height="40" rx="7" fill="var(--surface)" stroke="var(--c4)" stroke-width="2"/><text x="454.0" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >ZOH</text><rect x="486" y="40" width="74" height="40" rx="7" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="523.0" y="65" text-anchor="middle" fill="var(--fg)" font-size="14" >G(s)</text><line x1="560" y1="60" x2="606" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="580" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >y</text><line x1="606" y1="60" x2="618" y2="60" stroke="var(--fg)" stroke-width="2"/><line x1="618" y1="60" x2="636" y2="46" stroke="var(--c5)" stroke-width="3"/><circle cx="618" cy="60" r="3" fill="var(--c5)"/><circle cx="638" cy="60" r="3" fill="var(--c5)"/><text x="628" y="40" text-anchor="middle" fill="var(--c5)" font-size="14" font-weight="700">T</text><line x1="640" y1="60" x2="686" y2="60" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="660" y="50" text-anchor="middle" fill="var(--fg)" font-size="14" >y*</text><line x1="606" y1="60" x2="606" y2="130" stroke="var(--fg)" stroke-width="2"  /><line x1="606" y1="130" x2="379.0" y2="130" stroke="var(--fg)" stroke-width="2" marker-end="url(#ah)"/><rect x="299.0" y="110" width="80" height="40" rx="7" fill="var(--surface)" stroke="var(--c3)" stroke-width="2"/><text x="339.0" y="135" text-anchor="middle" fill="var(--fg)" font-size="14" >H(s)</text><polyline points="299.0,130 72,130 72,74" fill="none" stroke="var(--fg)" stroke-width="2" marker-end="url(#ah)"/></svg></div><figcaption>Si el sensor H(s) es continuo y no hay muestreador entre la planta y él, G y H van juntos en el lazo.</figcaption></figure>
+<p>Mismo método. Lo único que cambia: en la ecuación del restador, lo que vuelve es \(H\,Y\), y entre \(u^*\) y \(e^*\) hay ZOH, \(G\) y \(H\) sin muestreador. Resultado:</p>
+<div class="eqd">\[\frac{Y(z)}{R(z)}=\frac{G_c(z)\,(G_{ZOH}G)(z)}{1+G_c(z)\,(G_{ZOH}GH)(z)}\]</div>
+<div class="box trap"><b>Cuidado.</b> Arriba va \((G_{ZOH}G)\) y abajo \((G_{ZOH}GH)\): <b>todo junto</b>, no \(G(z)\,H(z)\). Y si la entrada \(r\) entra en una planta continua <b>sin</b> muestrear antes, no existe función de transferencia pulso: solo puedes dar \(Y(z)\) (lo tienes en el <a href="tema-5.html#t5-existe-la-funcion-de-transferencia-pulso">tema 5</a>).</div>
+
+<h3 id="m3">Método 3 · El filtro de 10 segundos: \(|a_0/a_n|\)</h3>
+<p>Estable = <b>todos los polos dentro del círculo unidad</b>. Los polos son las raíces del denominador. Antes de hacer cuentas, mira el primer y el último coeficiente:</p>
+<div class="figrow" style="grid-template-columns:minmax(0,260px) minmax(0,1fr)"><svg viewBox="0 0 260 260" role="img" aria-label="Polos dentro del círculo: estable" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><rect x="0" y="0" width="260" height="260" fill="none"/><circle cx="130.0" cy="130.0" r="93.6" fill="color-mix(in srgb,var(--c6) 12%,transparent)" stroke="var(--c6)" stroke-width="2"/><line x1="8" y1="130.0" x2="252" y2="130.0" stroke="var(--muted)" stroke-width="2"  /><line x1="130.0" y1="8" x2="130.0" y2="252" stroke="var(--muted)" stroke-width="2"  /><text x="246" y="122.0" text-anchor="middle" fill="var(--muted)" font-size="12" >Re</text><text x="146.0" y="18" text-anchor="middle" fill="var(--muted)" font-size="12" >Im</text><text x="225.6" y="146.0" text-anchor="start" fill="var(--muted)" font-size="12" >1</text><g stroke="var(--c6)" stroke-width="3"><line x1="169.8" y1="76.2" x2="183.8" y2="90.2"/><line x1="169.8" y1="90.2" x2="183.8" y2="76.2"/></g><g stroke="var(--c6)" stroke-width="3"><line x1="169.8" y1="169.8" x2="183.8" y2="183.8"/><line x1="169.8" y1="183.8" x2="183.8" y2="169.8"/></g><g stroke="var(--c6)" stroke-width="3"><line x1="94.92" y1="123.0" x2="108.92" y2="137.0"/><line x1="94.92" y1="137.0" x2="108.92" y2="123.0"/></g></svg>
+<div><div class="eqd" style="margin:0 0 1em">\[\left|\frac{a_0}{a_n}\right|=|p_1|\cdot|p_2|\cdots|p_n|\]</div>
+<p style="margin:0">El cociente es el <b>producto de los módulos de los polos</b>. Si todos son menores que 1, el producto también. Por tanto:</p></div></div>
+<div class="tw"><table><thead><tr><th>Si sale…</th><th>Conclusión</th></tr></thead><tbody>
+<tr><td>\(|a_0/a_n|\ge 1\)</td><td><span class="pill bad">INESTABLE seguro</span> Terminas aquí.</td></tr>
+<tr><td>\(|a_0/a_n|&lt;1\)</td><td><span class="pill">Solo candidato</span> No sabes nada todavía: sigue con el método 4 o 5.</td></tr>
+</tbody></table></div>
+
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 5</span><b>Aplica el filtro a estos cuatro polinomios</b></p><div class="tw"><table><thead><tr><th>Polinomio</th><th>\(a_n\)</th><th>\(a_0\)</th><th>\(|a_0/a_n|\)</th><th>Veredicto</th></tr></thead><tbody>
+<tr><td>\(3z^{16}-7z^{10}+z-6\)</td><td>3</td><td>−6</td><td>2</td><td><span class="pill bad">inestable</span></td></tr>
+<tr><td>\(z^{100}-20z^{30}+2\)</td><td>1</td><td>2</td><td>2</td><td><span class="pill bad">inestable</span></td></tr>
+<tr><td>\(2z^3+z^2-z+1\)</td><td>2</td><td>1</td><td>0,5</td><td><span class="pill">candidato</span></td></tr>
+<tr><td>\(z^2-2{,}5z+1\)</td><td>1</td><td>1</td><td>1</td><td><span class="pill bad">inestable</span> (≥ 1 ya basta)</td></tr>
+</tbody></table></div>
+<div class="box trap" style="margin-bottom:0"><b>Por qué «candidato» no es «estable».</b> \(z^2-2{,}2z+0{,}4\) da \(0{,}4&lt;1\) y pasa el filtro… pero sus raíces son \(2\) y \(0{,}2\). La pequeña «tapa» a la grande en el producto. Lo cazas con Schur‑Cohn en el ejemplo 8.</div></div>
+<h3 id="m4">Método 4 · Grado 2: las tres condiciones de Jury</h3>
+<p>Para \(P(z)=z^2+a_1z+a_0\) (coeficiente principal 1) es estable si y solo si se cumplen <b>las tres</b>:</p>
+<div class="tw"><table><thead><tr><th></th><th>Condición</th><th>Cómo se calcula</th></tr></thead><tbody>
+<tr><td><b>①</b></td><td>\(|a_0|&lt;1\)</td><td>el filtro del método 3</td></tr>
+<tr><td><b>②</b></td><td>\(P(1)&gt;0\)</td><td>sustituye \(z=1\): \(1+a_1+a_0\)</td></tr>
+<tr><td><b>③</b></td><td>\(P(-1)&gt;0\)</td><td>sustituye \(z=-1\): \(1-a_1+a_0\)</td></tr>
+</tbody></table></div>
+<p>Si el coeficiente principal no es 1, divide antes todo el polinomio entre él.</p>
+
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 6</span><b>¿Es estable \(P(z)=z^2-1{,}2z+0{,}5\)?</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>① \(|a_0|&lt;1\)</td><td>\(|0{,}5|&lt;1\) ✓</td></tr><tr><td><b>2</b></td><td>② \(P(1)=1-1{,}2+0{,}5\)</td><td>\(0{,}3&gt;0\) ✓</td></tr><tr><td><b>3</b></td><td>③ \(P(-1)=1+1{,}2+0{,}5\)</td><td>\(2{,}7&gt;0\) ✓</td></tr></tbody></table></div><p><span class="pill">ESTABLE</span> Comprobación: raíces \(0{,}6\pm0{,}37j\), de módulo \(0{,}71&lt;1\).</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 7</span><b>¿Es estable \(P(z)=z^2+0{,}3z-0{,}9\)?</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>① \(|a_0|&lt;1\)</td><td>\(0{,}9&lt;1\) ✓</td></tr><tr><td><b>2</b></td><td>② \(P(1)=1+0{,}3-0{,}9\)</td><td>\(0{,}4&gt;0\) ✓</td></tr><tr><td><b>3</b></td><td>③ \(P(-1)=1-0{,}3-0{,}9\)</td><td>\(-0{,}2&lt;0\) ✗</td></tr></tbody></table></div><p><span class="pill bad">INESTABLE</span> Falla la ③: hay una raíz real por debajo de \(-1\) (es \(-1{,}11\)).</p></div></details></div>
+<h3 id="m5">Método 5 · Grado 3 o más: Schur‑Cohn (bajar de grado)</h3>
+<p>Idea en una frase: <b>cada paso quita un grado</b> al polinomio sin cambiar la respuesta. Bajas hasta grado 1 y allí lo ves directamente.</p>
+<figure class="fig"><p class=ft>Schur‑Cohn en un dibujo</p><div class="fsc"><svg viewBox="0 0 690 322" role="img" aria-label="Diagrama del método de Schur-Cohn" style="width:100%;max-width:690px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><rect x="170" y="10" width="260" height="44" rx="9" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="300.0" y="37.0" text-anchor="middle" fill="var(--fg)" font-size="14" >Polinomio p(z)</text><line x1="300" y1="54" x2="300" y2="80" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><rect x="150" y="80" width="300" height="56" rx="9" fill="var(--surface)" stroke="var(--c5)" stroke-width="2"/><text x="300.0" y="113.0" text-anchor="middle" fill="var(--fg)" font-size="14" >¿|a₀| ≥ |aₙ| ?</text><line x1="450" y1="108" x2="520" y2="108" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="485" y="100" text-anchor="middle" fill="var(--warn)" font-size="14" >sí</text><rect x="520" y="84" width="150" height="48" rx="9" fill="var(--surface)" stroke="var(--warn)" stroke-width="2"/><text x="595.0" y="113.0" text-anchor="middle" fill="var(--fg)" font-size="14" >INESTABLE</text><line x1="300" y1="136" x2="300" y2="166" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="314" y="156" text-anchor="start" fill="var(--c6)" font-size="14" >no</text><rect x="150" y="166" width="300" height="48" rx="9" fill="var(--surface)" stroke="var(--c2)" stroke-width="2"/><text x="300.0" y="195.0" text-anchor="middle" fill="var(--fg)" font-size="14" >¿Es de grado 1?</text><line x1="450" y1="190" x2="520" y2="190" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="485" y="182" text-anchor="middle" fill="var(--c6)" font-size="14" >sí</text><rect x="520" y="166" width="150" height="48" rx="9" fill="var(--surface)" stroke="var(--c6)" stroke-width="2"/><text x="595.0" y="195.0" text-anchor="middle" fill="var(--fg)" font-size="14" >ESTABLE</text><line x1="300" y1="214" x2="300" y2="244" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="314" y="234" text-anchor="start" fill="var(--c5)" font-size="14" >no</text><rect x="110" y="244" width="380" height="66" rx="9" fill="var(--surface)" stroke="var(--c3)" stroke-width="2"/><text x="300.0" y="273.0" text-anchor="middle" fill="var(--fg)" font-size="14" >Reduce un grado:</text><text x="300.0" y="293.0" text-anchor="middle" fill="var(--fg)" font-size="14" >p ← [ p − k·p* ] / z ,  k = a₀/aₙ</text><polyline points="110,277 60,277 60,108 150,108" fill="none" stroke="var(--fg)" stroke-width="2" marker-end="url(#ah)"/><text x="52" y="190" text-anchor="end" fill="var(--muted)" font-size="13" >repite</text></svg></div><figcaption>Sigue las flechas. En cada vuelta el polinomio pierde un grado.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Ingrediente</th><th>Qué es</th><th>Ejemplo con \(p=z^2-2{,}2z+0{,}4\)</th></tr></thead><tbody>
+<tr><td>\(p^*\)</td><td>los coeficientes <b>al revés</b></td><td>\(0{,}4z^2-2{,}2z+1\)</td></tr>
+<tr><td>\(k\)</td><td>\(a_0/a_n\) (con su signo)</td><td>\(0{,}4/1=0{,}4\)</td></tr>
+<tr><td>\(p-k\,p^*\)</td><td>resta coeficiente a coeficiente; el último siempre da 0</td><td>\(0{,}84z^2-1{,}32z+0\)</td></tr>
+<tr><td>dividir entre \(z\)</td><td>quita el 0 del final: un grado menos</td><td>\(0{,}84z-1{,}32\)</td></tr>
+</tbody></table></div>
+<div class="box key"><b>Truco para el examen.</b> Escríbelo como una tabla de coeficientes: fila \(p\), debajo fila \(p^*\) (la misma al revés), multiplica la segunda por \(k\) y resta. Es mecánico, como Ruffini.</div>
+
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 8</span><b>El que engañaba al filtro: \(p(z)=z^2-2{,}2z+0{,}4\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="coef"><thead><tr><th></th><th>\(z^2\)</th><th>\(z\)</th><th>\(1\)</th></tr></thead><tbody>
+<tr><td>\(p\)</td><td>1</td><td>−2,2</td><td>0,4</td></tr>
+<tr><td>\(p^*\)</td><td>0,4</td><td>−2,2</td><td>1</td></tr>
+<tr><td>\(k\,p^*\) con \(k=0{,}4\)</td><td>0,16</td><td>−0,88</td><td>0,4</td></tr>
+<tr class="res"><td>\(p-k\,p^*\)</td><td>0,84</td><td>−1,32</td><td>0</td></tr>
+</tbody></table></div>
+<p>Dividir entre \(z\): \(p_1=0{,}84z-1{,}32\). Es de grado 1, así que miras \(|a_0/a_1|=1{,}32/0{,}84=1{,}57\ge1\).</p>
+<p><span class="pill bad">INESTABLE</span> (en efecto, una raíz es \(2\)).</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 9</span><b>Grado 3: \(p(z)=z^3-1{,}1z^2+0{,}38z-0{,}04\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><p><b>Filtro:</b> \(|-0{,}04/1|=0{,}04&lt;1\) → candidato. <b>Vuelta 1</b> (\(k=-0{,}04\)):</p>
+<div class="tw"><table class="coef"><thead><tr><th></th><th>\(z^3\)</th><th>\(z^2\)</th><th>\(z\)</th><th>\(1\)</th></tr></thead><tbody>
+<tr><td>\(p\)</td><td>1</td><td>−1,1</td><td>0,38</td><td>−0,04</td></tr>
+<tr><td>\(p^*\)</td><td>−0,04</td><td>0,38</td><td>−1,1</td><td>1</td></tr>
+<tr><td>\(k\,p^*\)</td><td>0,0016</td><td>−0,0152</td><td>0,044</td><td>−0,04</td></tr>
+<tr class="res"><td>\(p-k\,p^*\)</td><td>0,9984</td><td>−1,0848</td><td>0,336</td><td>0</td></tr>
+</tbody></table></div>
+<p>\(p_1=0{,}9984z^2-1{,}0848z+0{,}336\). Filtro: \(0{,}336/0{,}9984=0{,}337&lt;1\) → sigue. <b>Vuelta 2</b> (\(k=0{,}3365\)):</p>
+<div class="tw"><table class="coef"><thead><tr><th></th><th>\(z^2\)</th><th>\(z\)</th><th>\(1\)</th></tr></thead><tbody>
+<tr><td>\(p_1\)</td><td>0,9984</td><td>−1,0848</td><td>0,336</td></tr>
+<tr><td>\(k\,p_1^*\)</td><td>0,1131</td><td>−0,3651</td><td>0,336</td></tr>
+<tr class="res"><td>resta</td><td>0,8853</td><td>−0,7197</td><td>0</td></tr>
+</tbody></table></div>
+<p>\(p_2=0{,}8853z-0{,}7197\): \(|a_0/a_1|=0{,}813&lt;1\).</p>
+<p><span class="pill">ESTABLE</span> Comprobación: las raíces son \(0{,}5\), \(0{,}4\) y \(0{,}2\).</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 10</span><b>Grado 3 que pasa el filtro y es inestable: \(p(z)=z^3-1{,}4z^2-0{,}21z+0{,}09\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>Filtro</td><td>\(0{,}09&lt;1\) → candidato</td></tr><tr><td><b>2</b></td><td>Vuelta 1, \(k=0{,}09\)</td><td>\(p_1=0{,}9919z^2-1{,}3811z-0{,}084\)</td></tr><tr><td><b>3</b></td><td>Filtro de \(p_1\)</td><td>\(0{,}084/0{,}9919=0{,}085&lt;1\) → sigue</td></tr><tr><td><b>4</b></td><td>Vuelta 2, \(k=-0{,}0847\)</td><td>\(p_2=0{,}9848z-1{,}4981\)</td></tr><tr><td><b>5</b></td><td>Grado 1: \(|a_0/a_1|\)</td><td>\(1{,}52\ge1\)</td></tr></tbody></table></div><p><span class="pill bad">INESTABLE</span> (raíces \(1{,}5\), \(0{,}2\) y \(-0{,}3\)). El filtro no lo veía; Schur‑Cohn sí.</p></div></details></div>
+<h3 id="m6">Método 6 · ¿Para qué valores de \(K\) es estable? (el que más cae)</h3>
+<p>Receta: <b>(1)</b> saca el polinomio característico con \(K\) dentro (método 2), <b>(2)</b> aplica las tres condiciones de Jury, <b>(3)</b> cada condición da una desigualdad en \(K\) y te quedas con <b>la intersección</b>.</p>
+
+<div class="box key ejx"><p class="exh"><span class="tag">Ej. 11</span><b>Rango de \(K\) para el lazo del ejemplo 4</b></p><p>\(P(z)=z^2+(0{,}368K-1{,}368)\,z+(0{,}368+0{,}264K)\).</p><details class="dem"><summary><span class="pn">✎</span>Ver la solución paso a paso</summary><div class="inner"><div class="tw"><table class="pasos"><thead><tr><th>Paso</th><th>Qué haces</th><th>Resultado</th></tr></thead><tbody><tr><td><b>1</b></td><td>① \(|a_0|&lt;1\)</td><td>\(0{,}368+0{,}264K&lt;1\)<br>\(\Rightarrow K&lt;2{,}39\)</td></tr><tr><td><b>2</b></td><td>② \(P(1)&gt;0\): \(1+(0{,}368K-1{,}368)+(0{,}368+0{,}264K)\)</td><td>\(0{,}632K&gt;0\)<br>\(\Rightarrow K&gt;0\)</td></tr><tr><td><b>3</b></td><td>③ \(P(-1)&gt;0\): \(1-(0{,}368K-1{,}368)+(0{,}368+0{,}264K)\)</td><td>\(2{,}736-0{,}104K&gt;0\)<br>\(\Rightarrow K&lt;26{,}3\)</td></tr><tr><td><b>4</b></td><td>Intersección: manda la más restrictiva</td><td>\(0&lt;K&lt;2{,}39\)</td></tr></tbody></table></div><div class="eqd">\[\boxed{\,0\lt K\lt 2{,}39\,}\]</div><p>Con \(K=2{,}39\) los polos tocan el círculo (oscilación mantenida); por encima, inestable. Compruébalo moviendo la barra:</p></div></details></div>
+<figure class="fig" id="kfig"><p class="ft">Pruébalo tú · polos del lazo cerrado</p>
+<div class="ctrl"><label>K <input type="range" id="kr" min="0" max="4" step="0.01" value="1"> <output id="ko">1,00</output></label><span id="kv" class="pill">ESTABLE</span></div>
+<svg id="ksvg" viewBox="0 0 300 300" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto" role="img" aria-label="Polos del lazo cerrado en el plano z"></svg>
+<div class="readout" id="kro"></div>
+<figcaption>Polinomio \(z^2+(0{,}368K-1{,}368)z+(0{,}368+0{,}264K)\). Verde: dentro del círculo (estable). Rojo: fuera.</figcaption></figure>
+<script>(function(){var W=300,c=W/2,R=W*0.36,s=document.getElementById('ksvg'),k=document.getElementById('kr'),o=document.getElementById('ko'),v=document.getElementById('kv'),ro=document.getElementById('kro');
+function f(x){return x.toFixed(3).replace('.',',');}
+function draw(){var K=+k.value,a1=0.368*K-1.368,a0=0.368+0.264*K,d=a1*a1-4*a0,p;
+ if(d>=0){p=[[(-a1+Math.sqrt(d))/2,0],[(-a1-Math.sqrt(d))/2,0]];}else{p=[[-a1/2,Math.sqrt(-d)/2],[-a1/2,-Math.sqrt(-d)/2]];}
+ var mx=Math.max.apply(null,p.map(function(q){return Math.hypot(q[0],q[1]);})),ok=mx<1-1e-9;
+ var h='<circle cx="'+c+'" cy="'+c+'" r="'+R+'" fill="color-mix(in srgb,var(--c6) 12%,transparent)" stroke="var(--c6)" stroke-width="2"/>'
+ +'<line x1="6" y1="'+c+'" x2="'+(W-6)+'" y2="'+c+'" stroke="var(--muted)"/><line x1="'+c+'" y1="6" x2="'+c+'" y2="'+(W-6)+'" stroke="var(--muted)"/>'
+ +'<text x="'+(c+R+3)+'" y="'+(c+15)+'" fill="var(--muted)" font-size="12">1</text><text x="'+(c-R-14)+'" y="'+(c+15)+'" fill="var(--muted)" font-size="12">−1</text>';
+ p.forEach(function(q){var x=c+q[0]*R,y=c-q[1]*R;x=Math.max(10,Math.min(W-10,x));var col=Math.hypot(q[0],q[1])<1?'var(--c6)':'var(--warn)';
+  h+='<g stroke="'+col+'" stroke-width="3"><line x1="'+(x-7)+'" y1="'+(y-7)+'" x2="'+(x+7)+'" y2="'+(y+7)+'"/><line x1="'+(x-7)+'" y1="'+(y+7)+'" x2="'+(x+7)+'" y2="'+(y-7)+'"/></g>';});
+ s.innerHTML=h;o.textContent=K.toFixed(2).replace('.',',');v.textContent=ok?'ESTABLE':(Math.abs(mx-1)<0.004?'LÍMITE':'INESTABLE');v.className='pill'+(ok?'':' bad');
+ ro.textContent='a1 = '+f(a1)+'   a0 = '+f(a0)+'\n|polo| máx = '+f(mx)+'\n① |a0|<1: '+(Math.abs(a0)<1?'sí':'NO')+'   ② P(1)>0: '+(1+a1+a0>0?'sí':'NO')+'   ③ P(−1)>0: '+(1-a1+a0>0?'sí':'NO');}
+k.addEventListener('input',draw);draw();})();</script>
+
+<h3 id="practica">Practica: cinco de examen (solución escondida)</h3>
+<p>Intenta cada uno en papel antes de abrir la solución.</p>
+<div class="box key ejx"><p class="exh"><span class="tag">P1</span><b>¿Estable? \(D(z)=4z^5+z^3-z+5\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución</summary><div class="inner"><p>\(|a_0/a_n|=5/4\ge1\) → <span class="pill bad">INESTABLE</span>. No hace falta más.</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">P2</span><b>¿Estable? \(D(z)=z^2-z+0{,}5\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución</summary><div class="inner"><p>Jury: ① \(0{,}5&lt;1\) ✓ ② \(1-1+0{,}5=0{,}5&gt;0\) ✓ ③ \(1+1+0{,}5=2{,}5&gt;0\) ✓ → <span class="pill">ESTABLE</span> (polos \(0{,}5\pm0{,}5j\)).</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">P3</span><b>¿Estable? \(D(z)=2z^2-z-1{,}2\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución</summary><div class="inner"><p>Divide entre 2: \(z^2-0{,}5z-0{,}6\). ① \(0{,}6&lt;1\) ✓ ② \(1-0{,}5-0{,}6=-0{,}1&lt;0\) ✗ → <span class="pill bad">INESTABLE</span> (hay una raíz real mayor que 1: \(1{,}06\)).</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">P4</span><b>\(Y(z)/X(z)\) para \(x^*\to\) ZOH \(\to \dfrac{1}{s+1}\to y^*\), \(T=1\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución</summary><div class="inner"><p>\((1-z^{-1})\,\mathcal Z\{\frac{1}{s(s+1)}\}=(1-z^{-1})\left[\frac{z}{z-1}-\frac{z}{z-0{,}368}\right]=1-\frac{z-1}{z-0{,}368}\)</p><div class="eqd">\[\frac{Y(z)}{X(z)}=\frac{0{,}632}{z-0{,}368}\]</div></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">P5</span><b>Con la planta de P4 y \(G_c=K\) en lazo cerrado unitario, ¿para qué \(K\) es estable?</b></p><details class="dem"><summary><span class="pn">✎</span>Ver la solución</summary><div class="inner"><p>\(1+K\frac{0{,}632}{z-0{,}368}=0\Rightarrow z-0{,}368+0{,}632K=0\). Polo en \(z=0{,}368-0{,}632K\). Grado 1: \(|0{,}368-0{,}632K|&lt;1\Rightarrow -1&lt;0{,}368-0{,}632K&lt;1\Rightarrow\) <b>\(-1&lt;K&lt;2{,}16\)</b> (con \(K&gt;0\) en la práctica: \(0&lt;K&lt;2{,}16\)).</p></div></details></div>
+<h3 id="chuleta">Chuleta del método de estabilidad</h3>
+<div class="tw"><table><thead><tr><th>Orden</th><th>Qué haces</th><th>Si sale…</th></tr></thead><tbody>
+<tr><td><b>0</b></td><td>Saca el polinomio característico \(1+G_cG=0\) (método 2)</td><td>—</td></tr>
+<tr><td><b>1</b></td><td>Filtro \(|a_0/a_n|\)</td><td>\(\ge1\) → inestable. Fin.</td></tr>
+<tr><td><b>2</b></td><td>Grado 1: ya está, el polo es \(-a_0/a_1\)</td><td>\(|{-a_0/a_1}|&lt;1\) → estable</td></tr>
+<tr><td><b>3</b></td><td>Grado 2: Jury ① ② ③</td><td>las tres → estable</td></tr>
+<tr><td><b>4</b></td><td>Grado ≥ 3: Schur‑Cohn, bajando de grado</td><td>llegas a grado 1 sin fallar → estable</td></tr>
+<tr><td><b>K</b></td><td>Si hay \(K\), cada condición es una desigualdad</td><td>intersección de todas</td></tr>
+</tbody></table></div>
+<p>Más teoría, la matriz de Schur y una calculadora que hace Schur‑Cohn por ti en el <a href="tema-6.html#t6-estabilidad">tema 6</a>.</p>
+</section>
+<nav class="pager" aria-label="Páginas"><a href="tema-5.html"><small>← Anterior</small>T5 · Datos muestreados</a><a class="nx" href="tema-6.html"><small>Siguiente →</small>T6 · Estabilidad y análisis</a></nav>
+<p class="inicio" style="margin:36px 0 8px;text-align:center;font-size:13px;color:var(--muted)">Guía no oficial de Control por Computador · Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time></p>
+</main>
+</div>
+<style>
+.ejx{margin:26px 0}.ejx .exh{margin:0 0 .6em;max-width:none}.ejx.box.key::before{content:none}.ejx .exh .tag{font-size:13px}
+table.pasos td:first-child{width:3em;text-align:center;color:var(--tc,var(--accent))}
+table.coef td,table.coef th{text-align:center;font-family:var(--mono);font-size:16px}
+table.coef td:first-child{text-align:left;font-family:inherit}
+table.coef tr.res td{font-weight:700;border-top:2px solid var(--tc,var(--accent));color:var(--tc,var(--accent))}
+.fig svg text{paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+@media (max-width:600px){.figrow{grid-template-columns:minmax(0,1fr)!important}
+.fsc{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -8px;padding:0 8px}.fsc svg{min-width:470px}.fsc>p{min-width:0}
+table.pasos thead{display:none}table.pasos,table.pasos tbody{display:block}
+table.pasos tr{display:grid;grid-template-columns:2.2em minmax(0,1fr);border-bottom:1px solid var(--line)}
+table.pasos td{border:0!important;padding:.45em .3em!important}table.pasos td:nth-child(3){grid-column:2;padding-top:0!important;overflow-x:auto}
+.ejx{padding:16px 14px!important}.ejx .inner{padding-left:6px;padding-right:6px}}
+</style>
+<script src="app.js?v=36"></script>
+<script src="anim-cxc.js?v=7" defer></script>
+</body>
+</html>
