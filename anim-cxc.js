@@ -394,7 +394,57 @@ var four={title:'Serie de Fourier: la onda cuadrada',H:640,dur:26,poster:6,alt:'
   return 'Idea para el tema: una señal con saltos necesita <b>infinitos armónicos</b> (espectro no limitado). Al muestrearla siempre habrá algo de aliasing; por eso hace falta el filtro antialiasing.';
  }};
 
-var SPECS={fourier:four,conv:conv,alias:alia,smap:smap,zoh:zoh,rloc:rloc,tustin:tust};
+
+/* =====================================================================
+   8. SCHUR-COHN PASO A PASO
+   ===================================================================== */
+var SC=(function(){var p=[1,-1.4,-0.21,0.09],out=[];while(true){var k=p[p.length-1]/p[0];if(Math.abs(k)>=1||p.length===2){out.push({p:p,k:k});break;}
+  var ps=p.slice().reverse(),kp=ps.map(function(x){return k*x;}),d=p.map(function(x,i){return x-kp[i];});out.push({p:p,k:k,ps:ps,kp:kp,d:d});p=d.slice(0,-1);}return out;})();
+function f4(v){var s=nf(v,4);if(s.indexOf(',')>=0)s=s.replace(/0+$/,'').replace(/,$/,'');return s;}
+var schurA={title:'Schur‑Cohn paso a paso',H:690,dur:27,poster:12,alt:'Tabla de coeficientes del polinomio z³ − 1,4z² − 0,21z + 0,09: se da la vuelta, se multiplica por k, se resta y se baja un grado dos veces hasta llegar a 0,9848z − 1,4981, que es inestable.',
+ draw:function(D,t){
+  var COL=[215,305,395,485],ctx=D.ctx;
+  function row(vals,y,col,al,lbl,cols0,u){/* u: progreso de deslizamiento desde cols0 */
+    if(lbl)D.text(lbl,120,y,{it:true,s:18,c:col,a:'right',al:al});
+    vals.forEach(function(v,i){var x=COL[i]+(COL.length-vals.length)*0;if(cols0!==undefined&&u!==undefined){var x0=COL[cols0[i]],y0=cols0.y;x=lerp(x0,x,ease(u));var yy=lerp(y0,y,ease(u));D.text(f4(v),x,yy,{s:19,c:col,a:'center',al:al,mono:true});return;}
+      D.text(f4(v),x,y,{s:19,c:col,a:'center',al:al,mono:true});});}
+  function hdr(n,y,al){for(var e=n;e>=0;e--)D.text(e>1?'z^{'+e+'}':(e===1?'z':'1'),COL[n-e],y,{it:true,s:16,c:C.mut,a:'center',al:al});}
+  /* título */
+  D.text('p(z) = z^{3} − 1,4 z^{2} − 0,21 z + 0,09',W/2,104,{it:true,s:24,a:'center',c:C.w,al:seg(t,0,1)});
+  var fa=seg(t,2.5,3.5);if(fa>0)D.text('filtro: |a_{0}/a_{n}| = 0,09 < 1  →  candidato, hay que seguir',W/2,136,{s:17,a:'center',c:C.ok,al:fa});
+  /* bloque 1 */
+  var s1=SC[0],y0=200,dy=42,al1=t>15.5?lerp(1,.35,seg(t,15.5,16.5)):1;
+  hdr(3,y0-34,seg(t,.5,1.5)*al1);
+  row(s1.p,y0,C.w,seg(t,.5,1.8)*al1,'p');
+  if(t>5){var u=seg(t,5,7.5),c0=[3,2,1,0];c0.y=y0;row(s1.ps,y0+dy,C.f,al1,'p* (al revés)',c0,u);}
+  if(t>8){D.text('k = '+f4(s1.k),W-8,y0+2*dy,{s:16,c:C.hl,a:'right',al:seg(t,8,9)*al1});row(s1.kp,y0+2*dy,C.hl,seg(t,8.6,9.8)*al1,'k·p*');}
+  if(t>10.5){var ul=seg(t,10.5,11.3);D.line(130,y0+2*dy+14,130+(W-200)*ul,y0+2*dy+14,C.y,2,null,al1);
+    row(s1.d,y0+3*dy,C.y,seg(t,11,12.2)*al1,'p − k·p*');
+    if(t>12.5){var cx=COL[3],cy=y0+3*dy-6,cu=seg(t,12.5,13.2);D.line(cx-16,cy+8,cx-16+32*cu,cy+8-26*cu,C.bad,3,null,al1);}
+    if(t>13.2)D.text('÷ z  →  p_{1} = '+f4(s1.d[0])+' z^{2} '+(s1.d[1]<0?'− ':'+ ')+f4(Math.abs(s1.d[1]))+' z '+(s1.d[2]<0?'− ':'+ ')+f4(Math.abs(s1.d[2])),W/2,y0+4*dy+4,{it:true,s:19,a:'center',c:C.y,al:seg(t,13.2,14.2)*al1});}
+  /* bloque 2 */
+  if(t>15.5){var s2=SC[1],z0=y0+5*dy+26,a2=seg(t,15.5,16.5);
+    hdr(2,z0-34,a2);row(s2.p,z0,C.w,a2,'p_{1}');
+    if(t>16.5){var c1=[2,1,0];c1.y=z0;row(s2.ps,z0+dy,C.f,1,'p_{1}*',c1,seg(t,16.5,18));}
+    if(t>18){D.text('k = '+f4(s2.k),W-8,z0+2*dy,{s:16,c:C.hl,a:'right',al:seg(t,18,18.8)});row(s2.kp,z0+2*dy,C.hl,seg(t,18.3,19.3),'k·p_{1}*');}
+    if(t>19.5){D.line(130,z0+2*dy+14,130+(W-200)*seg(t,19.5,20.2),z0+2*dy+14,C.y,2);row(s2.d,z0+3*dy,C.y,seg(t,19.8,20.8),'resta');}
+  }
+  /* veredicto */
+  if(t>21.5){var s3=SC[2],va=seg(t,21.5,22.5),r=Math.abs(s3.k),yv=690-46;
+    ctx.save();ctx.globalAlpha*=va;D.rect(40,yv-30,W-80,62,C.bad,RG(C.bad,.10),2.4);ctx.restore();
+    D.text('p_{2} = '+f4(s3.p[0])+' z − '+f4(Math.abs(s3.p[1]))+'   →   |a_{0}/a_{1}| = '+nf(r,2)+' ≥ 1   →   INESTABLE',W/2,yv+8,{s:19,a:'center',c:C.bad,al:va,bold:true});}
+ },
+ cap:function(t){
+  if(t<2.5)return 'Escribe los coeficientes del polinomio en fila, del grado mayor al término independiente.';
+  if(t<5)return 'Primero el filtro: |a₀/aₙ| = 0,09 < 1. No basta para decir que es estable, así que seguimos.';
+  if(t<8)return 'Debajo escribes <b>p*</b>: los mismos coeficientes <b>al revés</b>.';
+  if(t<10.5)return 'Calcula <i>k = a₀/aₙ</i> = 0,09 (con su signo) y multiplica la fila p* por k.';
+  if(t<15.5)return 'Resta columna a columna. El último siempre sale 0: lo quitas (es dividir entre z) y el polinomio baja un grado.';
+  if(t<21.5)return 'Repites con p₁: al revés, <i>k = −0,084/0,9919 = −0,0847</i>, multiplicas y restas. Queda un polinomio de grado 1.';
+  return 'Grado 1: miras |a₀/a₁| = 1,4981/0,9848 = 1,52 ≥ 1 → <b>inestable</b>. En efecto, una raíz es 1,5 (las otras, 0,2 y −0,3). El filtro no lo veía; Schur‑Cohn sí.';
+ }};
+
+var SPECS={fourier:four,conv:conv,alias:alia,smap:smap,zoh:zoh,rloc:rloc,tustin:tust,schur:schurA};
 var LIO=!window.MANIM_EAGER&&'IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){LIO.unobserve(e.target);var el=e.target,s=SPECS[el.getAttribute('data-anim')];el.style.aspectRatio='';el.style.minHeight='';if(s)Player(el,s);}});},{rootMargin:'400px 0px'}):null;
 function init(){document.querySelectorAll('.manim[data-anim]').forEach(function(el){if(el.__p)return;var s=SPECS[el.getAttribute('data-anim')];if(!s)return;el.__p=true;
   if(LIO){el.style.aspectRatio=W+' / '+(s.H+150);LIO.observe(el);}else Player(el,s);});}

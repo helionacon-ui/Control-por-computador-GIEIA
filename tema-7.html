@@ -116,6 +116,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <script src="sugerencias.js?v=2" defer></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="lectura-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="p2lab.css?v=2">
 </head>
 <body>
 <div class="hub-bar" style="max-width:1180px;margin:0 auto;padding:10px 16px 0"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/" style="display:inline-flex;align-items:center;gap:6px;font:600 13.5px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#d3dcdf);background:var(--surface,var(--card,#fff));color:var(--fg,#18232b);text-decoration:none">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-07">7 de noviembre de 2026</time></p></div><div class="crumb"><a href="index.html">Control por Computador</a><span class="sep">›</span><span>Parcial 2</span><span class="sep">›</span><span>T7 · Diseño de controladores</span></div>
@@ -136,6 +137,9 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <a href="tema-5.html" style="--tc:var(--c4)">T5 Datos muestreados</a>
 <a href="tema-6.html" style="--tc:var(--c5)">T6 Estabilidad y análisis</a>
 <a href="metodos-p2.html" style="--tc:var(--c5)">★ Métodos de examen T5–T6</a>
+<a href="entrenador-p2.html" style="--tc:var(--c5)">★ Entrenador P2 (ejercicios sin fin)</a>
+<a href="examen-p2.html" style="--tc:var(--c5)">★ Examen rápido P2</a>
+<a href="chuleta-p2.html" style="--tc:var(--c5)">★ Chuleta P2</a>
 <a aria-current="page" class="cur" href="tema-7.html" style="--tc:var(--c6)">T7 Diseño de controladores</a>
 <a href="practicas.html" style="--tc:var(--c7)">Examen de prácticas (resueltas)</a>
 <a href="laboratorio.html" style="--tc:var(--c7)">Laboratorio Octave + simulador</a>
@@ -204,6 +208,16 @@ $\;C(z)=0{,}7\,\dfrac{z-0{,}9048}{z-0{,}3333}$.</p>
 <p>Mismas reglas que en continuo, aplicadas a $1+KG(z)=0$: empieza en los polos de $G$, acaba en sus ceros (o en el infinito), y el eje real pertenece al lugar a la izquierda de un número impar de polos y ceros. La diferencia está en la frontera: lo que importa es <b>cuándo cruza la circunferencia unidad</b>, no el eje imaginario.</p>
 <p>Las especificaciones se leen en el plano z: $|z|=e^{-\zeta\omega_nT}$ (círculos de tiempo de asentamiento constante) y $\angle z=\omega_dT$ (rectas radiales de frecuencia constante). El lugar dibujado en la figura del triángulo de Jury (puntos grises) es el de $G_p=\frac1{s(s+1)}$ con $T=1$.</p>
 </div>
+<figure class="fig" id="rl-fig"><p class="ft">Pruébalo tú · lugar de las raíces en z</p>
+<div class="p2-card" id="rl" style="margin:8px 0">
+<div class="p2-ctl"><label>Planta <select id="rl-pl"><option value="p2">1/(s(s+a))</option><option value="p1">a/(s+a)</option><option value="p3">1/((s+1)(s+2))</option><option value="p5">1/s²</option><option value="p4">1/s</option></select></label>
+<label id="rl-aw">a <input type="range" id="rl-a" min="0.2" max="5" step="0.1" value="1"><output id="rl-ao"></output></label>
+<label>T <input type="range" id="rl-T" min="0.05" max="3" step="0.05" value="1"><output id="rl-To"></output></label>
+<label>K <input type="range" id="rl-K" min="0" max="4" step="0.01" value="1"><output id="rl-Ko"></output></label></div>
+<div id="rl-wrap"><div class="rl-grid"><svg id="rl-svg" viewBox="0 0 340 340" role="img" aria-label="Lugar de las raíces en el plano z"></svg>
+<div><p class="ft" style="margin:0 0 4px">Respuesta al escalón y[k]</p><svg id="rl-step" viewBox="0 0 340 150" role="img" aria-label="Respuesta al escalón del lazo cerrado"></svg></div></div></div>
+<p id="rl-ro" aria-live="polite"></p></div>
+<figcaption>Puntos morados: el camino de los polos de lazo cerrado al subir K. Cruces: polos de la planta discreta (K = 0); círculos: ceros. Los polos gordos son los del K actual: verdes dentro del círculo, rojos fuera. Sube T y verás que el K crítico baja: muestrear despacio desestabiliza.</figcaption></figure>
 <h3 id="t7-ejemplo-lugar-de-las-raices-dibujado-a-m">Ejemplo: lugar de las raíces dibujado a mano <span class="tag">programa 7.2</span><span class="tag w">prioridad baja</span></h3>
 <details><summary>$KG(z)$ con $G=\frac{0{,}3679(z+0{,}7183)}{(z-1)(z-0{,}3679)}$ ($G_p=\frac1{s(s+1)}$, $T=1$) <span class="src">Comprobado numéricamente</span></summary><div class="inner">
 <ol class="steps">
@@ -295,6 +309,7 @@ $$G_c(z)=\frac{1}{G(z)}\cdot\frac{H(z)}{1-H(z)}$$</p>
 </main>
 </div>
 <script src="app.js?v=37"></script>
-<script src="anim-cxc.js?v=7" defer></script>
+<script src="p2lab.js?v=2"></script>
+<script src="anim-cxc.js?v=8" defer></script>
 </body>
 </html>

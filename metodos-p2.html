@@ -136,6 +136,9 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <a href="tema-5.html" style="--tc:var(--c4)">T5 Datos muestreados</a>
 <a href="tema-6.html" style="--tc:var(--c5)">T6 Estabilidad y análisis</a>
 <a aria-current="page" class="cur" href="metodos-p2.html" style="--tc:var(--c5)">★ Métodos de examen T5–T6</a>
+<a href="entrenador-p2.html" style="--tc:var(--c5)">★ Entrenador P2 (ejercicios sin fin)</a>
+<a href="examen-p2.html" style="--tc:var(--c5)">★ Examen rápido P2</a>
+<a href="chuleta-p2.html" style="--tc:var(--c5)">★ Chuleta P2</a>
 <a href="tema-7.html" style="--tc:var(--c6)">T7 Diseño de controladores</a>
 <a href="practicas.html" style="--tc:var(--c7)">Examen de prácticas (resueltas)</a>
 <a href="laboratorio.html" style="--tc:var(--c7)">Laboratorio Octave + simulador</a>
@@ -225,6 +228,7 @@ mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]
 <h3 id="m5">Método 5 · Grado 3 o más: Schur‑Cohn (bajar de grado)</h3>
 <p>Idea en una frase: <b>cada paso quita un grado</b> al polinomio sin cambiar la respuesta. Bajas hasta grado 1 y allí lo ves directamente.</p>
 <figure class="fig"><p class=ft>Schur‑Cohn en un dibujo</p><div class="fsc"><svg viewBox="0 0 690 322" role="img" aria-label="Diagrama del método de Schur-Cohn" style="width:100%;max-width:690px;height:auto;display:block;margin:0 auto" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="14"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fg)"/></marker></defs><rect x="170" y="10" width="260" height="44" rx="9" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="300.0" y="37.0" text-anchor="middle" fill="var(--fg)" font-size="14" >Polinomio p(z)</text><line x1="300" y1="54" x2="300" y2="80" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><rect x="150" y="80" width="300" height="56" rx="9" fill="var(--surface)" stroke="var(--c5)" stroke-width="2"/><text x="300.0" y="113.0" text-anchor="middle" fill="var(--fg)" font-size="14" >¿|a₀| ≥ |aₙ| ?</text><line x1="450" y1="108" x2="520" y2="108" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="485" y="100" text-anchor="middle" fill="var(--warn)" font-size="14" >sí</text><rect x="520" y="84" width="150" height="48" rx="9" fill="var(--surface)" stroke="var(--warn)" stroke-width="2"/><text x="595.0" y="113.0" text-anchor="middle" fill="var(--fg)" font-size="14" >INESTABLE</text><line x1="300" y1="136" x2="300" y2="166" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="314" y="156" text-anchor="start" fill="var(--c6)" font-size="14" >no</text><rect x="150" y="166" width="300" height="48" rx="9" fill="var(--surface)" stroke="var(--c2)" stroke-width="2"/><text x="300.0" y="195.0" text-anchor="middle" fill="var(--fg)" font-size="14" >¿Es de grado 1?</text><line x1="450" y1="190" x2="520" y2="190" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="485" y="182" text-anchor="middle" fill="var(--c6)" font-size="14" >sí</text><rect x="520" y="166" width="150" height="48" rx="9" fill="var(--surface)" stroke="var(--c6)" stroke-width="2"/><text x="595.0" y="195.0" text-anchor="middle" fill="var(--fg)" font-size="14" >ESTABLE</text><line x1="300" y1="214" x2="300" y2="244" stroke="var(--fg)" stroke-width="2"  marker-end="url(#ah)"/><text x="314" y="234" text-anchor="start" fill="var(--c5)" font-size="14" >no</text><rect x="110" y="244" width="380" height="66" rx="9" fill="var(--surface)" stroke="var(--c3)" stroke-width="2"/><text x="300.0" y="273.0" text-anchor="middle" fill="var(--fg)" font-size="14" >Reduce un grado:</text><text x="300.0" y="293.0" text-anchor="middle" fill="var(--fg)" font-size="14" >p ← [ p − k·p* ] / z ,  k = a₀/aₙ</text><polyline points="110,277 60,277 60,108 150,108" fill="none" stroke="var(--fg)" stroke-width="2" marker-end="url(#ah)"/><text x="52" y="190" text-anchor="end" fill="var(--muted)" font-size="13" >repite</text></svg></div><figcaption>Sigue las flechas. En cada vuelta el polinomio pierde un grado.</figcaption></figure>
+<figure class="fig manim-fig" id="anim-schur"><p class="ft">Animación · Schur‑Cohn paso a paso</p><div class="manim" data-anim="schur"><p class="muted">Activa JavaScript para ver la animación.</p></div><figcaption>Se reproduce sola al llegar a ella. Puedes pausarla, arrastrar la barra y descargarla como vídeo vertical con «⬇ Vídeo».</figcaption></figure><!--/manim-->
 <div class="tw"><table><thead><tr><th>Ingrediente</th><th>Qué es</th><th>Ejemplo con \(p=z^2-2{,}2z+0{,}4\)</th></tr></thead><tbody>
 <tr><td>\(p^*\)</td><td>los coeficientes <b>al revés</b></td><td>\(0{,}4z^2-2{,}2z+1\)</td></tr>
 <tr><td>\(k\)</td><td>\(a_0/a_n\) (con su signo)</td><td>\(0{,}4/1=0{,}4\)</td></tr>
@@ -316,7 +320,7 @@ table.pasos tr{display:grid;grid-template-columns:2.2em minmax(0,1fr);border-bot
 table.pasos td{border:0!important;padding:.45em .3em!important}table.pasos td:nth-child(3){grid-column:2;padding-top:0!important;overflow-x:auto}
 .ejx{padding:16px 14px!important}.ejx .inner{padding-left:6px;padding-right:6px}}
 </style>
-<script src="app.js?v=37"></script>
+<script src="app.js?v=36"></script>
 <script src="anim-cxc.js?v=7" defer></script>
 </body>
 </html>
