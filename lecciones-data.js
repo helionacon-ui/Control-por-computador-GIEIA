@@ -55,6 +55,7 @@ var Q = {
  't7-tustin': ['Con Tustin, un controlador estable en s queda…', ['Estable en z', 'Inestable en z', 'Depende de T'], 0, 'Lleva el semiplano izquierdo dentro del círculo.'],
  't7-emulacion': ['¿Qué método puede volver inestable un diseño estable?', ['Euler hacia adelante', 'Euler hacia atrás', 'Tustin'], 0, 'Con T grande saca polos fuera del círculo.'],
  't7-lugar': ['Si aumentas el periodo T, la K crítica…', ['Baja', 'Sube', 'No cambia'], 0, 'Muestrear despacio resta estabilidad.'],
+ 't7-reglas': ['G(z) tiene 2 polos y 1 cero. Por causalidad, H(z) con denominador de grado 2 puede tener un numerador de grado…', ['0 o 1', 'exactamente 2', 'cualquiera'], 0, 'μ(H) ≥ μ(G) = 1 → grado(N) ≤ 1.'],
  't7-deadbeat': ['Deadbeat con d = 1: H(z) =', ['z^{−1}', '1', 'z/(z − 1)'], 0, 'La salida copia la referencia con una muestra de retraso.'],
  't7-receta': ['Cumples el error y Jury dice estable. ¿Qué falta comprobar?', ['El amortiguamiento (dónde están los polos)', 'Nada', 'El aliasing'], 0, 'Polos casi en el borde ⇒ oscila mucho.']
 };
@@ -108,7 +109,7 @@ var L = [
  ['l-t5b', 'T5', 'Lazo cerrado, PID y entre muestras', 'tema-5.html', ['t5-lazo', 't5-pid', 't5-zmod']],
  ['l-t6a', 'T6', 'Estabilidad: filtro, Jury, Schur‑Cohn y bilineal', 'tema-6.html', ['t6-filtro', 't6-jury', 't6-jury3', 't6-schur', 't6-bilineal']],
  ['l-t6b', 'T6', 'Rango de K, especificaciones y error', 'tema-6.html', ['t6-rangok', 't6-especificaciones', 't6-error', 't6-tipos']],
- ['l-t7', 'T7', 'Diseño de controladores digitales', 'tema-7.html', ['t7-tustin', 't7-emulacion', 't7-lugar', 't7-deadbeat', 't7-receta']],
+ ['l-t7', 'T7', 'Diseño de controladores digitales', 'tema-7.html', ['t7-tustin', 't7-emulacion', 't7-lugar', 't7-reglas', 't7-deadbeat', 't7-receta']],
  ['l-ex', 'Examen', 'Exámenes reales resueltos', 'examenes.html', ['ex-ep1-p1', 'ex-ep1-p2', 'ex-ep1-p3', 'ex-2526-p1', 'ex-2526-p2', 'ex-2526-p3', 'ex-2526-p4']]
 ];
 var map = {}; (window.REELS || []).forEach(function (r) { map[r.id] = r; });

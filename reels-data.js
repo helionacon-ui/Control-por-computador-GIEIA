@@ -238,6 +238,12 @@ window.REELS = [
   { t: 'circle', head: '1/(s(s+1)), ZOH, T = 1', trail: true, poles: function (u) { var k = K(u); return q(.368 * k - 1.368, .368 + .264 * k); }, readout: function (u) { return 'K = ' + nf(K(u), 2); }, d: 10, cap: 'Arrancan en 1 y 0,368, se juntan, se hacen complejos y salen en K ≈ 2,39.' },
   { t: 'formula', label: 'Ojo', f: 'Más T → K crítico más bajo', note: 'Muestrear despacio desestabiliza: en continuo este lazo sería estable para todo K.', d: 7, cap: 'Pruébalo en el simulador del tema 7.' },
   { t: 'end', items: ['Empieza en polos, acaba en ceros', 'Frontera: el círculo unidad', 'Muestrear lento resta estabilidad'], d: 6 } ] },
+{ id: 't7-reglas', tema: 'T7', title: 'Ragazzini: las 3 reglas', link: 'metodos-p2.html#m7', scenes: [
+  { t: 'formula', label: 'Eliges el lazo cerrado y despejas', f: 'G_{c} = (1/G)·H/(1 − H)', note: 'H(z) = N(z)/D(z): D sale de los polos que piden las especificaciones.', d: 8, cap: 'Pero no vale cualquier H: tiene que cumplir tres reglas.' },
+  { t: 'table', head: 'Las reglas', rows: [['R1 causalidad', 'μ(H) ≥ μ(G)'], ['R2 estabilidad', 'no cancelar lo de fuera', 'c4'], ['R3 error nulo', 'H(1) = 1', 'c6']], d: 10, cap: 'μ = grado del denominador − grado del numerador (grado relativo).' },
+  { t: 'steps', head: 'Ejemplo: polos de G en 1 y 0,9048', items: ['μ(G) = 1 → N de grado ≤ 1', 'Polo z = 1 en el borde → 1 − H tiene el cero z = 1', 'H(1) = 1 → N(1) = D(1) = 0,5828', 'N = 0,2963(z + 0,9672) → G_{c} = 6,12(z − 0,9048)/(z − 0,0812)'], d: 14, try: 1, tryq: 'Grado relativo de G: ¿qué grado máximo puede tener N(z)?', cap: 'Polos deseados: z² − 0,785z + 0,3678 (ζ = 0,5, ωₙ = 10, T = 0,1).' },
+  { t: 'circle', head: 'Polos deseados del lazo cerrado', poles: [[.3925, .4623], [.3925, -.4623]], d: 7, cap: 'Módulo 0,607 = e^{−0,5}: decaen rápido. Ángulo 0,87 rad: oscilan poco.' },
+  { t: 'end', items: ['R1: μ(H) ≥ μ(G)', 'R2: lo de fuera del disco no se cancela', 'R3: H(1) = 1'], d: 6 } ] },
 { id: 't7-deadbeat', tema: 'T7', title: 'Ragazzini y deadbeat', link: 'tema-7.html', scenes: [
   { t: 'formula', label: 'Eliges el lazo cerrado H(z) que quieres', f: 'G_{c} = (1/G)·H/(1 − H)', note: 'Y despejas el controlador. Eso es Ragazzini.', d: 7, cap: 'Síntesis directa: primero el resultado, luego el controlador.' },
   { t: 'formula', label: 'Deadbeat: llegar en d muestras', f: 'H(z) = z^{−d}', note: 'Con G = (1 − p)/(z − p) y d = 1:', f2: 'G_{c} = (z − p)/((1 − p)(z − 1))', d: 9, cap: 'Tiene un integrador (z − 1): sin él no habría error cero.' },

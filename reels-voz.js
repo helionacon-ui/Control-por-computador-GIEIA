@@ -123,6 +123,12 @@ var G = {
  'Aquí lo ves con la planta clásica. Los polos salen de uno y de cero coma tres seis ocho, se encuentran, se separan como par complejo y cruzan el círculo en K igual a dos coma treinta y nueve.',
  'Y un detalle importante: si muestreas más despacio, la K crítica baja. En continuo este lazo sería estable para cualquier K; el muestreo le quita margen.',
  'Mismas reglas, frontera en el círculo, y muestrear lento resta estabilidad.'],
+'t7-reglas': [
+ 'Ragazzini funciona al revés que los demás métodos: primero decides cómo quieres el lazo cerrado, H, con los polos que piden las especificaciones, y después despejas el controlador. Uno entre G, por H entre uno menos H.',
+ 'Pero H tiene que cumplir tres reglas. La primera, causalidad: el grado relativo de H, polos menos ceros, tiene que ser al menos el de la planta; si no, el controlador necesitaría conocer el futuro. La segunda, estabilidad: todo lo que la planta tenga fuera del disco unidad no se puede cancelar; sus ceros pasan a ser ceros de H y sus polos, ceros de uno menos H. La tercera, error nulo ante escalón: H de uno igual a uno.',
+ 'Con esta planta, el grado relativo es uno, así que el numerador de H puede ser una constante o de primer grado. El polo en z igual a uno está en el borde del disco, así que uno menos H tiene que tener ese cero, y eso coincide con la regla tres: el numerador en uno vale lo mismo que el denominador, cero coma cinco ocho dos ocho. Si además conservas el cero de la planta, que está casi en menos uno, el controlador sale de primer orden y la señal de control no oscila.',
+ 'Estos son los polos deseados: dentro del disco, con módulo cero coma seis, que corresponden a zeta cero coma cinco y omega n diez con T cero coma uno.',
+ 'Causalidad con el grado relativo, no cancelar nada de fuera del disco, y H de uno igual a uno.'],
 't7-deadbeat': [
  'En la síntesis directa se hace al revés: primero eliges cómo quieres que responda el lazo cerrado, y luego despejas el controlador que lo consigue. Eso es el método de Ragazzini.',
  'El caso extremo es el deadbeat: quieres llegar al valor deseado en el menor número de muestras posible. Para la planta de primer orden sale un controlador que tiene un integrador; sin él no habría error cero.',
