@@ -252,6 +252,7 @@ $$G_c(z)=\frac{1}{G(z)}\cdot\frac{H(z)}{1-H(z)}$$</p>
 <p><b>Deadbeat:</b> todos los polos de $H$ en $z=0$, $H(z)=\dfrac{N(z)}{z^{m}}$. La salida llega a la referencia en $m$ muestras y se queda ahí.</p>
 </div>
 <h3 id="t7-ragazzini-explicado">Ragazzini explicado paso a paso</h3>
+<p class="box key" style="margin:0 0 12px">¿Te pierdes con \(D(0,1)\), \(\mathcal Z(G)\), \(\mathbb C\setminus D\) o \(\cap\)? Está todo traducido en el <a href="tema-6.html#t6-simbolos">diccionario de símbolos</a>.</p>
 <p><b>La idea en una línea:</b> diseñar es <b>recolocar los polos</b>. Los del lazo abierto no te gustan; tú decides dónde quieres los del lazo cerrado (a partir de las especificaciones de transitorio o de frecuencia) y calculas el controlador que los pone ahí.</p>
 <ol class="steps">
 <li><b>Planteamiento.</b> Lazo con muestreadores, controlador \(G_c(z)\) y planta discretizada \(G(z)\). Su lazo cerrado es \(H(z)=\dfrac{G_cG}{1+G_cG}=\dfrac{N(z)}{D(z)}\). Las raíces de \(D\) son los <b>polos deseados</b>.</li>

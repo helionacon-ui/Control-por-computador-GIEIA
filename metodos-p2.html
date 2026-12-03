@@ -350,6 +350,7 @@ k.addEventListener('input',draw);draw();})();</script>
 <h3 id="m7">Método 7 · Diseño directo de Ragazzini: de los polos deseados a \(G_c(z)\)</h3>
 <p><b>La idea.</b> En lugar de probar controladores, decides cómo quieres que sea el lazo cerrado \(H(z)=\dfrac{N(z)}{D(z)}\) (sus polos salen de las especificaciones) y despejas el controlador que lo consigue:</p>
 <div class="eqd">\[H=\frac{G_cG}{1+G_cG}\;\Longrightarrow\;\boxed{\,G_c(z)=\frac{1}{G(z)}\cdot\frac{H(z)}{1-H(z)}\,}\]</div>
+<p>Notación (\(D(0,1)\), \(\mathcal Z(G)\), \(\cap\)…): <a href="tema-6.html#t6-simbolos">diccionario de símbolos</a>.</p>
 <p>No vale cualquier \(H\): tiene que cumplir tres reglas para que \(G_c\) se pueda construir y el sistema funcione.</p>
 <div class="tw"><table><thead><tr><th>Regla</th><th>Qué exige</th><th>Cómo se aplica</th></tr></thead><tbody>
 <tr><td><b>R1 · Causalidad</b></td><td>\(G_c\) no puede adelantarse al futuro</td><td>Grado relativo \(\mu=\) grado(den) − grado(num): <b>\(\mu(H)\ge\mu(G)\)</b></td></tr>
