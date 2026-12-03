@@ -38,6 +38,7 @@
     else estado.tema === 'auto' ? D.removeAttribute('data-theme') : D.setAttribute('data-theme', estado.tema);
     D.setAttribute('data-fondo', estado.fondo);
     barra();
+    colores();
     guardar('apuntes-piel', estado.piel === 'clasico' ? null : estado.piel);
     guardar('apuntes-tema', estado.tema === 'auto' ? null : estado.tema);
     guardar('apuntes-fondo', estado.fondo);
@@ -178,16 +179,59 @@
       if (!c.getAttribute('data-n')) c.setAttribute('data-n', c.textContent.trim().replace(/^T(?=\d)/, ''));
     });
   }
-  /* Pestañas de la libreta (solo se ven con la piel «Cuaderno»). */
-  var COL = { T0: '#4fd1ae', T1: '#3fb59a', T3: '#5ac3c9', T4: '#6cc8e6', T5: '#7fb7f0', T6: '#9aa9f4', T7: '#b39cf0' };
+  /* ---------- colores derivados del acento de cada guía ---------- */
+  function rgb(c) {
+    c = (c || '').trim();
+    var m = /^#([0-9a-f]{6})$/i.exec(c);
+    if (m) { var n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+    m = /rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(c);
+    return m ? [+m[1], +m[2], +m[3]] : null;
+  }
+  function girar(c, g) {
+    var x = rgb(c); if (!x) return c;
+    var r = x[0] / 255, v = x[1] / 255, b = x[2] / 255, mx = Math.max(r, v, b), mn = Math.min(r, v, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((v - b) / d) % 6 : mx === v ? (b - r) / d + 2 : (r - v) / d + 4; h *= 60; }
+    h = ((h + g) % 360 + 360) % 360; s = Math.max(s, .45); l = Math.min(Math.max(l, .58), .72);
+    var C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m0 = l - C / 2, q;
+    q = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+    return 'rgb(' + q.map(function (k) { return Math.round((k + m0) * 255); }).join(',') + ')';
+  }
+  function acento() { try { return getComputedStyle(D).getPropertyValue('--accent').trim() || '#4fd1ae'; } catch (e) { return '#4fd1ae'; } }
+  var base = null;
+  function acentoBase() {
+    if (base) return base;
+    var v = D.getAttribute('data-parcial'); if (v) D.removeAttribute('data-parcial');
+    var a = acento(); if (v) D.setAttribute('data-parcial', v);
+    if (OSCURAS[estado.piel]) base = a;
+    return a;
+  }
+  function colores() { if (OSCURAS[estado.piel]) D.style.setProperty('--pt-p2', girar(acentoBase(), 38)); }
+
+  /* ---------- pestañas de la libreta (solo se ven con «Cuaderno») ---------- */
   function pestanas() {
-    [].forEach.call(document.querySelectorAll('.an-card .ac'), function (c) {
-      var k = c.textContent.trim(); if (COL[k]) c.parentNode.style.setProperty('--tcol', COL[k]);
+    var ac = acentoBase(), L = [], vistos = {}, nt = 0;
+    var src = document.querySelectorAll('nav.toc a[href], .an-pn a[href]');
+    function add(h, t, c) { if (vistos[h] || L.length > 13) return; vistos[h] = 1; L.push([h, t, c]); }
+    add('index.html', 'Portada', ac);
+    [].forEach.call(src, function (a) {
+      var h = (a.getAttribute('href') || '').split('#')[0], t = a.textContent.replace(/\s+/g, ' ').trim();
+      if (!h || /^https?:/.test(h) || h === 'index.html') return;
+      var m = /^(?:T|Tema\s*)(\d+)(?:\s*[–—-]\s*T?(\d+))?\b/i.exec(t);
+      if (m) { add(h, 'T' + m[1] + (m[2] ? '–' + m[2] : ''), girar(ac, nt * 20)); nt++; }
     });
-    if (document.querySelector('.cd-tabs')) return;
-    var L = [['index.html', 'Portada', '#4fd1ae'], ['tema-1-2.html', 'T1–2', COL.T1], ['tema-3.html', 'T3', COL.T3], ['tema-4.html', 'T4', COL.T4],
-      ['tema-5.html', 'T5', COL.T5], ['tema-6.html', 'T6', COL.T6], ['tema-7.html', 'T7', COL.T7],
-      ['examenes.html', 'Exámenes', '#f0b45a'], ['formulario.html', 'Formulario', '#c9d6d2'], ['estilos.html', 'Estilos', '#e8d98a']];
+    [].forEach.call(src, function (a) {
+      var h = (a.getAttribute('href') || '').split('#')[0], t = a.textContent.trim();
+      if (!h || /^https?:/.test(h)) return;
+      if (/^ex[aá]menes/i.test(t) || /resueltos paso a paso/i.test(t)) add(h, 'Exámenes', '#f0b45a');
+      else if (/^formulario/i.test(t)) add(h, 'Formulario', '#c9d6d2');
+    });
+    add('estilos.html', 'Estilos', '#e8d98a');
+    var cod = {};
+    L.forEach(function (x) { cod[x[1].replace(/–.*/, '')] = x[2]; });
+    [].forEach.call(document.querySelectorAll('.an-card .ac'), function (c) {
+      var k = c.textContent.trim(); if (cod[k]) c.parentNode.style.setProperty('--tcol', cod[k]);
+    });
+    if (document.querySelector('.cd-tabs') || L.length < 3) return;
     var aqui = (location.pathname.split('/').pop() || 'index.html');
     var n = document.createElement('nav');
     n.className = 'cd-tabs';
@@ -201,6 +245,27 @@
     document.body.appendChild(n);
   }
 
+  /* ---------- acceso al apartado «Estilos de la guía» ---------- */
+  function enlaceEstilos() {
+    var toc = document.querySelector('nav.toc');
+    if (toc && !toc.querySelector('a[href="estilos.html"]')) {
+      var a = document.createElement('a');
+      a.href = 'estilos.html'; a.textContent = 'Estilos de la guía';
+      var primero = toc.querySelector('.grp ~ .grp');
+      primero ? toc.insertBefore(a, primero) : toc.appendChild(a);
+    }
+    var g = document.querySelector('.an-ic .an-cards');
+    if (g && !document.querySelector('.an-ic a.an-card[href="estilos.html"]')) {
+      var c = document.createElement('a');
+      c.className = 'an-card'; c.href = 'estilos.html';
+      c.style.setProperty('--k', 'var(--fg,#18232b)');
+      c.innerHTML = '<span class="ac">EG</span><span class="al">Empezar</span><span class="at">Estilos de la guía</span><span class="ag">Abrir →</span>';
+      var ref = g.querySelector('.an-card .ac'); var r0 = ref && getComputedStyle(ref.parentNode).getPropertyValue('--k');
+      if (r0) c.style.setProperty('--k', r0.trim());
+      g.appendChild(c);
+    }
+  }
+
   window.ApuntesPiel = {
     estilos: PIEL,
     actual: function () { return estado.piel; },
@@ -208,9 +273,10 @@
   };
 
   function montar() {
-    etiquetar(); pestanas();
-    setTimeout(function () { etiquetar(); pestanas(); }, 400);
-    setTimeout(function () { etiquetar(); pestanas(); }, 1500);
+    function todo() { enlaceEstilos(); etiquetar(); colores(); pestanas(); }
+    todo();
+    setTimeout(todo, 400);
+    setTimeout(todo, 1500);
     caja = document.createElement('div');
     caja.className = 'pl-w';
     caja.appendChild(pan);
