@@ -6,7 +6,9 @@
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
 
-  var PIEL = { clasico: 'Clásico', min: 'Minimalista' };
+  var PIEL = { clasico: 'Clásico', min: 'Minimalista', cuaderno: 'Cuaderno', poster: 'Póster', parciales: 'Dos parciales' };
+  /* Pieles con la temática original: siempre en oscuro. */
+  var OSCURAS = { cuaderno: 1, poster: 1, parciales: 1 };
   var TEMA = { auto: 'Automático', light: 'Claro', dark: 'Oscuro' };
   var FONDO = [
     ['calido', 'Cálido'], ['grafito', 'Grafito'], ['elevado', 'Elevado'],
@@ -14,7 +16,7 @@
   ];
 
   var estado = {
-    piel: leer('apuntes-piel') === 'min' ? 'min' : 'clasico',
+    piel: (function () { var p = leer('apuntes-piel'); return p && PIEL[p] && p !== 'clasico' ? p : 'clasico'; })(),
     tema: (function () { var t = leer('apuntes-tema'); return t === 'dark' || t === 'light' ? t : 'auto'; })(),
     fondo: (function () { var f = leer('apuntes-fondo'); return FONDO.some(function (x) { return x[0] === f; }) ? f : 'calido'; })()
   };
@@ -31,11 +33,12 @@
   }
 
   function aplicar() {
-    estado.piel === 'min' ? D.setAttribute('data-piel', 'min') : D.removeAttribute('data-piel');
-    estado.tema === 'auto' ? D.removeAttribute('data-theme') : D.setAttribute('data-theme', estado.tema);
+    estado.piel === 'clasico' ? D.removeAttribute('data-piel') : D.setAttribute('data-piel', estado.piel);
+    if (OSCURAS[estado.piel]) D.setAttribute('data-theme', 'dark');
+    else estado.tema === 'auto' ? D.removeAttribute('data-theme') : D.setAttribute('data-theme', estado.tema);
     D.setAttribute('data-fondo', estado.fondo);
     barra();
-    guardar('apuntes-piel', estado.piel === 'min' ? 'min' : null);
+    guardar('apuntes-piel', estado.piel === 'clasico' ? null : estado.piel);
     guardar('apuntes-tema', estado.tema === 'auto' ? null : estado.tema);
     guardar('apuntes-fondo', estado.fondo);
     pintar();
@@ -87,20 +90,29 @@
     tit.className = 'pl-h';
     tit.textContent = 'Aspecto';
     pan.appendChild(tit);
-    pan.appendChild(fila('Estilo', 'piel', [['clasico', PIEL.clasico], ['min', PIEL.min]], estado.piel,
+    pan.appendChild(fila('Estilo', 'piel', Object.keys(PIEL).map(function (k) { return [k, PIEL[k]]; }), estado.piel,
       function (v) { estado.piel = v; aplicar(); }));
-    pan.appendChild(fila('Tema', 'tema', [['auto', TEMA.auto], ['light', TEMA.light], ['dark', TEMA.dark]], estado.tema,
-      function (v) { estado.tema = v; aplicar(); }));
+    if (!OSCURAS[estado.piel]) {
+      pan.appendChild(fila('Tema', 'tema', [['auto', TEMA.auto], ['light', TEMA.light], ['dark', TEMA.dark]], estado.tema,
+        function (v) { estado.tema = v; aplicar(); }));
+    }
     if (estado.piel === 'min') {
       pan.appendChild(fila('Fondo oscuro', 'fondo', FONDO, estado.fondo,
         function (v) { estado.fondo = v; aplicar(); }));
     }
     var n = document.createElement('p');
     n.className = 'pl-n';
-    n.textContent = estado.piel === 'min'
-      ? 'El fondo oscuro se ve al usar el tema oscuro. Se guarda para todas las asignaturas.'
-      : 'El clásico es el de siempre. El minimalista se queda guardado para todas las asignaturas.';
+    n.textContent = OSCURAS[estado.piel]
+      ? 'Cuaderno, Póster y Dos parciales usan siempre la paleta oscura original de Control por Computador.'
+      : estado.piel === 'min'
+        ? 'El fondo oscuro se ve al usar el tema oscuro. Se guarda para todas las asignaturas.'
+        : 'El clásico es el de siempre. El estilo elegido se queda guardado en este navegador.';
     pan.appendChild(n);
+    var gal = document.createElement('a');
+    gal.className = 'pl-gal';
+    gal.href = 'estilos.html';
+    gal.textContent = 'Ver la galería de estilos →';
+    pan.appendChild(gal);
   }
 
   function abrir(v) {
@@ -145,7 +157,30 @@
       : '';
   }
 
+  /* Marca los bloques de cada parcial (los usa la piel «Dos parciales»). */
+  function etiquetar() {
+    var cr = document.querySelector('.crumb');
+    var m = cr && /Parcial\s*([12])/i.exec(cr.textContent);
+    if (m) D.setAttribute('data-parcial', m[1]);
+    [].forEach.call(document.querySelectorAll('.an-ic > h3.an-grp'), function (h) {
+      var k = /parcial\s*1/i.test(h.textContent) ? 1 : /parcial\s*2/i.test(h.textContent) ? 2 : 0;
+      if (!k || h.classList.contains('pp' + k)) return;
+      h.classList.add('pp' + k);
+      h.setAttribute('data-pp', 'PARCIAL ' + k);
+      var g = h.nextElementSibling;
+      if (g && g.classList.contains('an-cards')) g.classList.add('pp' + k);
+    });
+  }
+  window.ApuntesPiel = {
+    estilos: PIEL,
+    actual: function () { return estado.piel; },
+    poner: function (v) { if (PIEL[v]) { estado.piel = v; aplicar(); } }
+  };
+
   function montar() {
+    etiquetar();
+    setTimeout(etiquetar, 400);
+    setTimeout(etiquetar, 1500);
     caja = document.createElement('div');
     caja.className = 'pl-w';
     caja.appendChild(pan);
