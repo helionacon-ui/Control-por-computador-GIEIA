@@ -25,7 +25,7 @@ window.REELS = [
   { t: 'steps', head: '2 · Transformada Z de aⁿ·1[n]', items: ['X(z) = Σ aⁿ z^{−n} = Σ (a·z^{−1})ⁿ', 'Geométrica con r = a/z', 'Converge ⇔ |a/z| < 1 ⇔ |z| > |a|', 'X(z) = 1/(1 − a z^{−1}) = z/(z − a)'], d: 11, cap: 'La desigualdad |r| < 1, despejada, es la región de convergencia.' },
   { t: 'steps', head: '3 · Convolución aⁿ ∗ bⁿ', items: ['y[n] = Σ_{k=0}^{n} aᵏ b^{n−k}', '= bⁿ · Σ_{k=0}^{n} (a/b)ᵏ  (finita, n + 1 términos)', '= bⁿ · (1 − (a/b)^{n+1}) / (1 − a/b)', '= (b^{n+1} − a^{n+1}) / (b − a)'], d: 12, cap: 'Aquí es la finita: va de 0 a n.' },
   { t: 'end', items: ['BIBO: r = |a|', 'Z: r = a/z → ROC', 'Convolución: la finita'], d: 6 } ] },
-{ id: 'b-triangular', tema: 'Base', title: 'Desigualdad triangular', link: 'metodos-p1.html#p3', scenes: [
+{ id: 'b-triangular', tema: 'Base', title: 'Desigualdad triangular', link: 'tema-1-2.html#p3', scenes: [
   { t: 'formula', label: 'El módulo de una suma nunca supera la suma de módulos', f: '|a + b| ≤ |a| + |b|', note: 'Como en un triángulo: un lado nunca mide más que los otros dos juntos.', d: 8, cap: 'Funciona con reales y con complejos; se cumple con igualdad si apuntan en la misma dirección.' },
   { t: 'formula', label: 'Con muchos términos', f: '|Σ x_{k}| ≤ Σ |x_{k}|', note: 'Aplicándola término a término. Ojo: al revés no vale.', d: 7, cap: 'Las cancelaciones solo pueden hacer la suma más pequeña, nunca más grande.' },
   { t: 'steps', head: 'Así se demuestra BIBO', items: ['|y[n]| = |Σ h[k]·x[n − k]|', '≤ Σ |h[k]|·|x[n − k]|   (triangular)', '≤ Σ |h[k]|·M   (entrada acotada |x| ≤ M)', '= M·Σ|h[k]|: finita si Σ|h| < ∞'], d: 13, cap: 'Tres desigualdades seguidas y queda demostrado que la salida está acotada.' },
@@ -55,18 +55,18 @@ window.REELS = [
   { t: 'stems', head: 'cos(πn/4): Ω/2π = 1/8 → N = 8', rows: [{ label: 'x[n]', v: Array.apply(null, Array(17)).map(function (_, n) { return Math.cos(PI * n / 4); }), neg: true, c: 'c2' }], d: 7, cap: 'Cada 8 muestras se repite exactamente igual.' },
   { t: 'table', head: 'Ejemplos de examen', rows: [['cos(πn/4)', 'N = 8', 'c6'], ['cos(3πn/5)', '3/10 → N = 10', 'c6'], ['cos(n)', '1/2π: no periódica', 'bad'], ['cos(0,5n)', '1/4π: no periódica', 'bad']], d: 8, cap: 'Si aparece π en el ángulo suele ser periódica; si no, casi nunca.' },
   { t: 'end', items: ['Periódica ⇔ Ω/2π racional', 'Periodo: el denominador N', 'cos(n) no es periódica'], d: 6 } ] },
-{ id: 't2-propiedades', tema: 'T1–2', title: 'Las 4 propiedades de un sistema', link: 'metodos-p1.html#p1', scenes: [
+{ id: 't2-propiedades', tema: 'T1–2', title: 'Las 4 propiedades de un sistema', link: 'tema-1-2.html#p1', scenes: [
   { t: 'title', kick: 'TEMA 2', text: 'Lineal, invariante, causal, estable', d: 4, cap: 'Cuatro preguntas con truco rápido para cada una.' },
   { t: 'steps', head: 'El truco de cada una', items: ['Lineal: si ves x², |x| o «+ constante» → no', 'Invariante: si la n multiplica fuera de x[·] → no', 'Causal: si usa x[n+1] (futuro) → no', 'Estable: Σ|h[n]| finita'], d: 10, cap: 'Mira la ecuación y busca el detalle que rompe cada propiedad.' },
   { t: 'table', head: 'Practica', rows: [['y = n·x[n]', 'no invariante', 'bad'], ['y = x[n+1]', 'no causal', 'bad'], ['y = x²[n]', 'no lineal', 'bad'], ['y = 0,5y[n−1] + x[n]', 'LTI y estable', 'c6']], d: 9, cap: 'La última es LTI: h[n] = 0,5ⁿ y Σ0,5ⁿ = 2, finita → estable.' },
   { t: 'end', items: ['Lineal + invariante = LTI', 'LTI: todo sale de h[n]', 'Estable: Σ|h| < ∞'], d: 6 } ] },
-{ id: 't2-convolucion', tema: 'T1–2', title: 'Convolución en 40 s', link: 'metodos-p1.html#p2', scenes: [
+{ id: 't2-convolucion', tema: 'T1–2', title: 'Convolución en 40 s', link: 'tema-1-2.html#p2', scenes: [
   { t: 'title', kick: 'TEMA 2', ts: 40, text: 'y[n] = Σ x[k]·h[n−k]', sub: 'Voltear, desplazar, multiplicar, sumar', d: 4, cap: 'La salida de un LTI es la convolución de la entrada con h[n].' },
   { t: 'steps', head: 'La receta', items: ['Voltea h: h[−k]', 'Desplázala n muestras: h[n − k]', 'Multiplica muestra a muestra con x[k]', 'Suma todo: ese número es y[n]'], d: 9, cap: 'Se repite para cada n.' },
   { t: 'stems', head: 'x = [1, 2, 3] ∗ h = [1, −1, 2]', rows: [{ label: 'x[n]', v: [1, 2, 3, 0, 0], c: 'c2', vals: ['1', '2', '3', '', ''] }, { label: 'h[n]', v: [1, -1, 2, 0, 0], c: 'c3', neg: true, vals: ['1', '−1', '2', '', ''] }, { label: 'y[n]', v: [1, 1, 3, 1, 6], c: 'c5', vals: ['1', '1', '3', '1', '6'] }], d: 9, cap: 'Longitud 3 + 3 − 1 = 5. Resultado: y = [1, 1, 3, 1, 6].' },
   { t: 'formula', label: 'Con exponenciales: suma geométrica', f: 'aⁿ ∗ bⁿ = (a^{n+1} − b^{n+1})/(a − b)', note: 'Para n ≥ 0. Si a = b: (n + 1)·aⁿ.', d: 8, cap: 'La pregunta típica: h = 0,8ⁿ y x = 0,5ⁿ → y[2] = 1,29.' },
   { t: 'end', items: ['Voltear, desplazar, multiplicar, sumar', 'Longitud: L₁ + L₂ − 1', 'Exponenciales: suma geométrica'], d: 6 } ] },
-{ id: 't2-bibo', tema: 'T1–2', title: 'Estabilidad BIBO en 30 s', link: 'metodos-p1.html#p3', scenes: [
+{ id: 't2-bibo', tema: 'T1–2', title: 'Estabilidad BIBO en 30 s', link: 'tema-1-2.html#p3', scenes: [
   { t: 'formula', label: 'Entrada acotada → salida acotada', f: 'Σ |h[n]| < ∞', note: 'Si |x| ≤ M, entonces |y| ≤ M·Σ|h|.', d: 7, cap: 'Un LTI es estable si y solo si la suma de |h[n]| es finita.' },
   { t: 'table', head: '¿Estable?', rows: [['0,8ⁿ·1[n]', 'Σ = 5 ✓', 'c6'], ['1[n]', 'Σ = ∞ ✗', 'bad'], ['(−1,2)ⁿ·1[n]', 'Σ = ∞ ✗', 'bad'], ['1/(n+1)', 'armónica: ∞ ✗', 'bad']], d: 9, cap: 'Trampa: que h[n] → 0 no basta. 1/(n+1) tiende a 0 pero su suma es infinita.' },
   { t: 'end', items: ['Estable ⇔ Σ|h[n]| < ∞', 'h → 0 no es suficiente', 'Exponencial |a| < 1: estable'], d: 6 } ] },
@@ -92,7 +92,7 @@ window.REELS = [
   { t: 'curve', head: 'Onda cuadrada con 1, 3 y 15 armónicos', fns: [{ fn: sq(1), c: 'c4', w: 2, label: '1' }, { fn: sq(3), c: 'c2', w: 2.5, label: '3', delay: .25 }, { fn: sq(15), c: 'c5', w: 3, label: '15', delay: .5 }], ymax: 1.3, d: 9, cap: 'Cuantos más armónicos, más cuadrada. Junto a los saltos queda un pico del 9 %: el fenómeno de Gibbs.' },
   { t: 'formula', label: 'El tren de impulsos', f: 'p(t) = (1/T) Σ e^{jkω₀t}', note: 'Todos sus coeficientes valen 1/T. En frecuencia es otro tren de impulsos.', d: 8, cap: 'Por eso muestrear copia el espectro: siguiente reel.' },
   { t: 'end', items: ['Periódica → suma de armónicos', 'Saltos → infinitos armónicos', 'Tren de impulsos: C_{k} = 1/T'], d: 6 } ] },
-{ id: 't3-espectro', tema: 'T3', title: 'Muestrear = copiar el espectro', link: 'metodos-p1.html#p5', scenes: [
+{ id: 't3-espectro', tema: 'T3', title: 'Muestrear = copiar el espectro', link: 'tema-3.html#p5', scenes: [
   { t: 'formula', label: 'Lo que hace el muestreo en frecuencia', f: 'X*(ω) = (1/T) Σ X(ω − kω_{s})', note: 'Copias del espectro cada ω_{s} = 2π/T, escaladas por 1/T.', d: 7, cap: 'Multiplicar por un tren de impulsos en el tiempo = copiar el espectro en frecuencia.' },
   { t: 'spectrum', head: 'Bajamos la frecuencia de muestreo…', ws0: 200, ws1: 80, d: 10, cap: 'Mientras las copias no se toquen, un filtro paso bajo recupera la señal. Cuando se solapan, ya no.' },
   { t: 'formula', label: 'Teorema de Shannon', f: 'ω_{s} > 2 ω_{1}', note: 'ω₁ = ancho de banda de la señal. 2ω₁ es la frecuencia de Nyquist.', d: 7, cap: 'Ejemplo: señal de 100 Hz → muestrear a más de 200 Hz.' },
@@ -118,7 +118,7 @@ window.REELS = [
   { t: 'table', head: 'La tabla que hay que saber', rows: [['δ[n]', '1'], ['1[n]', 'z/(z − 1)'], ['aⁿ·1[n]', 'z/(z − a)'], ['n·1[n]', 'z/(z − 1)²']], d: 9, cap: 'Con estas cuatro y las propiedades sale casi todo.' },
   { t: 'formula', label: 'La propiedad estrella', f: 'x[n − 1] → z^{−1}·X(z)', note: 'Retrasar una muestra = multiplicar por z^{−1}. Así se resuelven las ecuaciones en diferencias.', d: 7, cap: 'Por eso z^{−1} es el bloque «retardo» de los diagramas.' },
   { t: 'end', items: ['X(z) = Σ x[n] z^{−n}', 'aⁿ → z/(z − a)', 'Retardo = z^{−1}'], d: 6 } ] },
-{ id: 't4-roc', tema: 'T4', title: 'La región de convergencia', link: 'metodos-p1.html#p6', scenes: [
+{ id: 't4-roc', tema: 'T4', title: 'La región de convergencia', link: 'tema-4.html#p6', scenes: [
   { t: 'circle', head: 'aⁿ·1[n]: fuera del polo', roc: 'out', r1: .6, poles: [[.6, 0]], d: 7, cap: 'Una señal causal converge fuera del círculo de su polo más grande.' },
   { t: 'circle', head: '−aⁿ·1[−n−1]: dentro del polo', roc: 'in', r1: .6, poles: [[.6, 0]], d: 7, cap: 'La misma X(z) = z/(z − a), pero a izquierdas: converge dentro.' },
   { t: 'circle', head: 'Mezcla: un anillo', roc: 'ann', r1: .35, r2: 1.25, poles: [[.35, 0], [1.25, 0]], d: 7, cap: '0,5ⁿ·1[n] − 2ⁿ·1[−n−1]: anillo 0,5 < |z| < 2. Contiene |z| = 1 → estable, pero no causal.' },
@@ -148,25 +148,25 @@ window.REELS = [
   { t: 'stems', head: 'y[n] = 2 + 0,5ⁿ', rows: [{ label: 'y[n]', v: [3, 2.5, 2.25, 2.125, 2.06, 2.03, 2.02], c: 'c2', max: 3.2, vals: ['3', '2,5', '2,25', '2,13', '', '', ''], curve: function () { return 2; }, cc: 'c4' }], d: 7, cap: 'Compruébalo: y[0] = 0,5·4 + 1 = 3. La libre se apaga y queda 2.' },
   { t: 'end', items: ['y[n−1] → z^{−1}Y + y[−1]', 'Libre + forzada', 'Comprueba y[0] a mano'], d: 6 } ] },
 /* ================= T5 ================= */
-{ id: 't5-muestreadores', tema: 'T5', title: '¿Dónde van los muestreadores?', link: 'metodos-p2.html#m1', scenes: [
+{ id: 't5-muestreadores', tema: 'T5', title: '¿Dónde van los muestreadores?', link: 'tema-5.html#m1', scenes: [
   { t: 'blocks', head: 'La regla que lo decide todo', cols: [['T', 'G₁(s)', 'G₂(s)', 'T'], ['T', 'G₁(s)', 'T', 'G₂(s)', 'T']], titles: ['sin muestreador en medio', 'con muestreador en medio'], results: ['(G₁G₂)(z)', 'G₁(z)·G₂(z)'], d: 10, cap: 'Entre dos muestreadores, todo pasa a z de una vez.' },
   { t: 'formula', label: 'El error número uno', f: '(G₁G₂)(z) ≠ G₁(z)·G₂(z)', note: 'Con 1/(s+1) y 2/(s+2): 0,465z/(…) frente a 2z²/(…). Mismos polos, otro numerador.', d: 8, cap: 'Pasar a z un producto no es multiplicar los dos ya pasados.' },
   { t: 'end', items: ['Mira dónde están los T', 'Sin T en medio: (G₁G₂)(z)', 'Con T en medio: G₁(z)G₂(z)'], d: 6 } ] },
-{ id: 't5-zoh', tema: 'T5', title: 'ZOH + planta', link: 'metodos-p2.html#m1', scenes: [
+{ id: 't5-zoh', tema: 'T5', title: 'ZOH + planta', link: 'tema-5.html#m1', scenes: [
   { t: 'formula', label: 'Siempre la misma fórmula', f: 'G(z) = (1 − z^{−1})·Z{G(s)/s}', note: 'El ZOH va pegado a la planta: es un solo bloque.', d: 7, cap: 'El (1 − z^{−1}) es lo que queda del (1 − e^{−sT}) del ZOH.' },
   { t: 'steps', head: 'a/(s + a) con ZOH', items: ['G/s = a/(s(s + a)) = 1/s − 1/(s + a)', 'Tabla: z/(z − 1) − z/(z − p), p = e^{−aT}', 'Por (1 − z^{−1}) y simplifica', 'G(z) = (1 − p)/(z − p)'], d: 10, cap: 'El resultado más usado del parcial.' },
   { t: 'formula', label: 'El otro clásico, T = 1 s', f: '1/(s(s+1)) → (0,368z + 0,264)/((z−1)(z−0,368))', fs: 30, d: 7, cap: 'Te lo encontrarás en los problemas de rango de K.' },
   { t: 'end', items: ['(1 − z^{−1})·Z{G/s}', 'a/(s+a) → (1 − p)/(z − p)', 'p = e^{−aT}'], d: 6 } ] },
-{ id: 't5-lazo', tema: 'T5', title: 'Lazo cerrado en 3 ecuaciones', link: 'metodos-p2.html#m2', scenes: [
+{ id: 't5-lazo', tema: 'T5', title: 'Lazo cerrado en 3 ecuaciones', link: 'tema-5.html#m2', scenes: [
   { t: 'blocks', head: 'El lazo de examen', items: ['T', { t: 'G_{c}(z)', c: 'c6' }, { t: 'ZOH', c: 'c4' }, 'G_{p}(s)', 'T'], d: 7, cap: 'Error muestreado → controlador digital → ZOH → planta, y la salida vuelve restando.' },
   { t: 'steps', head: 'Una ecuación por cada señal con *', items: ['E* = R* − Y*', 'U* = G_{c}·E*', 'Y* = G(z)·U*', 'Sustituye y despeja Y*'], d: 9, cap: 'No hace falta memorizar: siempre se hace igual.' },
   { t: 'formula', label: 'Resultado', f: 'Y/R = G_{c}G / (1 + G_{c}G)', note: 'Polinomio característico: 1 + G_{c}G = 0.', d: 7, cap: '«Directa / (1 + lazo)», igual que en continuo pero en z.' },
   { t: 'end', items: ['E*, U*, Y*', 'Y/R = G_{c}G/(1 + G_{c}G)', 'Estabilidad: 1 + G_{c}G = 0'], d: 6 } ] },
-{ id: 't5-residuos', tema: 'T5', title: 'De X(s) a X(z) por residuos', link: 'metodos-p2.html#a1', scenes: [
+{ id: 't5-residuos', tema: 'T5', title: 'De X(s) a X(z) por residuos', link: 'tema-5.html#a1', scenes: [
   { t: 'formula', label: 'El atajo (integral de Jury)', f: 'X(z) = Σ Res[ X(s)·z/(z − e^{sT}) ]', fs: 32, note: 'Sumas un residuo por cada polo de X(s). Sin series geométricas.', d: 8, cap: 'Es lo mismo que muestrear y sumar la serie, pero en dos líneas.' },
   { t: 'steps', head: '1/(s(s + 2)) con T = 0,5', items: ['Polo 0: (1/2)·z/(z − 1)', 'Polo −2: −(1/2)·z/(z − e^{−1})', 'Suma con e^{−1} = 0,368', 'X(z) = 0,316z/((z − 1)(z − 0,368))'], d: 10, cap: 'Residuo de polo simple: quita el factor del polo y sustituye.' },
   { t: 'end', items: ['Un residuo por polo', 'Polo doble: derivar una vez', 'Comprueba con la tabla'], d: 6 } ] },
-{ id: 't5-mapa', tema: 'T5', title: 'El mapa z = e^{sT}', link: 'metodos-p2.html#a2', scenes: [
+{ id: 't5-mapa', tema: 'T5', title: 'El mapa z = e^{sT}', link: 'tema-5.html#a2', scenes: [
   { t: 'formula', label: 'Cada polo de s cae en z = e^{sT}', f: '|z| = e^{σT}    ∠z = ωT', note: 'El módulo lo decide σ; el ángulo, ω.', d: 7, cap: 'Semiplano izquierdo de s → dentro del círculo unidad de z.' },
   { t: 'circle', head: 'σ va de −2 a +0,6 (ω = 2, T = 0,5)', trail: true, poles: function (u) { var s = -2 + 2.6 * u, r = Math.exp(s * .5); return [[r * Math.cos(1), r * Math.sin(1)], [r * Math.cos(1), -r * Math.sin(1)]]; }, readout: function (u) { var s = -2 + 2.6 * u; return 'σ = ' + nf(s, 2) + '   |z| = ' + nf(Math.exp(s * .5), 2); }, d: 10, cap: 'Cuando σ cruza 0, el polo sale del círculo: inestable.' },
   { t: 'end', items: ['σ < 0 → dentro del círculo', 'σ = 0 → sobre |z| = 1', 'σ > 0 → fuera: inestable'], d: 6 } ] },
@@ -185,11 +185,11 @@ window.REELS = [
   { t: 'formula', label: 'Ejemplo de tabla', f: 'Z_{m}{1/(s + a)} = e^{−amT} / (z − e^{−aT})', fs: 28, note: 'Con m = 0 recuperas la Z normal, multiplicada por z^{−1}.', d: 8, cap: 'Mismos polos que la Z normal; cambia el numerador.' },
   { t: 'end', items: ['Las muestras pueden ocultar oscilaciones', 'Z modificada: y(kT + mT)', 'Mismos polos, otro numerador'], d: 6 } ] },
 /* ================= T6 ================= */
-{ id: 't6-filtro', tema: 'T6', title: 'El filtro de 10 segundos', link: 'metodos-p2.html#m3', scenes: [
+{ id: 't6-filtro', tema: 'T6', title: 'El filtro de 10 segundos', link: 'tema-6.html#m3', scenes: [
   { t: 'formula', label: 'Antes de hacer cuentas', f: '|a_{0}/a_{n}| = |p₁|·|p₂|···|p_{n}|', note: 'Es el producto de los módulos de los polos.', d: 7, cap: 'Si todos los polos tienen módulo < 1, el producto también.' },
   { t: 'table', head: 'Aplícalo', rows: [['3z¹⁶ − 7z¹⁰ + z − 6', '2 → inestable', 'bad'], ['z¹⁰⁰ − 20z³⁰ + 2', '2 → inestable', 'bad'], ['2z³ + z² − z + 1', '0,5 → candidato', 'c4'], ['z² − 2,2z + 0,4', '0,4 → ¡raíz en 2!', 'c4']], d: 9, cap: '≥ 1: inestable seguro. < 1: solo candidato, hay que seguir.' },
   { t: 'end', items: ['|a₀/aₙ| ≥ 1 → inestable', '< 1 → seguir con Jury o Schur', 'No calcules raíces'], d: 6 } ] },
-{ id: 't6-jury', tema: 'T6', title: 'Jury de grado 2', link: 'metodos-p2.html#m4', scenes: [
+{ id: 't6-jury', tema: 'T6', title: 'Jury de grado 2', link: 'tema-6.html#m4', scenes: [
   { t: 'formula', label: 'P(z) = z² + a₁z + a₀ es estable si…', f: '① |a₀| < 1   ② P(1) > 0   ③ P(−1) > 0', fs: 30, note: 'Las tres a la vez. Si el coeficiente principal no es 1, divide antes.', d: 8, cap: 'Tres comprobaciones y ya.' },
   { t: 'table', head: 'z² − 1,2z + 0,5', rows: [['① |0,5| < 1', '✓', 'c6'], ['② 1 − 1,2 + 0,5 = 0,3', '✓', 'c6'], ['③ 1 + 1,2 + 0,5 = 2,7', '✓', 'c6'], ['Conclusión', 'ESTABLE', 'c6']], d: 9, cap: 'Polos 0,6 ± 0,37j, de módulo 0,71.' },
   { t: 'table', head: 'z² + 0,3z − 0,9', rows: [['① 0,9 < 1', '✓', 'c6'], ['② 1 + 0,3 − 0,9 = 0,4', '✓', 'c6'], ['③ 1 − 0,3 − 0,9 = −0,2', '✗', 'bad'], ['Conclusión', 'INESTABLE', 'bad']], d: 8, cap: 'Falla la ③: hay una raíz por debajo de −1 (−1,11).' },
@@ -199,7 +199,7 @@ window.REELS = [
   { t: 'table', head: 'z² − 2,2z + 0,4   (k = 0,4)', rows: [['p', '1   −2,2   0,4'], ['p*', '0,4   −2,2   1'], ['k·p*', '0,16   −0,88   0,4'], ['p − k·p*', '0,84   −1,32   0', 'c4']], d: 10, cap: 'El último coeficiente siempre sale 0: lo quitas.' },
   { t: 'formula', label: 'Grado 1', f: 'p₁ = 0,84z − 1,32', note: '|a₀/a₁| = 1,32/0,84 = 1,57 ≥ 1', f2: 'INESTABLE (una raíz es 2)', d: 7, cap: 'El filtro decía «candidato»; Schur‑Cohn lo caza.' },
   { t: 'end', items: ['Al revés, por k, resta', 'Quita el 0 y repite', 'Grado 1: |a₀/a₁| < 1'], d: 6 } ] },
-{ id: 't6-rangok', tema: 'T6', title: '¿Para qué K es estable?', link: 'metodos-p2.html#m6', scenes: [
+{ id: 't6-rangok', tema: 'T6', title: '¿Para qué K es estable?', link: 'tema-6.html#m6', scenes: [
   { t: 'formula', label: 'Planta 1/(s(s+1)), ZOH, T = 1, G_{c} = K', f: 'z² + (0,368K − 1,368)z + (0,368 + 0,264K)', fs: 27, note: 'Polinomio característico: 1 + K·G(z) = 0.', d: 7, cap: 'Cada condición de Jury es una desigualdad en K.' },
   { t: 'table', head: 'Jury con K', rows: [['① 0,368 + 0,264K < 1', 'K < 2,39'], ['② P(1) = 0,632K > 0', 'K > 0'], ['③ P(−1) = 2,736 − 0,104K > 0', 'K < 26,3'], ['Intersección', '0 < K < 2,39', 'c4']], d: 10, cap: 'Manda la más restrictiva.' },
   { t: 'circle', head: 'K sube de 0 a 3', trail: true, poles: function (u) { var k = K(u); return q(.368 * k - 1.368, .368 + .264 * k); }, readout: function (u) { var k = K(u); return 'K = ' + nf(k, 2) + (k < 2.392 ? '  estable' : '  inestable'); }, d: 10, cap: 'En K ≈ 2,39 los polos tocan el círculo y salen.' },
@@ -238,7 +238,7 @@ window.REELS = [
   { t: 'circle', head: '1/(s(s+1)), ZOH, T = 1', trail: true, poles: function (u) { var k = K(u); return q(.368 * k - 1.368, .368 + .264 * k); }, readout: function (u) { return 'K = ' + nf(K(u), 2); }, d: 10, cap: 'Arrancan en 1 y 0,368, se juntan, se hacen complejos y salen en K ≈ 2,39.' },
   { t: 'formula', label: 'Ojo', f: 'Más T → K crítico más bajo', note: 'Muestrear despacio desestabiliza: en continuo este lazo sería estable para todo K.', d: 7, cap: 'Pruébalo en el simulador del tema 7.' },
   { t: 'end', items: ['Empieza en polos, acaba en ceros', 'Frontera: el círculo unidad', 'Muestrear lento resta estabilidad'], d: 6 } ] },
-{ id: 't7-reglas', tema: 'T7', title: 'Ragazzini: las 3 reglas', link: 'metodos-p2.html#m7', scenes: [
+{ id: 't7-reglas', tema: 'T7', title: 'Ragazzini: las 3 reglas', link: 'tema-7.html#m7', scenes: [
   { t: 'formula', label: 'Eliges el lazo cerrado y despejas', f: 'G_{c} = (1/G)·H/(1 − H)', note: 'H(z) = N(z)/D(z): D sale de los polos que piden las especificaciones.', d: 8, cap: 'Pero no vale cualquier H: tiene que cumplir tres reglas.' },
   { t: 'table', head: 'Las reglas', rows: [['R1 causalidad', 'μ(H) ≥ μ(G)'], ['R2 estabilidad', 'no cancelar lo de fuera', 'c4'], ['R3 error nulo', 'H(1) = 1', 'c6']], d: 10, cap: 'μ = grado del denominador − grado del numerador (grado relativo).' },
   { t: 'steps', head: 'Ejemplo: polos de G en 1 y 0,9048', items: ['μ(G) = 1 → N de grado ≤ 1', 'Polo z = 1 en el borde → 1 − H tiene el cero z = 1', 'H(1) = 1 → N(1) = D(1) = 0,5828', 'N = 0,2963(z + 0,9672) → G_{c} = 6,12(z − 0,9048)/(z − 0,0812)'], d: 14, try: 1, tryq: 'Grado relativo de G: ¿qué grado máximo puede tener N(z)?', cap: 'Polos deseados: z² − 0,785z + 0,3678 (ζ = 0,5, ωₙ = 10, T = 0,1).' },

@@ -88,9 +88,9 @@ function kCrit(G){var lo=0,step=0.02,K=0,prev=maxMod(roots(charPoly(G,1e-6)))<1;
   return {hi:Kmax};}
 
 /* ---------------- generador de ejercicios ---------------- */
-var MET={filtro:['Método 3 · filtro |a₀/aₙ|','metodos-p2.html#m3'],jury:['Método 4 · Jury grado 2','metodos-p2.html#m4'],schur:['Método 5 · Schur‑Cohn','metodos-p2.html#m5'],
-  rango:['Método 6 · rango de K','metodos-p2.html#m6'],ft:['Método 1 · FT pulso con ZOH','metodos-p2.html#m1'],serie:['Método 1 · muestreadores en serie','metodos-p2.html#m1'],
-  lazo:['Método 2 · lazo cerrado','metodos-p2.html#m2']};
+var MET={filtro:['Método 6.1 · filtro |a₀/aₙ|','tema-6.html#m3'],jury:['Método 6.2 · Jury grado 2','tema-6.html#m4'],schur:['Método 6.3 · Schur‑Cohn','tema-6.html#m5'],
+  rango:['Método 6.4 · rango de K','tema-6.html#m6'],ft:['Método 5.3 · FT pulso con ZOH','tema-5.html#m1'],serie:['Método 5.3 · muestreadores en serie','tema-5.html#m1'],
+  lazo:['Método 5.4 · lazo cerrado','tema-5.html#m2']};
 var TYPES={
  filtro:function(){var n=pick([5,6,8,10,16,20]),an=pick([1,2,3,4,5]),a0s=pick([1,-1]),a0=a0s*pick([0.5,1,2,3,4,6,8].filter(function(x){return true;}));
    var mid=ri(2,n-2),cm=pick([-7,-3,2,5,-20,9]),c1=pick([1,-1,2,-2]);

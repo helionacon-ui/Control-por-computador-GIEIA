@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>T0 · Notación y símbolos · Control por Computador</title>
+<meta content="Apuntes de Control por Computador (GIEyA): notación y símbolos de todos los temas, cómo se lee cada uno" name="description"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#0d6e5a" name="theme-color"/>
+<link href="icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="CxC" name="apple-mobile-web-app-title"/>
+<script>
+window.MathJax={loader:{load:['ui/lazy']}, tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<link href="style.css?v=20261201d" rel="stylesheet"/>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script defer="" src="asig-nav.js?v=20261201d"></script>
+<style id="lectura">
+@media screen{
+:root{--body:"Caladea","Cambria",Georgia,"Times New Roman",serif}
+body{font-family:var(--body);font-size:19.5px;line-height:1.6;letter-spacing:.004em;word-spacing:.02em;font-optical-sizing:auto}
+p{margin:0 0 1.5em;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+ text-wrap:pretty;overflow-wrap:break-word;hanging-punctuation:first last}
+li{margin:.72em 0;max-width:80ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+h2{margin-top:64px;margin-bottom:18px;line-height:1.25}
+h3{font-size:23px;margin:50px 0 16px;line-height:1.3}
+h4{margin:38px 0 12px;line-height:1.4}
+/* ---- entradilla con capitular ---- */
+.zero .lede{font-size:1.05em;line-height:1.65;text-align:justify}
+.zero[style] .lede::first-line{font-weight:600;letter-spacing:.03em}
+.zero:not([style]) .lede::first-letter{float:left;font-size:3.05em;line-height:.84;font-weight:700;padding:.06em .14em 0 0;color:var(--tc,var(--accent))}
+/* ---- sumario del tema ---- */
+p.obj{max-width:none;text-align:left;margin:0 0 1.7em;padding:14px 20px;border-radius:10px;
+ background:color-mix(in srgb,var(--surface) 62%,transparent);
+ border-left:3px solid var(--tc,var(--accent));font-size:.95em;line-height:1.75}
+p.obj>b:first-child{display:block;font-weight:700;font-size:.9em;line-height:1.7;
+ letter-spacing:.04em;color:var(--tc,var(--accent))}
+/* ---- términos con entrada, al modo de un manual ---- */
+p.run{margin:0 0 1.38em}
+p.run>b:first-child{display:block;font-weight:700;font-size:.95em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+/* ---- rótulos internos ---- */
+.zero>.ft{font:700 11.5px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.zero>.ft:not(:first-child){margin-top:2.1em;font-family:var(--body);font-size:1em;
+ font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--fg);opacity:.9}
+/* ---- desarrollo teórico ---- */
+.deep h4{position:relative;padding-left:2.35em;font-size:1.03em}
+.deep h4 .hn{position:absolute;left:0;top:.06em;font:700 .84em/1.7 var(--mono,monospace);
+ color:var(--tc,var(--accent));opacity:.8}
+.deep>h4:not(:first-child){border-top:1px solid var(--line);padding-top:30px;margin-top:42px}
+/* ---- formulas aparte: bloque propio, con aire ---- */
+.eqd{margin:2.1em 0;padding:24px 26px;border-radius:12px;text-align:center;
+ max-width:none;overflow-x:auto;overflow-y:hidden;
+ background:color-mix(in srgb,var(--surface) 66%,transparent);
+ border-left:3px solid var(--tc,var(--accent))}
+/* ---- formulas dentro del texto: que no se apelotonen ---- */
+mjx-container{font-size:1.05em}
+/* el recuadro envuelve la formula entera: sin line-height forzado, con relleno
+   proporcional a su altura y sin cortes al partir de linea */
+mjx-container:not([display="true"]){
+ display:inline;padding:.18em .35em;margin:0 .05em;border-radius:6px;vertical-align:baseline;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 9%,transparent)}
+mjx-container:not([display="true"]) svg{overflow:visible}
+.box mjx-container:not([display="true"]),
+.inner mjx-container:not([display="true"]){
+ background:color-mix(in srgb,var(--tc,var(--accent)) 13%,transparent)}
+/* la formula aparte manda sobre el panel: ni se recorta ni se encoge */
+.eqd mjx-container{margin:0!important;padding:0;background:none;
+ max-width:100%;min-width:0!important;display:inline-block}
+.eqd mjx-container svg{max-width:100%;height:auto}
+p code,li code,td code{padding:.14em .4em;margin:0 .08em;border-radius:6px;font-size:.95em;
+ background:color-mix(in srgb,var(--tc,var(--accent)) 10%,transparent)}
+/* las listas y pasos con formula, con mas aire entre renglones */
+li{line-height:2}
+/* ---- notas al margen, sin duplicar el rótulo ---- */
+.box.deepnote{padding:15px 20px;margin:1.5em 0;border-radius:0 10px 10px 0;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.box.key.deepnote::before,.box.trap.deepnote::before{content:none}
+.box.deepnote>b:first-child{display:block;font-weight:700;font-size:.92em;line-height:1.7;
+ letter-spacing:.03em;color:var(--tc,var(--accent))}
+.box.trap.deepnote>b:first-child{color:var(--warn)}
+/* ---- resto ---- */
+.box{padding:22px 28px;margin:30px 0}
+table{font-size:18px;line-height:1.6}
+td,th{padding-top:.8em;padding-bottom:.8em}
+figure.fig figcaption{font-size:18.5px;line-height:1.78;margin-top:12px}
+figure.fig{margin-block:34px}
+.toc a{font-size:16.5px;padding:8px 0 8px 10px}
+svg,svg text,canvas,.katex,mjx-container{letter-spacing:normal;word-spacing:normal}
+mjx-container[display]{margin:0!important}
+details>summary{line-height:1.7;padding-block:.5em}
+@media (max-width:600px){
+body{font-size:18px;line-height:1.6}
+.eqd{padding:16px 12px;font-size:.94em}
+mjx-container:not([display="true"]){padding:.2em .32em}
+.zero:not([style]) .lede::first-letter{font-size:2.6em}
+.deep h4{padding-left:0}
+.deep h4 .hn{position:static;margin-right:.5em}
+}
+}
+mjx-container[display="true"]{scrollbar-width:none}mjx-container[display="true"]::-webkit-scrollbar{display:none}
+.box p,.box li,.box dd,.grid2 p,.grid2 li{text-align:left;hyphens:none;-webkit-hyphens:none}
+</style>
+<script>(function(){try{var d=document.documentElement,s=localStorage,p=s.getItem("apuntes-piel");if(p==="min")d.setAttribute("data-piel","min");var t=s.getItem("apuntes-tema");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var f=s.getItem("apuntes-fondo");if(f)d.setAttribute("data-fondo",f);}catch(e){}})();</script>
+<link href="piel.css?v=4" rel="stylesheet"/>
+<script defer="" src="piel.js?v=4"></script>
+<script defer="" src="sugerencias.js?v=7"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" id="lectura-font" rel="stylesheet"/>
+<link href="p2lab.css?v=2" rel="stylesheet"/>
+<style id="fold-css">
+.min1{border:2px solid var(--tc,var(--accent));border-radius:14px;padding:16px 20px;margin:18px 0 22px;background:color-mix(in srgb,var(--tc,var(--accent)) 7%,var(--surface))}
+.min1 .ft{margin:0 0 8px}.min1 ul{margin:0;padding-left:1.2em}.min1 li{margin:.35em 0;line-height:1.7;max-width:none}
+.min1 .go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.min1 .go a{border:1px solid var(--tc,var(--accent));border-radius:999px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:12px;margin:18px 0;background:var(--surface)}
+details.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary{flex-wrap:wrap}details.fold>summary small{font-weight:400;color:var(--muted);font-size:.85em}@media (max-width:600px){details.fold>summary small{flex-basis:100%}}
+details.fold>.fold-in{padding:0 16px 14px}
+@media print{details.fold>.fold-in{display:block!important}}
+</style>
+<style id="nota-css">table.nota td.sym{white-space:nowrap;font-size:1.05em;background:color-mix(in srgb,var(--tc,var(--accent)) 8%,transparent)}table.nota td:nth-child(2){color:var(--muted);font-style:italic}.nota-ir{margin:6px 0 18px;text-align:right}.nota-ir a{font-weight:600}details.simb>summary .sx{font-size:.8em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent)}</style>
+</head>
+<body>
+<div class="hub-bar" style="max-width:1180px;margin:0 auto;padding:10px 16px 0"><a href="https://helionacon-ui.github.io/GIEIA-UPCT/" style="display:inline-flex;align-items:center;gap:6px;font:600 13.5px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#d3dcdf);background:var(--surface,var(--card,#fff));color:var(--fg,#18232b);text-decoration:none">← Todas las guías GIEyA</a><p class="fecha" style="margin:6px 0 0;max-width:none;font:13px/1.45 system-ui,sans-serif;color:var(--muted,#5b6660)">Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time> · Última actualización: <time datetime="2026-11-07">7 de noviembre de 2026</time></p></div><div class="crumb"><a href="index.html">Control por Computador</a><span class="sep">›</span><span>Parcial 2</span><span class="sep">›</span><span>T7 · Diseño de controladores</span></div>
+<a aria-label="Volver arriba" class="totop" href="#top" id="totop">↑</a>
+<div class="wrap" id="top">
+<nav aria-label="Índice" class="toc">
+<div class="grp">Empezar</div>
+<a href="index.html" style="--tc:var(--c0)">Portada</a>
+<a href="empezar.html" style="--tc:var(--c0)">Cómo es el examen</a>
+<a href="plan.html" style="--tc:var(--c0)">Plan de estudio</a>
+<a href="empezar.html#clase" style="--tc:var(--c0)">Prioridades y ejercicios extra</a>
+<a href="empezar.html#progreso" style="--tc:var(--c0)">Tu progreso</a>
+<div class="grp">Parcial 1 · temas</div>
+<a aria-current="page" class="cur" href="notacion.html" style="--tc:var(--c0)">T0 Notación y símbolos</a>
+<a href="tema-1-2.html" style="--tc:var(--c2)">T1–2 Señales y sistemas</a>
+<a href="tema-3.html" style="--tc:var(--c2)">T3 Muestreo y Fourier</a>
+<a href="tema-4.html" style="--tc:var(--c2)">T4 Transformada Z</a>
+<div class="grp">Parcial 2 · temas</div>
+<a href="tema-5.html" style="--tc:var(--c5)">T5 Datos muestreados</a>
+<a href="tema-6.html" style="--tc:var(--c5)">T6 Estabilidad y análisis</a>
+<a href="tema-7.html" style="--tc:var(--c5)">T7 Diseño de controladores</a>
+<div class="grp">Ver y repasar</div>
+<a href="reels.html" style="--tc:var(--c3)">▶ Reels de 30 s</a>
+<a href="lecciones.html" style="--tc:var(--c3)">▶ Lecciones en vídeo</a>
+<a href="demostraciones.html" style="--tc:var(--c3)">Demostraciones</a>
+<a href="chuleta-p2.html" style="--tc:var(--c3)">Chuleta del parcial 2</a>
+<a href="formulario.html" style="--tc:var(--c3)">Formulario por tema</a>
+<a href="glosario.html" style="--tc:var(--c3)">Glosario</a>
+<div class="grp">Practicar</div>
+<a href="entrenador-p2.html" style="--tc:var(--c6)">Entrenador P2 (ejercicios sin fin)</a>
+<a href="examen-p2.html" style="--tc:var(--c6)">Examen rápido P2</a>
+<a href="autoevaluacion.html" style="--tc:var(--c6)">Autoevaluación</a>
+<a href="hojas.html" style="--tc:var(--c6)">Hojas de problemas resueltas</a>
+<a href="complementarios.html" style="--tc:var(--c6)">Ejercicios complementarios</a>
+<div class="grp">Exámenes resueltos</div>
+<a href="ep1-2026.html" style="--tc:var(--c8)">EP1 3-11-2026</a>
+<a href="examen-2025-26.html" style="--tc:var(--c8)">Examen 2025-26</a>
+<a href="examenes.html" style="--tc:var(--c8)">Exámenes paso a paso</a>
+<a href="simulacro-ep2.html" style="--tc:var(--c8)">Simulacro del EP2</a>
+<a href="simulacro.html" style="--tc:var(--c8)">Simulacro con soluciones</a>
+<div class="grp">Laboratorio</div>
+<a href="practicas.html" style="--tc:var(--c7)">Examen de prácticas (resueltas)</a>
+<a href="laboratorio.html" style="--tc:var(--c7)">Laboratorio Octave + simulador</a>
+</nav>
+<main>
+<div class="srch-card gs"><label class="srch-lab" for="gsrch">Buscar en toda la guía</label><input autocomplete="off" id="gsrch" placeholder="Por ejemplo: ROC, Schur, deadbeat, aliasing…" spellcheck="false" type="search"/><div class="gs-out" hidden="" id="gsrch-out"></div></div>
+<section class="sec tema" style="--tc:var(--c0);--tcs:var(--c0s)">
+<div class="sh"><span aria-hidden="true" class="badge">Aa</span><div class="shx"><p class="kick">Temario · Tema 0</p><h2 id="notacion">Notación y símbolos de toda la asignatura</h2><div class="tags"><span class="tag">Todos los temas</span><span class="tag">Léelo antes que nada</span></div></div></div><nav aria-label="En esta página" class="onthispage"><span>En esta página</span><a href="#n-leer">Cómo se lee</a><a href="#n-t1">T1–2</a><a href="#n-t3">T3</a><a href="#n-t4">T4</a><a href="#n-t5">T5</a><a href="#n-t6">T6</a><a href="#n-t7">T7</a><a href="#n-frases">Frases traducidas</a><a href="#n-ojo">Símbolos que engañan</a><a href="#n-test">Ponte a prueba</a></nav>
+<p class="obj"><b>Para qué sirve este tema</b>Las fórmulas de la asignatura son frases escritas en abreviatura. Aquí tienes cada símbolo, cómo se lee en voz alta y qué significa, ordenado por temas. Cuando una fórmula no la entiendas, vuelve aquí y léela símbolo a símbolo.</p>
+<h3 id="n-leer">Cómo se lee la notación matemática</h3>
+<div class="box key"><b>El truco.</b> Lee de izquierda a derecha cambiando cada símbolo por su frase. «\(\mathcal P(H)\subset D(0,1)\)» se lee «los polos de \(H\) / están contenidos en / el disco de centro 0 y radio 1». Si sabes leerlo en voz alta, lo entiendes.</div>
+<h4>Números y complejos</h4>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(\mathbb N,\ \mathbb Z\)</td><td>«naturales», «enteros»</td><td>\(\mathbb N=\{0,1,2,\dots\}\); \(\mathbb Z\) añade los negativos. El índice de una secuencia es \(n\in\mathbb Z\).</td></tr>
+<tr><td class="sym">\(\mathbb Q\)</td><td>«racionales»</td><td>Fracciones \(p/q\). Sale en la periodicidad: \(\frac{\Omega_0}{2\pi}\in\mathbb Q\) ⇒ periódica.</td></tr>
+<tr><td class="sym">\(\mathbb R,\ \mathbb C\)</td><td>«reales», «complejos»</td><td>\(\mathbb C\) es el plano complejo entero, donde viven \(s\) y \(z\).</td></tr>
+<tr><td class="sym">\(j\)</td><td>«jota»</td><td>Unidad imaginaria, \(j^2=-1\) (en matemáticas se escribe \(i\)).</td></tr>
+<tr><td class="sym">\(|z|\)</td><td>«módulo de \(z\)»</td><td>Distancia de \(z\) al origen. \(|z|&lt;1\): dentro del círculo unidad.</td></tr>
+<tr><td class="sym">\(\arg z,\ \angle z\)</td><td>«argumento», «ángulo»</td><td>El ángulo de \(z\) medido desde el eje real positivo.</td></tr>
+<tr><td class="sym">\(\bar z\)</td><td>«conjugado de \(z\)»</td><td>Cambia el signo de la parte imaginaria: \(\overline{a+jb}=a-jb\).</td></tr>
+<tr><td class="sym">\(\operatorname{Re},\ \operatorname{Im}\)</td><td>«parte real», «parte imaginaria»</td><td>\(z=\operatorname{Re}z+j\operatorname{Im}z\).</td></tr>
+<tr><td class="sym">\(re^{j\theta}\)</td><td>«forma polar»</td><td>Módulo \(r\) y ángulo \(\theta\). \(e^{j\theta}=\cos\theta+j\sin\theta\).</td></tr>
+<tr><td class="sym">\(\sum_{n=0}^{N-1}\)</td><td>«suma desde \(n=0\) hasta \(N-1\)»</td><td>Sumas el término dando a \(n\) los valores 0, 1, …, \(N-1\).</td></tr>
+<tr><td class="sym">\(\lim_{z\to1}\)</td><td>«límite cuando \(z\) tiende a 1»</td><td>El valor al que se acerca la expresión al acercar \(z\) a 1 (teorema del valor final).</td></tr>
+<tr><td class="sym">\(\operatorname{mcd},\ \operatorname{mcm}\)</td><td>«máximo común divisor», «mínimo común múltiplo»</td><td>Periodo de una suma: \(N=\operatorname{mcm}(N_1,N_2)\).</td></tr>
+</tbody></table></div>
+<h4>Lógica y conjuntos</h4>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px"><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 150 110" style="width:100%;max-width:170px;height:auto" role="img" aria-label="\(A\cap B\): las dos a la vez"><clipPath id="vc-cap"><circle cx="55" cy="55" r="34"/></clipPath><circle cx="95" cy="55" r="34" fill="color-mix(in srgb,var(--c3) 45%,transparent)" clip-path="url(#vc-cap)"/><g fill="none" stroke="var(--fg)" stroke-width="2"><circle cx="55" cy="55" r="34"/><circle cx="95" cy="55" r="34"/></g><text x="30" y="20" font-size="14" font-weight="700" fill="var(--fg)">A</text><text x="112" y="20" font-size="14" font-weight="700" fill="var(--fg)">B</text></svg><figcaption>\(A\cap B\): las dos a la vez</figcaption></figure><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 150 110" style="width:100%;max-width:170px;height:auto" role="img" aria-label="\(A\cup B\): una u otra"><g fill="color-mix(in srgb,var(--c3) 45%,transparent)"><circle cx="55" cy="55" r="34"/><circle cx="95" cy="55" r="34"/></g><g fill="none" stroke="var(--fg)" stroke-width="2"><circle cx="55" cy="55" r="34"/><circle cx="95" cy="55" r="34"/></g><text x="30" y="20" font-size="14" font-weight="700" fill="var(--fg)">A</text><text x="112" y="20" font-size="14" font-weight="700" fill="var(--fg)">B</text></svg><figcaption>\(A\cup B\): una u otra</figcaption></figure><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 150 110" style="width:100%;max-width:170px;height:auto" role="img" aria-label="\(A\setminus B\): \(A\) quitando \(B\)"><mask id="vm-minus"><rect width="150" height="110" fill="#fff"/><circle cx="95" cy="55" r="34" fill="#000"/></mask><circle cx="55" cy="55" r="34" fill="color-mix(in srgb,var(--c3) 45%,transparent)" mask="url(#vm-minus)"/><g fill="none" stroke="var(--fg)" stroke-width="2"><circle cx="55" cy="55" r="34"/><circle cx="95" cy="55" r="34"/></g><text x="30" y="20" font-size="14" font-weight="700" fill="var(--fg)">A</text><text x="112" y="20" font-size="14" font-weight="700" fill="var(--fg)">B</text></svg><figcaption>\(A\setminus B\): \(A\) quitando \(B\)</figcaption></figure></div>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(\in,\ \notin\)</td><td>«pertenece», «no pertenece»</td><td>\(p\in D(0,1)\): el punto \(p\) está dentro del disco.</td></tr>
+<tr><td class="sym">\(\subset\)</td><td>«está contenido en»</td><td>Todo un conjunto dentro de otro: \(\mathcal P(H)\subset D(0,1)\) = <b>todos</b> los polos dentro.</td></tr>
+<tr><td class="sym">\(A\cap B\)</td><td>«\(A\) y a la vez \(B\)»</td><td>Intersección: lo que cumple las dos cosas.</td></tr>
+<tr><td class="sym">\(A\cup B\)</td><td>«\(A\) o \(B\)»</td><td>Unión: lo que cumple una u otra.</td></tr>
+<tr><td class="sym">\(A\setminus B\)</td><td>«\(A\) menos \(B\)»</td><td>Lo de \(A\) quitando lo de \(B\).</td></tr>
+<tr><td class="sym">\(\varnothing\)</td><td>«vacío»</td><td>Un conjunto sin elementos. \(\ne\varnothing\) = «hay al menos uno».</td></tr>
+<tr><td class="sym">\(\{x: \dots\}\)</td><td>«los \(x\) tales que…»</td><td>Define un conjunto por una condición: \(\{z\in\mathbb C: |z|&lt;1\}\).</td></tr>
+<tr><td class="sym">\(\forall\)</td><td>«para todo»</td><td>\(x[n+N]=x[n]\ \forall n\): se cumple para cualquier \(n\).</td></tr>
+<tr><td class="sym">\(\exists\)</td><td>«existe»</td><td>\(\exists\,p\in\mathcal P(H): |p|\ge1\): hay al menos un polo fuera.</td></tr>
+<tr><td class="sym">\(\Rightarrow\)</td><td>«implica»</td><td>Si pasa lo de la izquierda, pasa lo de la derecha (no al revés).</td></tr>
+<tr><td class="sym">\(\Leftrightarrow,\ \iff\)</td><td>«si y solo si»</td><td>Las dos cosas son equivalentes: estable \(\iff\) polos en \(D(0,1)\).</td></tr>
+<tr><td class="sym">\(:=\ ,\ \triangleq\)</td><td>«se define como»</td><td>Pone nombre a algo nuevo.</td></tr>
+<tr><td class="sym">\(\approx\)</td><td>«aproximadamente»</td><td>\(e^{-1}\approx0{,}368\).</td></tr>
+<tr><td class="sym">\(\leftrightarrow\)</td><td>«se corresponde con»</td><td>Pareja señal-transformada: \(a^n1[n]\leftrightarrow\frac{z}{z-a}\).</td></tr>
+</tbody></table></div>
+<h3 id="n-t1">Temas 1–2 · Señales, secuencias y sistemas</h3>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(x(t)\)</td><td>«equis de te»</td><td>Señal <b>continua</b>: paréntesis, tiempo real \(t\) en segundos.</td></tr>
+<tr><td class="sym">\(x[n]\)</td><td>«equis de ene»</td><td>Secuencia <b>discreta</b>: corchetes, \(n\in\mathbb Z\) es el número de muestra. \(x[n]=x(nT)\).</td></tr>
+<tr><td class="sym">\(T,\ f_s\)</td><td>«periodo de muestreo», «frecuencia de muestreo»</td><td>Segundos entre muestras y muestras por segundo: \(f_s=1/T\).</td></tr>
+<tr><td class="sym">\(\Delta,\ b\)</td><td>«escalón de cuantización», «bits»</td><td>\(\Delta=\frac{2A}{2^b}\): lo que vale un paso del conversor A/D de \(b\) bits.</td></tr>
+<tr><td class="sym">\(\sigma_e^2\)</td><td>«varianza del error»</td><td>Potencia del ruido de cuantización: \(\Delta^2/12\).</td></tr>
+<tr><td class="sym">\(\delta[n]\)</td><td>«delta de ene», impulso</td><td>Vale 1 en \(n=0\) y 0 en el resto.</td></tr>
+<tr><td class="sym">\(1[n]\) (o \(u[n]\))</td><td>«escalón»</td><td>Vale 1 si \(n\ge0\) y 0 si \(n&lt;0\). Multiplicar por \(1[n]\) hace la señal causal.</td></tr>
+<tr><td class="sym">\(x[n-k]\)</td><td>«\(x\) retrasada \(k\) muestras»</td><td>La misma secuencia desplazada \(k\) pasos a la derecha.</td></tr>
+<tr><td class="sym">\(x[-n]\)</td><td>«\(x\) reflejada»</td><td>Le das la vuelta respecto a \(n=0\).</td></tr>
+<tr><td class="sym">\(\Omega\) frente a \(\omega\)</td><td>«omega mayúscula / minúscula»</td><td>\(\Omega\) en rad/muestra (discreta); \(\omega\) en rad/s (continua). \(\Omega=\omega T\).</td></tr>
+<tr><td class="sym">\(N\)</td><td>«periodo (en muestras)»</td><td>El menor \(N\) con \(x[n+N]=x[n]\ \forall n\).</td></tr>
+<tr><td class="sym">\(T\{\cdot\}\)</td><td>«el sistema aplicado a…»</td><td>El sistema como operador: \(y=T\{x\}\). No confundir con el periodo \(T\).</td></tr>
+<tr><td class="sym">\(h[n]\)</td><td>«respuesta al impulso»</td><td>La salida cuando entra \(\delta[n]\). Define por completo un sistema LTI.</td></tr>
+<tr><td class="sym">\(x*h\)</td><td>«\(x\) convolución \(h\)»</td><td>\(y[n]=\sum_k h[k]\,x[n-k]\). El asterisco <b>entre</b> dos señales.</td></tr>
+<tr><td class="sym">LTI</td><td>«lineal e invariante»</td><td>Cumple superposición y no cambia con el tiempo.</td></tr>
+<tr><td class="sym">BIBO</td><td>«entrada acotada, salida acotada»</td><td>Estable BIBO \(\iff\sum_n|h[n]|&lt;\infty\).</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-1-2.html">Ir al tema 1–2 →</a></p>
+<h3 id="n-t3">Tema 3 · Muestreo, Shannon y Fourier</h3>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(\omega_s=\frac{2\pi}{T}\)</td><td>«pulsación de muestreo»</td><td>La frecuencia de muestreo en rad/s.</td></tr>
+<tr><td class="sym">\(\omega_1\) (o \(\omega_{\max}\))</td><td>«ancho de banda»</td><td>La frecuencia más alta que tiene la señal.</td></tr>
+<tr><td class="sym">\(\omega_s&gt;2\omega_1\)</td><td>«condición de Shannon»</td><td>Muestreando así se puede reconstruir la señal sin perder nada.</td></tr>
+<tr><td class="sym">\(\omega_N=\frac{\omega_s}{2}\)</td><td>«frecuencia de Nyquist»</td><td>La mitad de la de muestreo: por encima de ella hay aliasing.</td></tr>
+<tr><td class="sym">\(X(\omega),\ X(j\omega)\)</td><td>«transformada de Fourier»</td><td>El espectro: cuánto hay de cada frecuencia.</td></tr>
+<tr><td class="sym">\(x^*(t)\)</td><td>«\(x\) estrella», señal muestreada</td><td>Tren de impulsos: \(x^*(t)=\sum_k x(kT)\,\delta(t-kT)\). El asterisco <b>como superíndice</b>.</td></tr>
+<tr><td class="sym">\(X^*(\omega)\)</td><td>«espectro de la señal muestreada»</td><td>\(\frac1T\sum_k X(\omega-k\omega_s)\): copias del espectro cada \(\omega_s\).</td></tr>
+<tr><td class="sym">\(|f-kf_s|\)</td><td>«frecuencia alias»</td><td>Dónde aparece una frecuencia \(f\) mal muestreada.</td></tr>
+<tr><td class="sym">\(\operatorname{sinc}\)</td><td>«seno cardinal»</td><td>\(\frac{\sin x}{x}\): la pieza de la reconstrucción ideal.</td></tr>
+<tr><td class="sym">\(G_h(s),\ G_{ZOH}(s)\)</td><td>«retenedor de orden cero»</td><td>\(\frac{1-e^{-sT}}{s}\): mantiene cada muestra hasta la siguiente (escalera).</td></tr>
+<tr><td class="sym">\(H(j\omega)\)</td><td>«respuesta en frecuencia»</td><td>\(|H(j\omega)|\) dice cuánto se amplifica un seno de frecuencia \(\omega\); \(\angle H(j\omega)\), cuánto se desfasa.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-3.html">Ir al tema 3 →</a></p>
+<h3 id="n-t4">Tema 4 · Transformada Z</h3>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(\mathcal Z\{x[n]\}\)</td><td>«transformada Z de \(x\)»</td><td>\(X(z)=\sum_n x[n]\,z^{-n}\). Con <b>llaves</b> y una secuencia dentro.</td></tr>
+<tr><td class="sym">\(\mathcal Z^{-1}\{X(z)\}\)</td><td>«Z inversa»</td><td>Volver de \(X(z)\) a \(x[n]\) (fracciones simples y tabla).</td></tr>
+<tr><td class="sym">\(x[n]\leftrightarrow X(z)\)</td><td>«es la pareja de»</td><td>Una señal y su transformada.</td></tr>
+<tr><td class="sym">\(z^{-1}\)</td><td>«retardo de una muestra»</td><td>Multiplicar por \(z^{-1}\) = retrasar una muestra.</td></tr>
+<tr><td class="sym">ROC</td><td>«región de convergencia»</td><td>Los \(z\) donde la suma converge. Sin ROC, \(X(z)\) no dice qué señal es.</td></tr>
+<tr><td class="sym">\(|z|&gt;r\)</td><td>«fuera del círculo de radio \(r\)»</td><td>ROC de una secuencia <b>causal</b> (a derechas). \(r\) = el polo más grande.</td></tr>
+<tr><td class="sym">\(|z|&lt;r\)</td><td>«dentro del círculo de radio \(r\)»</td><td>ROC de una secuencia a izquierdas.</td></tr>
+<tr><td class="sym">\(r_1&lt;|z|&lt;r_2\)</td><td>«anillo»</td><td>ROC de una secuencia con las dos partes.</td></tr>
+<tr><td class="sym">\(a^n1[n]\leftrightarrow\frac{z}{z-a}\)</td><td>«la pareja básica»</td><td>Con ROC \(|z|&gt;|a|\). Casi todo sale de aquí.</td></tr>
+<tr><td class="sym">\(\times\ ,\ \circ\)</td><td>«polo», «cero»</td><td>En el plano \(z\), los polos se dibujan con cruz y los ceros con círculo.</td></tr>
+<tr><td class="sym">\(x[\infty]\)</td><td>«valor final»</td><td>\(\lim_{z\to1}(1-z^{-1})X(z)\), si la señal converge.</td></tr>
+<tr><td class="sym">\(\operatorname{Res}\)</td><td>«residuo»</td><td>El coeficiente de cada polo en las fracciones simples.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-4.html">Ir al tema 4 →</a></p>
+<h3 id="n-t5">Tema 5 · Sistemas de datos muestreados</h3>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(s=\sigma+j\omega\)</td><td>«variable de Laplace»</td><td>\(\sigma\): amortiguamiento; \(\omega\): oscilación.</td></tr>
+<tr><td class="sym">\(z=e^{sT}\)</td><td>«el puente entre \(s\) y \(z\)»</td><td>\(|z|=e^{\sigma T}\), \(\angle z=\omega T\). El semiplano izquierdo va dentro del disco.</td></tr>
+<tr><td class="sym">\(X^*(s)\)</td><td>«Laplace de la muestreada»</td><td>\(\sum_k x(kT)\,e^{-skT}\). Cambiando \(e^{sT}\) por \(z\) sale \(X(z)\).</td></tr>
+<tr><td class="sym">\(G(z)\)</td><td>«función de transferencia pulso»</td><td>\(Y(z)/U(z)\) entre dos muestreadores. Ojo: no es «\(G(s)\) con \(z\) en lugar de \(s\)».</td></tr>
+<tr><td class="sym">\(\mathcal Z\{G(s)\}\)</td><td>«Z de \(G(s)\)»</td><td>Abreviatura de: la Z de la respuesta al impulso de \(G\) muestreada.</td></tr>
+<tr><td class="sym">\((G_1G_2)(z)\)</td><td>«Z del producto»</td><td>Discretizar los dos bloques juntos (no hay muestreador entre ellos). \(\ne G_1(z)G_2(z)\).</td></tr>
+<tr><td class="sym">\(G(z)=(1-z^{-1})\,\mathcal Z\{\frac{G(s)}{s}\}\)</td><td>«planta con ZOH»</td><td>La fórmula que más se usa del tema.</td></tr>
+<tr><td class="sym">\(E^*,\ U^*,\ Y^*\)</td><td>«error, control y salida muestreados»</td><td>Las tres ecuaciones del lazo cerrado.</td></tr>
+<tr><td class="sym">\(G_c(z)\)</td><td>«controlador digital»</td><td>Lo que ejecuta el ordenador.</td></tr>
+<tr><td class="sym">\(\frac{Y}{R}=\frac{G_cG}{1+G_cG}\)</td><td>«lazo cerrado»</td><td>\(R\): referencia; \(1+G_cG=0\) da el polinomio característico.</td></tr>
+<tr><td class="sym">\(\mathcal Z_m\{\cdot\},\ m\)</td><td>«Z modificada»</td><td>Para ver la salida <b>entre</b> muestras: \(m\in[0,1)\) dice en qué fracción del periodo miras.</td></tr>
+<tr><td class="sym">\(K_p,\ K_i,\ K_d\)</td><td>«ganancias del PID»</td><td>Proporcional, integral y derivativa.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-5.html">Ir al tema 5 →</a></p>
+<h3 id="n-t6">Tema 6 · Estabilidad, transitorio y estacionario</h3>
+<p>Los discos, dibujados:</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px"><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 140 140" style="width:100%;max-width:150px;height:auto" role="img" aria-label="\(D(0,1)\): dentro, \(|z|&lt;1\)"><circle cx="70" cy="70" r="44" fill="color-mix(in srgb,var(--c6) 30%,transparent)" stroke="var(--c6)" stroke-width="2" stroke-dasharray="5 4"/><line x1="6" y1="70" x2="134" y2="70" stroke="var(--muted)" stroke-width="1"/><line x1="70" y1="6" x2="70" y2="134" stroke="var(--muted)" stroke-width="1"/></svg><figcaption>\(D(0,1)\): dentro, \(|z|&lt;1\)</figcaption></figure><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 140 140" style="width:100%;max-width:150px;height:auto" role="img" aria-label="\(\partial D(0,1)\): el borde, \(|z|=1\)"><circle cx="70" cy="70" r="44" fill="none" stroke="var(--c3)" stroke-width="5"/><line x1="6" y1="70" x2="134" y2="70" stroke="var(--muted)" stroke-width="1"/><line x1="70" y1="6" x2="70" y2="134" stroke="var(--muted)" stroke-width="1"/></svg><figcaption>\(\partial D(0,1)\): el borde, \(|z|=1\)</figcaption></figure><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 140 140" style="width:100%;max-width:150px;height:auto" role="img" aria-label="\(\mathbb C\setminus D(0,1)\): fuera o en el borde, \(|z|\ge1\)"><rect x="2" y="2" width="136" height="136" rx="10" fill="color-mix(in srgb,var(--warn) 22%,transparent)"/><circle cx="70" cy="70" r="44" fill="var(--surface)" stroke="var(--warn)" stroke-width="2.5" /><line x1="6" y1="70" x2="134" y2="70" stroke="var(--muted)" stroke-width="1"/><line x1="70" y1="6" x2="70" y2="134" stroke="var(--muted)" stroke-width="1"/></svg><figcaption>\(\mathbb C\setminus D(0,1)\): fuera o en el borde, \(|z|\ge1\)</figcaption></figure><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 140 140" style="width:100%;max-width:150px;height:auto" role="img" aria-label="\(\mathbb C\setminus\overline{D(0,r)}\): fuera del radio \(r\), \(|z|&gt;r\)"><rect x="2" y="2" width="136" height="136" rx="10" fill="color-mix(in srgb,var(--warn) 22%,transparent)"/><circle cx="70" cy="70" r="30" fill="var(--surface)" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="70" cy="70" r="44" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/><text x="76" y="56" font-size="13" fill="var(--warn)" font-weight="700">r</text><line x1="6" y1="70" x2="134" y2="70" stroke="var(--muted)" stroke-width="1"/><line x1="70" y1="6" x2="70" y2="134" stroke="var(--muted)" stroke-width="1"/></svg><figcaption>\(\mathbb C\setminus\overline{D(0,r)}\): fuera del radio \(r\), \(|z|&gt;r\)</figcaption></figure><figure class="fig" style="margin:0;text-align:center"><svg viewBox="0 0 140 140" style="width:100%;max-width:150px;height:auto" role="img" aria-label="× polos y ○ ceros: uno de los ceros está fuera"><circle cx="70" cy="70" r="44" fill="color-mix(in srgb,var(--c6) 18%,transparent)" stroke="var(--c6)" stroke-width="2"/><g stroke="var(--fg)" stroke-width="3"><line x1="47" y1="77" x2="57" y2="87"/><line x1="47" y1="87" x2="57" y2="77"/></g><g stroke="var(--fg)" stroke-width="3"><line x1="79" y1="45" x2="89" y2="55"/><line x1="79" y1="55" x2="89" y2="45"/></g><g stroke="var(--fg)" stroke-width="3"><line x1="85" y1="81" x2="95" y2="91"/><line x1="85" y1="91" x2="95" y2="81"/></g><circle cx="64" cy="100" r="5" fill="none" stroke="var(--c2)" stroke-width="3"/><circle cx="128" cy="66" r="5" fill="none" stroke="var(--warn)" stroke-width="3"/><line x1="6" y1="70" x2="134" y2="70" stroke="var(--muted)" stroke-width="1"/><line x1="70" y1="6" x2="70" y2="134" stroke="var(--muted)" stroke-width="1"/></svg><figcaption>× polos y ○ ceros: uno de los ceros está fuera</figcaption></figure></div>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(D(0,1)\)</td><td>«disco de centro 0 y radio 1»</td><td>Los \(z\) con \(|z|&lt;1\): dentro del círculo unidad, <b>sin</b> el borde. La zona estable.</td></tr>
+<tr><td class="sym">\(D(0,r)\)</td><td>«disco de radio \(r\)»</td><td>Los \(z\) con \(|z|&lt;r\).</td></tr>
+<tr><td class="sym">\(\overline{D(0,r)}\)</td><td>«disco cerrado»</td><td>La raya de encima añade el borde: \(|z|\le r\).</td></tr>
+<tr><td class="sym">\(\partial D(0,1)\)</td><td>«borde (frontera) del disco»</td><td>Solo la circunferencia \(|z|=1\). Ahí vive la respuesta en frecuencia, \(z=e^{j\Omega}\).</td></tr>
+<tr><td class="sym">\(\mathbb C\setminus D(0,1)\)</td><td>«fuera del disco»</td><td>\(|z|\ge1\): fuera <b>o en el borde</b>. La zona peligrosa.</td></tr>
+<tr><td class="sym">\(\mathbb C\setminus\overline{D(0,r)}\)</td><td>«fuera del disco cerrado»</td><td>\(|z|&gt;r\). La ROC de un sistema causal.</td></tr>
+<tr><td class="sym">\(\mathcal P(H)\)</td><td>«polos de \(H\)»</td><td>El conjunto de raíces del denominador.</td></tr>
+<tr><td class="sym">\(\mathcal Z(H)\)</td><td>«ceros de \(H\)»</td><td>El conjunto de raíces del numerador. Con <b>paréntesis</b> y una función: ceros. Con <b>llaves</b>, \(\mathcal Z\{h[n]\}\), es la transformada.</td></tr>
+<tr><td class="sym">\(P(z)=a_nz^n+\dots+a_0\)</td><td>«polinomio característico»</td><td>\(a_n\): coeficiente líder; \(a_0\): término independiente.</td></tr>
+<tr><td class="sym">\(|a_0/a_n|\)</td><td>«producto de los módulos de las raíces»</td><td>Si es \(\ge1\), alguna raíz está fuera: inestable.</td></tr>
+<tr><td class="sym">\(P(1),\ P(-1)\)</td><td>«\(P\) en 1», «\(P\) en −1»</td><td>Condiciones ② y ③ de Jury: sustituyes \(z=1\) y \(z=-1\).</td></tr>
+<tr><td class="sym">mónico</td><td>«coeficiente líder 1»</td><td>\(a_n=1\). Si no lo es, divides todo entre \(a_n\).</td></tr>
+<tr><td class="sym">\(p^*(z)\)</td><td>«polinomio reflejado»</td><td>\(z^n\,p(1/z)\): los coeficientes al revés. El asterisco <b>sobre un polinomio</b>.</td></tr>
+<tr><td class="sym">\(\mathbb R[z]\)</td><td>«polinomios reales en \(z\)»</td><td>Coeficientes reales: las raíces complejas salen en parejas conjugadas.</td></tr>
+<tr><td class="sym">\(z=re^{j\theta}\)</td><td>«polo en forma polar»</td><td>\(r=e^{-\sigma T}\) (lo rápido que se apaga) y \(\theta=\omega_dT\) (lo rápido que oscila).</td></tr>
+<tr><td class="sym">\(\zeta,\ \omega_n,\ \omega_d\)</td><td>«amortiguamiento, frecuencia natural, frecuencia amortiguada»</td><td>\(\omega_d=\omega_n\sqrt{1-\zeta^2}\).</td></tr>
+<tr><td class="sym">\(M_p,\ t_s\)</td><td>«sobreimpulso, tiempo de establecimiento»</td><td>\(M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}\), \(t_s\approx\frac{4{,}6}{\zeta\omega_n}\).</td></tr>
+<tr><td class="sym">\(e_\infty\)</td><td>«error en régimen permanente»</td><td>\(\lim_{z\to1}(1-z^{-1})E(z)\).</td></tr>
+<tr><td class="sym">\(K_p,\ K_v\)</td><td>«constantes de error de posición y de velocidad»</td><td>\(K_p=\lim_{z\to1}G_cG\); \(K_v=\lim_{z\to1}\frac{(1-z^{-1})G_cG}{T}\).</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-6.html">Ir al tema 6 →</a></p>
+<h3 id="n-t7">Tema 7 · Diseño de controladores digitales</h3>
+<div class="tw"><table class="nota"><thead><tr><th>Símbolo</th><th>Cómo se lee</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td class="sym">\(s=\frac2T\frac{z-1}{z+1}\)</td><td>«Tustin» (bilineal)</td><td>Pasa un controlador de \(s\) a \(z\) conservando la estabilidad.</td></tr>
+<tr><td class="sym">\(K\)</td><td>«ganancia»</td><td>El parámetro que recorre el lugar de las raíces.</td></tr>
+<tr><td class="sym">\(\angle G_cG=\pm180^\circ\)</td><td>«condición de ángulo»</td><td>Un punto está en el lugar de las raíces si cumple esto.</td></tr>
+<tr><td class="sym">\(H(z)\)</td><td>«lazo cerrado deseado»</td><td>Lo que quieres que haga el sistema: \(H=\frac{Y}{R}\).</td></tr>
+<tr><td class="sym">\(D(z)\)</td><td>«polinomio deseado»</td><td>El denominador de \(H\): pone los polos donde tú quieres.</td></tr>
+<tr><td class="sym">\(G_c=\frac1G\cdot\frac{H}{1-H}\)</td><td>«fórmula de Ragazzini»</td><td>El controlador que consigue exactamente \(H\).</td></tr>
+<tr><td class="sym">\(\mu(N/D)\)</td><td>«retardo relativo» (grado relativo)</td><td>\(\operatorname{grado}(D)-\operatorname{grado}(N)\): polos de más respecto a los ceros.</td></tr>
+<tr><td class="sym">\(\mu(H)\ge\mu(G)\)</td><td>«regla 1: causalidad»</td><td>\(H\) no puede responder antes que la planta.</td></tr>
+<tr><td class="sym">\(\mathcal Z(G)\cap(\mathbb C\setminus D(0,1))\subset\mathcal Z(H)\)</td><td>«regla 2a»</td><td>Los ceros de \(G\) fuera del disco tienen que ser ceros de \(H\).</td></tr>
+<tr><td class="sym">\(\mathcal P(G)\cap(\mathbb C\setminus D(0,1))\subset\mathcal Z(1-H)\)</td><td>«regla 2b»</td><td>Los polos de \(G\) fuera o en el borde (como \(z=1\)) tienen que ser ceros de \(1-H\).</td></tr>
+<tr><td class="sym">\(H(1)=1\)</td><td>«regla 3: error cero al escalón»</td><td>Ganancia estática 1: la salida acaba igual que la referencia.</td></tr>
+<tr><td class="sym">\(H=z^{-d}\)</td><td>«deadbeat»</td><td>Respuesta en \(d\) muestras exactas.</td></tr>
+<tr><td class="sym">\(\mathcal Z(G_c)\subset D(0,1)\)</td><td>«fase mínima»</td><td>Todos los ceros del controlador dentro del disco.</td></tr>
+</tbody></table></div>
+<p class="nota-ir"><a href="tema-7.html">Ir al tema 7 →</a></p>
+<h3 id="n-frases">Frases típicas, traducidas</h3>
+<div class="tw"><table><thead><tr><th>Tema</th><th>Escrito así</th><th>Dicho en palabras</th></tr></thead><tbody>
+<tr><td>T1–2</td><td>\(x[n+N]=x[n]\ \ \forall n\in\mathbb Z\)</td><td>La secuencia se repite cada \(N\) muestras: es periódica.</td></tr>
+<tr><td>T1–2</td><td>\(\frac{\Omega_0}{2\pi}\in\mathbb Q\ \Rightarrow\ \cos(\Omega_0n)\) periódica</td><td>Si el cociente es una fracción, la secuencia es periódica.</td></tr>
+<tr><td>T1–2</td><td>\(\sum_{n=-\infty}^{\infty}|h[n]|&lt;\infty\iff\) BIBO</td><td>Si la suma de los valores absolutos de \(h\) es finita, el sistema es estable.</td></tr>
+<tr><td>T3</td><td>\(\omega_s&gt;2\omega_1\Rightarrow x(t)\) recuperable</td><td>Muestreando a más del doble del ancho de banda no hay aliasing.</td></tr>
+<tr><td>T4</td><td>ROC \(=\{z\in\mathbb C: |z|&gt;r\}\)</td><td>La región de convergencia son los \(z\) más lejos del origen que \(r\): la secuencia es causal.</td></tr>
+<tr><td>T4</td><td>\(\partial D(0,1)\subset\text{ROC}\)</td><td>El círculo unidad cae dentro de la ROC: el sistema es estable.</td></tr>
+<tr><td>T5</td><td>\((G_1G_2)(z)\ne G_1(z)\,G_2(z)\)</td><td>Sin muestreador entre los bloques no se pueden discretizar por separado.</td></tr>
+<tr><td>T6</td><td>\(\mathcal P(H)\subset D(0,1)\)</td><td>Todos los polos de \(H\) están dentro del disco unidad: <b>estable</b>.</td></tr>
+<tr><td>T6</td><td>\(\partial D(0,1)\subset\text{ROC}=\mathbb C\setminus\overline{D(0,r)}\ \Rightarrow\ r&lt;1\)</td><td>Si la circunferencia unidad está en la ROC (todo lo de fuera del radio \(r\)), \(r\) tiene que ser menor que 1.</td></tr>
+<tr><td>T6</td><td>\(\exists\,p\in\mathcal P(H):\ p\notin D(0,1)\)</td><td>Hay al menos un polo fuera del disco (o en el borde): <b>inestable</b>.</td></tr>
+<tr><td>T6</td><td>\(|a_0/a_n|\ge1\Rightarrow\exists\,p: |p|\ge1\)</td><td>Si el filtro da 1 o más, seguro que hay un polo fuera: inestable.</td></tr>
+<tr><td>T7</td><td>\(\mathcal Z(G)\cap(\mathbb C\setminus D(0,1))\ne\varnothing\)</td><td>La planta tiene algún cero fuera del disco (o en el borde).</td></tr>
+<tr><td>T7</td><td>\(z\in\mathcal Z(G)\cap(\mathbb C\setminus D(0,1))\Rightarrow z\in\mathcal Z(H)\)</td><td>Si un cero de la planta está fuera, tiene que ser también cero de \(H\).</td></tr>
+<tr><td>T7</td><td>\(p\in\mathcal P(G)\cap(\mathbb C\setminus D(0,1))\Rightarrow p\in\mathcal Z(1-H)\)</td><td>Si un polo de la planta está fuera o en el borde, tiene que ser cero de \(1-H\).</td></tr>
+<tr><td>T7</td><td>\(\mathcal Z(G_c)\subset D(0,1)\)</td><td>Todos los ceros del controlador están dentro: \(G_c\) es de fase mínima.</td></tr>
+</tbody></table></div>
+<h3 id="n-ojo">Símbolos que engañan</h3>
+<div class="box trap"><ul><li><b>El asterisco tiene tres significados.</b> Entre dos señales, \(x*h\), es convolución (T1–2). Como superíndice, \(x^*(t)\) o \(X^*(s)\), es señal muestreada (T3 y T5). Sobre un polinomio, \(p^*(z)\), es el polinomio reflejado (T6).</li><li><b>\(\mathcal Z\) tiene dos significados.</b> \(\mathcal Z\{x[n]\}\), con llaves, es la transformada Z. \(\mathcal Z(H)\), con paréntesis, es el conjunto de ceros de \(H\).</li><li><b>\(T\) tiene dos significados.</b> Sola es el periodo de muestreo; \(T\{\cdot\}\) es el sistema como operador.</li><li><b>\(K_p\) tiene dos significados.</b> En el PID (T5) es la ganancia proporcional; en el error estacionario (T6) es la constante de error de posición.</li><li><b>\(D\) tiene dos significados.</b> \(D(0,1)\) es un disco; \(D(z)\) es un polinomio (el denominador, o el deseado en Ragazzini).</li><li><b>Paréntesis o corchetes.</b> \(x(t)\) es continua; \(x[n]\) es discreta. \(\Omega\) (rad/muestra) no es \(\omega\) (rad/s).</li><li><b>\(D(0,1)\) no incluye el borde.</b> Un polo en \(z=1\) no está en \(D(0,1)\): está en \(\mathbb C\setminus D(0,1)\).</li></ul></div>
+<h3 id="n-test">Ponte a prueba: ¿cómo se lee?</h3>
+<p>Intenta leerlo en voz alta antes de abrir la respuesta.</p>
+<div class="box key ejx"><p class="exh"><span class="tag">1</span><b>\(\mathcal P(H)\subset D(0,1)\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>«Los polos de \(H\) están contenidos en el disco unidad» → estable.</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">2</span><b>\(\mathcal Z\{x[n]\}\) frente a \(\mathcal Z(H)\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>Con llaves: la transformada Z de la secuencia. Con paréntesis: el conjunto de ceros de \(H\).</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">3</span><b>\(x*h\), \(x^*(t)\) y \(p^*(z)\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>Convolución; señal muestreada; polinomio reflejado. El asterisco depende de dónde está.</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">4</span><b>\(\mathbb C\setminus D(0,1)\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>«Todo el plano menos el disco»: \(|z|\ge1\), fuera o en el borde.</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">5</span><b>\(\Omega\) y \(\omega\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>\(\Omega\) en rad/muestra (discreta); \(\omega\) en rad/s (continua); \(\Omega=\omega T\).</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">6</span><b>\(T\) y \(T\{x\}\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>\(T\) sola es el periodo de muestreo; \(T\{\cdot\}\) es el sistema aplicado a la señal.</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">7</span><b>\(\exists\,p\in\mathcal P(H): |p|\ge1\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>«Existe un polo de \(H\) con módulo mayor o igual que 1» → inestable.</p></div></details></div>
+<div class="box key ejx"><p class="exh"><span class="tag">8</span><b>\(\mu(H)\ge\mu(G)\)</b></p><details class="dem"><summary><span class="pn">✎</span>Ver cómo se lee</summary><div class="inner"><p>El grado relativo de \(H\) no puede ser menor que el de la planta (causalidad).</p></div></details></div>
+</section>
+<nav aria-label="Páginas" class="pager"><a href="empezar.html"><small>← Anterior</small>El examen y cómo estudiar</a><a class="nx" href="tema-1-2.html"><small>Siguiente →</small>T1–2 · Señales y sistemas</a></nav>
+
+<p class="inicio" style="margin:36px 0 8px;text-align:center;font-size:13px;color:var(--muted)">Guía no oficial de Control por Computador · Proyecto iniciado el <time datetime="2026-11-04">4 de noviembre de 2026</time></p>
+</main>
+</div>
+<script src="app.js?v=40"></script>
+<script src="p2lab.js?v=2"></script>
+<script id="fold-js">(function(){function op(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest?el.closest('details'):null;while(d){d.open=true;d=d.parentElement&&d.parentElement.closest?d.parentElement.closest('details'):null;}if(el.tagName==='DETAILS')el.open=true;}
+addEventListener('hashchange',op);if(document.readyState!=='loading')op();else addEventListener('DOMContentLoaded',op);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(op,0);});})();</script>
+</body>
+</html>
