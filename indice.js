@@ -9,7 +9,7 @@
 
   var css = ''
     + 'html[data-sin-indice] nav.toc,html[data-sin-indice] nav.side,html[data-sin-indice] #side{display:none!important}'
-    + 'html[data-sin-indice] .wrap,html[data-sin-indice] .shell,html[data-sin-indice] .layout{grid-template-columns:minmax(0,1fr)!important;max-width:min(1560px,calc(100% - 140px))!important;margin-left:auto!important;margin-right:auto!important}'
+    + 'html[data-sin-indice] .wrap,html[data-sin-indice] .shell,html[data-sin-indice] .layout{grid-template-columns:minmax(0,1fr)!important;max-width:min(1560px,calc(100% - 240px))!important;margin-left:auto!important;margin-right:auto!important}'
     + 'html[data-sin-indice] .wrap>main,html[data-sin-indice] .shell>main{max-width:none!important}'
     + '.ix-oc{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;'
     + 'background:var(--surface);color:var(--muted);font:600 13px/1.2 var(--display,system-ui),sans-serif;cursor:pointer;text-align:left}'
@@ -19,6 +19,7 @@
     + 'cursor:pointer;box-shadow:-4px 4px 0 rgba(0,0,0,.3);white-space:nowrap;transition:transform .15s}'
     + '.ix-ve:hover{transform:translateX(-4px)}'
     /* sin índice: el texto ocupa todo el ancho y crece un poco en pantallas grandes */
+    + 'html[data-sin-indice] :is(.wrap,.shell,.layout)>main>:is(.page,.content,article,section,div){max-width:none!important}'
     + 'html[data-sin-indice] :is(main,.page) :is(p,li,dd,dt,blockquote,figcaption,.lede,h1,h2,h3,h4,h5,ul,ol,dl,table,.tw,.box,.min1,details,.inner,.sec,.zero,.deep,.idea,.nota,.onthispage,.obj,.run,figure,.grid2,.cards){max-width:none!important}'
     + 'html[data-sin-indice] :is(main,.page) :is(p,li,dd){text-align:left!important}'
     + '@media (min-width:1200px){html[data-sin-indice] :is(main,.page){font-size:clamp(1em,.72em + .42vw,1.2em)}}'
