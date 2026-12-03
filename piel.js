@@ -162,13 +162,20 @@
     var cr = document.querySelector('.crumb');
     var m = cr && /Parcial\s*([12])/i.exec(cr.textContent);
     if (m) D.setAttribute('data-parcial', m[1]);
+    var otro = 0;
     [].forEach.call(document.querySelectorAll('.an-ic > h3.an-grp'), function (h) {
-      var k = /parcial\s*1/i.test(h.textContent) ? 1 : /parcial\s*2/i.test(h.textContent) ? 2 : 0;
-      if (!k || h.classList.contains('pp' + k)) return;
-      h.classList.add('pp' + k);
-      h.setAttribute('data-pp', 'PARCIAL ' + k);
-      var g = h.nextElementSibling;
-      if (g && g.classList.contains('an-cards')) g.classList.add('pp' + k);
+      if (h.getAttribute('data-gr')) return;
+      var tx = h.textContent, g = h.nextElementSibling, cl = [];
+      var k = /parcial\s*1/i.test(tx) ? 1 : /parcial\s*2/i.test(tx) ? 2 : 0;
+      if (k) { cl.push('pp' + k); h.setAttribute('data-pp', 'PARCIAL ' + k); }
+      else if (/empezar/i.test(tx)) cl.push('ppe');
+      else { cl.push('ppo', otro % 2 ? 'c2' : 'c1'); otro++; if (/examen/i.test(tx)) cl.push('ppx'); }
+      h.setAttribute('data-gr', cl.join(' '));
+      cl.forEach(function (c) { h.classList.add(c); if (g && g.classList.contains('an-cards')) g.classList.add(c); });
+    });
+    /* números sin la «T» para el póster */
+    [].forEach.call(document.querySelectorAll('.an-card .ac'), function (c) {
+      if (!c.getAttribute('data-n')) c.setAttribute('data-n', c.textContent.trim().replace(/^T(?=\d)/, ''));
     });
   }
   /* Pestañas de la libreta (solo se ven con la piel «Cuaderno»). */
