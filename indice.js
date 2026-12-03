@@ -18,6 +18,17 @@
     + 'background:color-mix(in srgb,var(--accent) 65%,#fff);color:#0a1212;font:700 14px/1.2 var(--display,system-ui),sans-serif;letter-spacing:.02em;'
     + 'cursor:pointer;box-shadow:-4px 4px 0 rgba(0,0,0,.3);white-space:nowrap;transition:transform .15s}'
     + '.ix-ve:hover{transform:translateX(-4px)}'
+    /* el marcapáginas se adapta a cada estilo */
+    + 'html:not([data-piel]) .ix-ve{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-right:0;border-left:6px solid var(--accent);box-shadow:var(--shadow)}'
+    + 'html[data-piel="min"] .ix-ve{background:var(--surface);color:var(--fg);border-radius:999px 0 0 999px;box-shadow:var(--shadow);padding-left:18px}'
+    + 'html[data-piel="min"] .ix-oc{border:0;border-radius:999px;box-shadow:var(--shadow)}'
+    + 'html[data-piel="poster"] .ix-ve{border-radius:0;background:var(--accent);color:#0a1212;border:3px solid var(--fg);border-right:0;box-shadow:none;'
+    + 'text-transform:uppercase;font-weight:800;letter-spacing:.06em}'
+    + 'html[data-piel="poster"] .ix-oc{border-radius:0;border:3px solid var(--fg);text-transform:uppercase;letter-spacing:.06em;color:var(--fg)}'
+    + 'html[data-piel="parciales"] .ix-ve{border-radius:16px 0 0 16px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-right:0;'
+    + 'border-top:5px solid var(--accent);box-shadow:var(--shadow)}'
+    + 'html[data-piel="parciales"] .ix-oc{border-radius:14px;border-top:4px solid var(--accent)}'
+    + 'html[data-piel="cuaderno"] .ix-oc{border-radius:12px 0 0 12px;background:color-mix(in srgb,var(--accent) 65%,#fff);color:#0a1212;border:0;box-shadow:-3px 3px 0 rgba(0,0,0,.3)}'
     + 'html[data-sin-indice] .ix-ve{display:block}'
     + '@media (max-width:860px){.ix-oc,.ix-ve{display:none!important}}'
     + '@media print{.ix-oc,.ix-ve{display:none!important}}';
