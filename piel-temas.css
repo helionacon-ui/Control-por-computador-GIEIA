@@ -238,3 +238,31 @@
 
 :root[data-piel="poster"] .sh h2{font-size:clamp(42px,5.6vw,88px)!important;hyphens:none!important;overflow-wrap:normal!important;word-break:normal!important}
 :root[data-piel="poster"] header.hero h1{font-size:clamp(52px,8vw,120px)!important;hyphens:none!important}
+
+/* ===== Cuaderno con más aire: hoja más ancha, cuadrícula más suave, menos recuadros ===== */
+:root[data-piel="cuaderno"]{--cd-w:min(1320px,calc(100vw - 210px));--cd-cuad:rgba(220,235,232,.05);--cd-margen:rgba(240,135,107,.35)}
+@media (max-width:1360px){:root[data-piel="cuaderno"]{--cd-w:calc(100vw - 48px)}}
+:root[data-piel="cuaderno"] .hero-in,:root[data-piel="cuaderno"] .an-ic,:root[data-piel="cuaderno"] .wrap{max-width:var(--cd-w)!important;width:var(--cd-w)}
+:root[data-piel="cuaderno"] .hero-in{padding:64px 72px 44px 104px!important;column-gap:56px!important}
+:root[data-piel="cuaderno"] .an-ic{padding:16px 72px 72px 104px!important}
+:root[data-piel="cuaderno"] .wrap{padding:52px 64px 64px 104px!important;column-gap:56px!important}
+:root[data-piel="cuaderno"] .cd-tabs{left:calc(50% + var(--cd-w)/2);top:160px}
+:root[data-piel="cuaderno"] .cd-tabs a{font-size:13px;padding:8px 12px 8px 10px}
+:root[data-piel="cuaderno"] .hero-in::after,:root[data-piel="cuaderno"] .an-ic::after,:root[data-piel="cuaderno"] .wrap::after{opacity:.6}
+/* menos líneas: cifras, pasos y «lo esencial» sin recuadro punteado */
+:root[data-piel="cuaderno"] .stats div,:root[data-piel="cuaderno"] .an-step{border:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important;background:color-mix(in srgb,var(--pt-papel) 70%,transparent)!important}
+:root[data-piel="cuaderno"] .an-steps{gap:22px!important;margin-bottom:48px!important}
+:root[data-piel="cuaderno"] .min1{border:1px solid color-mix(in srgb,var(--tc,var(--accent)) 45%,transparent)!important}
+/* índice: filas más altas y columnas más separadas */
+:root[data-piel="cuaderno"] .an-cards{column-gap:72px!important}
+:root[data-piel="cuaderno"] .an-card{padding:15px 6px!important;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)!important}
+:root[data-piel="cuaderno"] .an-ic>h3.an-grp{margin-top:40px!important;margin-bottom:8px!important}
+/* pósits solo para las ideas clave y las trampas; el resto, normal */
+:root[data-piel="cuaderno"] .idea,:root[data-piel="cuaderno"] .aviso{background:color-mix(in srgb,var(--pt-papel) 92%,transparent)!important;color:inherit!important;
+  border:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;border-radius:12px!important;box-shadow:none!important;transform:none!important}
+:root[data-piel="cuaderno"] .idea *,:root[data-piel="cuaderno"] .aviso *{color:inherit!important}
+:root[data-piel="cuaderno"] .box.key,:root[data-piel="cuaderno"] .box.trap{transform:rotate(-.3deg);margin:26px 0!important;padding:20px 24px!important}
+:root[data-piel="cuaderno"] .box.trap{transform:rotate(.3deg)}
+:root[data-piel="cuaderno"] .toc a{padding:7px 12px!important;margin:3px 0}
+@media (max-width:760px){
+  :root[data-piel="cuaderno"] .hero-in,:root[data-piel="cuaderno"] .an-ic,:root[data-piel="cuaderno"] .wrap{padding-left:40px!important;padding-right:18px!important}}
