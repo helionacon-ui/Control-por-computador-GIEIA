@@ -18,6 +18,12 @@
     + 'background:color-mix(in srgb,var(--accent) 65%,#fff);color:#0a1212;font:700 14px/1.2 var(--display,system-ui),sans-serif;letter-spacing:.02em;'
     + 'cursor:pointer;box-shadow:-4px 4px 0 rgba(0,0,0,.3);white-space:nowrap;transition:transform .15s}'
     + '.ix-ve:hover{transform:translateX(-4px)}'
+    /* sin índice: el texto ocupa todo el ancho y crece un poco en pantallas grandes */
+    + 'html[data-sin-indice] :is(main,.page) :is(p,li,dd,dt,blockquote,figcaption,.lede,h1,h2,h3,h4,h5,ul,ol,dl,table,.tw,.box,.min1,details,.inner,.sec,.zero,.deep,.idea,.nota,.onthispage,.obj,.run,figure,.grid2,.cards){max-width:none!important}'
+    + 'html[data-sin-indice] :is(main,.page) :is(p,li,dd){text-align:left!important}'
+    + '@media (min-width:1200px){html[data-sin-indice] :is(main,.page){font-size:clamp(1em,.72em + .42vw,1.2em)}}'
+    + 'html[data-piel="cuaderno"][data-sin-indice] :is(.wrap,.shell,.layout){--cd-w:min(1600px,calc(100vw - 210px));max-width:var(--cd-w)!important;width:var(--cd-w)!important}'
+    + 'html[data-piel="poster"][data-sin-indice] .onthispage{width:min(360px,28%)}'
     /* el marcapáginas se adapta a cada estilo */
     + 'html:not([data-piel]) .ix-ve{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-right:0;border-left:6px solid var(--accent);box-shadow:var(--shadow)}'
     + 'html[data-piel="min"] .ix-ve{background:var(--surface);color:var(--fg);border-radius:999px 0 0 999px;box-shadow:var(--shadow);padding-left:18px}'
