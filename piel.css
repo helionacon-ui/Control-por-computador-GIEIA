@@ -632,28 +632,73 @@ mjx-container[display="true"] svg{max-width:100%;height:auto}
 }
 :root[data-piel="cuaderno"] .an-bar,:root[data-piel="poster"] .an-bar,:root[data-piel="parciales"] .an-bar{background:rgba(12,32,30,.94)!important;border-bottom:1px solid var(--line)!important}
 
-/* ---------------------------- J · CUADERNO ---------------------------- */
-:root[data-piel="cuaderno"] body{
-  background-color:#0f2825;
-  background-image:linear-gradient(rgba(156,194,185,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(156,194,185,.11) 1px,transparent 1px);
-  background-size:26px 26px}
+/* ---------------------------- J · CUADERNO ----------------------------
+   Libreta: hoja cuadriculada con anillas a la izquierda, margen rojo,
+   pestañas de colores a la derecha (las crea piel.js) y pósits. */
+:root[data-piel="cuaderno"] body{background:#081614!important}
 :root[data-piel="cuaderno"] #an-bg{display:none!important}
-:root[data-piel="cuaderno"] header.hero,:root[data-piel="cuaderno"] .wrap>main,:root[data-piel="cuaderno"] .an-ic{
-  position:relative;border-left:2px solid rgba(240,135,107,.55);padding-left:clamp(18px,3vw,34px)!important}
+:root[data-piel="cuaderno"]{
+  --cd-papel:#112b28;--cd-cuad:rgba(156,194,185,.13);--cd-margen:rgba(240,135,107,.55);
+  --cd-anillas:radial-gradient(circle at 14px 29px,#0a1917 0 7px,#3c635d 7.5px 10px,transparent 10.5px) 0 0/28px 58px repeat-y}
+/* la hoja: portada (cabecera + índice) y páginas de tema */
+:root[data-piel="cuaderno"] header.hero{background:none!important;border:0!important;margin-bottom:0!important}
+:root[data-piel="cuaderno"] .hero-in,:root[data-piel="cuaderno"] .an-ic,:root[data-piel="cuaderno"] .wrap{
+  position:relative;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;
+  background-color:var(--cd-papel)!important;
+  background-image:linear-gradient(var(--cd-cuad) 1px,transparent 1px),linear-gradient(90deg,var(--cd-cuad) 1px,transparent 1px)!important;
+  background-size:26px 26px!important;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+:root[data-piel="cuaderno"] .hero-in{border-radius:6px 6px 0 0;padding:52px 60px 36px 100px!important;margin-top:24px!important}
+:root[data-piel="cuaderno"] .an-ic{border-radius:0 0 6px 6px;padding:8px 60px 64px 100px!important;margin-top:0!important;margin-bottom:48px!important}
+:root[data-piel="cuaderno"] .wrap{border-radius:6px;padding:44px 52px 56px 100px!important;margin-top:18px!important}
+:root[data-piel="cuaderno"] .hero-in::before,:root[data-piel="cuaderno"] .an-ic::before,:root[data-piel="cuaderno"] .wrap::before{
+  content:"";position:absolute;left:72px;top:0;bottom:0;width:2px;background:var(--cd-margen);pointer-events:none}
+:root[data-piel="cuaderno"] .hero-in::after,:root[data-piel="cuaderno"] .an-ic::after,:root[data-piel="cuaderno"] .wrap::after{
+  content:"";position:absolute;left:-14px;top:0;bottom:0;width:28px;background:var(--cd-anillas);pointer-events:none}
+@media (max-width:760px){
+  :root[data-piel="cuaderno"] .hero-in,:root[data-piel="cuaderno"] .an-ic,:root[data-piel="cuaderno"] .wrap{padding-left:40px!important;padding-right:18px!important}
+  :root[data-piel="cuaderno"] .hero-in::before,:root[data-piel="cuaderno"] .an-ic::before,:root[data-piel="cuaderno"] .wrap::before{left:26px}
+  :root[data-piel="cuaderno"] .hero-in::after,:root[data-piel="cuaderno"] .an-ic::after,:root[data-piel="cuaderno"] .wrap::after{left:-10px}}
+/* pestañas a la derecha de la hoja */
+.cd-tabs{display:none}
+:root[data-piel="cuaderno"] .cd-tabs{display:flex;flex-direction:column;gap:6px;position:fixed;z-index:30;top:150px;left:calc(50% + 560px)}
+:root[data-piel="cuaderno"] .cd-tabs a{background:var(--c);color:#0b1f1d;font:700 14px/1.2 var(--display,sans-serif);letter-spacing:.02em;
+  text-decoration:none;padding:10px 14px 10px 12px;border-radius:0 12px 12px 0;margin-left:-6px;opacity:.8;transition:margin .15s,opacity .15s;white-space:nowrap}
+:root[data-piel="cuaderno"] .cd-tabs a:hover{opacity:1;margin-left:0}
+:root[data-piel="cuaderno"] .cd-tabs a.on{opacity:1;margin-left:0;padding-left:22px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+@media (max-width:1360px){:root[data-piel="cuaderno"] .cd-tabs{display:none}}
+/* titulares con subrayado a mano */
 :root[data-piel="cuaderno"] h1{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em}
-:root[data-piel="cuaderno"] h1 span,:root[data-piel="cuaderno"] .hero h1 span{color:var(--accent)}
-:root[data-piel="cuaderno"] h1::after,:root[data-piel="cuaderno"] main h2::after,:root[data-piel="cuaderno"] .an-ic h2::after{
-  content:"";display:block;width:min(200px,40%);height:5px;border-radius:3px;background:var(--tc,var(--accent));margin-top:8px;transform:rotate(-.7deg)}
-:root[data-piel="cuaderno"] .an-ic h2{border-left:none!important;padding-left:0!important}
-:root[data-piel="cuaderno"] .stats div{background:transparent!important;border:2px dashed var(--line)!important;box-shadow:none!important}
-:root[data-piel="cuaderno"] .an-step{background:rgba(17,43,40,.9)!important;border:2px dashed var(--line)!important;box-shadow:none!important}
-/* tarjetas: separadores de cuaderno con lengüeta lateral */
-:root[data-piel="cuaderno"] .an-card{border-radius:4px 16px 16px 4px!important;background:rgba(17,43,40,.92)!important;padding-left:30px!important}
-:root[data-piel="cuaderno"] .an-card::before{inset:0 auto 0 0!important;width:12px!important;height:auto!important}
-:root[data-piel="cuaderno"] .an-card:nth-child(3n+1){transform:rotate(-.5deg)}
-:root[data-piel="cuaderno"] .an-card:nth-child(3n+2){transform:rotate(.4deg)}
-:root[data-piel="cuaderno"] .an-card:hover{transform:translateX(4px) rotate(0)}
-/* índice lateral como pestañas */
+:root[data-piel="cuaderno"] h1 span{color:var(--accent)}
+:root[data-piel="cuaderno"] h1::after,:root[data-piel="cuaderno"] main h2::after,:root[data-piel="cuaderno"] .an-ic>h2::after{
+  content:"";display:block;width:min(220px,45%);height:5px;border-radius:3px;background:var(--tc,var(--accent));margin-top:10px;transform:rotate(-.7deg)}
+:root[data-piel="cuaderno"] .an-ic>h2{border-left:none!important;padding-left:0!important;font-family:var(--display);text-transform:uppercase}
+/* cifras y pasos: recuadros a lápiz */
+:root[data-piel="cuaderno"] .stats div,:root[data-piel="cuaderno"] .an-step{background:transparent!important;border:2px dashed var(--line)!important;box-shadow:none!important;border-radius:12px!important}
+:root[data-piel="cuaderno"] .stats div{text-align:center}
+:root[data-piel="cuaderno"] .stats b{color:var(--accent)}
+:root[data-piel="cuaderno"] .an-step i{background:#f0b45a!important;color:#0b1f1d!important}
+/* botones */
+:root[data-piel="cuaderno"] .hero .btn,:root[data-piel="cuaderno"] .cta .btn{border-radius:10px!important;font-weight:700}
+:root[data-piel="cuaderno"] .hero .btn:not(.pri){background:transparent!important;border:2px solid var(--fg)!important;color:var(--fg)!important}
+:root[data-piel="cuaderno"] .hero .btn.pri{background:var(--accent)!important;border:2px solid var(--accent)!important;color:#0b1f1d!important}
+/* el pie del plano z, como pósit «Recuerda» */
+:root[data-piel="cuaderno"] .hero-art .art-cap{background:#e8d98a;color:#1d2a26!important;text-align:left!important;font-size:15px!important;line-height:1.5;
+  padding:14px 18px;margin:16px 6px 0!important;border-radius:3px;transform:rotate(-1.5deg);box-shadow:0 8px 16px rgba(0,0,0,.4)}
+:root[data-piel="cuaderno"] .hero-art .art-cap::before{content:"Recuerda";display:block;font-weight:700;margin-bottom:2px}
+/* las páginas de la guía, como índice de libreta */
+:root[data-piel="cuaderno"] .an-ic>h3.an-grp{margin-top:30px!important}
+:root[data-piel="cuaderno"] .an-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:44px!important;row-gap:0!important}
+@media (max-width:760px){:root[data-piel="cuaderno"] .an-cards{grid-template-columns:minmax(0,1fr)!important}}
+:root[data-piel="cuaderno"] .an-card{flex-direction:row!important;align-items:baseline;gap:14px!important;background:transparent!important;border:0!important;
+  border-bottom:1.5px dashed var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:11px 6px!important;transform:none!important}
+:root[data-piel="cuaderno"] .an-card::before{display:none!important}
+:root[data-piel="cuaderno"] .an-card:hover{background:rgba(79,209,174,.08)!important}
+:root[data-piel="cuaderno"] .an-card .ac{width:66px!important;height:auto!important;background:none!important;border-radius:0!important;
+  display:block!important;color:var(--tcol,var(--accent))!important;font:400 26px/1 var(--display)!important;text-align:left}
+:root[data-piel="cuaderno"] .an-card .al{display:none!important}
+:root[data-piel="cuaderno"] .an-card .at{flex:1;font:600 18px/1.35 var(--body,serif)!important;text-transform:none!important;letter-spacing:0!important}
+:root[data-piel="cuaderno"] .an-card .ag{margin:0!important;padding:0!important;color:var(--muted)!important;font-size:13px!important}
+/* índice lateral de los temas: pestañas al pasar */
 :root[data-piel="cuaderno"] .toc a{border-left:none!important;border-radius:0 10px 10px 0;padding:6px 12px!important;margin:2px 0}
 :root[data-piel="cuaderno"] .toc a:hover,:root[data-piel="cuaderno"] .toc a.cur{background:var(--tc,var(--accent));color:#0b1f1d!important;font-weight:700}
 /* recuadros: pósits */
@@ -665,8 +710,7 @@ mjx-container[display="true"] svg{max-width:100%;height:auto}
   box-shadow:0 8px 18px rgba(0,0,0,.4)!important;transform:rotate(.5deg)}
 :root[data-piel="cuaderno"] .box.key *,:root[data-piel="cuaderno"] .idea *,:root[data-piel="cuaderno"] .box.trap *,:root[data-piel="cuaderno"] .aviso *{color:inherit!important}
 :root[data-piel="cuaderno"] .box:not(.key):not(.trap),:root[data-piel="cuaderno"] details,:root[data-piel="cuaderno"] .min1{background:rgba(17,43,40,.92)!important}
-:root[data-piel="cuaderno"] .btn.pri{border-radius:10px!important}
-:root[data-piel="cuaderno"] .btn:not(.pri){border:2px solid var(--fg)!important;border-radius:10px!important}
+:root[data-piel="cuaderno"] .min1{border:2px dashed var(--tc,var(--accent))!important}
 
 /* ---------------------------- K · PÓSTER ----------------------------- */
 :root[data-piel="poster"]{--k-rule:3px solid #d9efe9}

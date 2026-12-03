@@ -171,6 +171,29 @@
       if (g && g.classList.contains('an-cards')) g.classList.add('pp' + k);
     });
   }
+  /* Pestañas de la libreta (solo se ven con la piel «Cuaderno»). */
+  var COL = { T0: '#4fd1ae', T1: '#3fb59a', T3: '#5ac3c9', T4: '#6cc8e6', T5: '#7fb7f0', T6: '#9aa9f4', T7: '#b39cf0' };
+  function pestanas() {
+    [].forEach.call(document.querySelectorAll('.an-card .ac'), function (c) {
+      var k = c.textContent.trim(); if (COL[k]) c.parentNode.style.setProperty('--tcol', COL[k]);
+    });
+    if (document.querySelector('.cd-tabs')) return;
+    var L = [['index.html', 'Portada', '#4fd1ae'], ['tema-1-2.html', 'T1–2', COL.T1], ['tema-3.html', 'T3', COL.T3], ['tema-4.html', 'T4', COL.T4],
+      ['tema-5.html', 'T5', COL.T5], ['tema-6.html', 'T6', COL.T6], ['tema-7.html', 'T7', COL.T7],
+      ['examenes.html', 'Exámenes', '#f0b45a'], ['formulario.html', 'Formulario', '#c9d6d2'], ['estilos.html', 'Estilos', '#e8d98a']];
+    var aqui = (location.pathname.split('/').pop() || 'index.html');
+    var n = document.createElement('nav');
+    n.className = 'cd-tabs';
+    n.setAttribute('aria-label', 'Pestañas de la libreta');
+    L.forEach(function (x) {
+      var a = document.createElement('a');
+      a.href = x[0]; a.textContent = x[1]; a.style.setProperty('--c', x[2]);
+      if (x[0] === aqui) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
+      n.appendChild(a);
+    });
+    document.body.appendChild(n);
+  }
+
   window.ApuntesPiel = {
     estilos: PIEL,
     actual: function () { return estado.piel; },
@@ -178,9 +201,9 @@
   };
 
   function montar() {
-    etiquetar();
-    setTimeout(etiquetar, 400);
-    setTimeout(etiquetar, 1500);
+    etiquetar(); pestanas();
+    setTimeout(function () { etiquetar(); pestanas(); }, 400);
+    setTimeout(function () { etiquetar(); pestanas(); }, 1500);
     caja = document.createElement('div');
     caja.className = 'pl-w';
     caja.appendChild(pan);
